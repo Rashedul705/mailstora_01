@@ -13,6 +13,8 @@ const portfolioItemSchema = new mongoose.Schema({
   whatWasIncluded: { type: String },
   coverImage: { type: String, required: true },
   fullTemplateFile: { type: String },
+  // Root-relative URL of the live HTML file, e.g. /Email_Template/slug/email.html
+  templateUrl: { type: String, default: '' },
   cardBackground: { type: String },
   desktopImages: [{ type: String }],
   mobileImages: [{ type: String }],

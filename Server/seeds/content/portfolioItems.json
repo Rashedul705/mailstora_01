@@ -828,5 +828,353 @@
     },
     "whatWasIncluded": "Custom HTML signature\nClickable links and social icons\nPromo banner\nInstall guide for Gmail and Outlook",
     "year": "2026"
+  },
+  {
+    "_id": {
+      "$oid": "d19264aca672d6faba96ab0d"
+    },
+    "title": "Orsolane Winter Capsule Launch",
+    "slug": "orsolane-fashion-launch",
+    "clientName": "Orsolane",
+    "type": "Email Template",
+    "esp": "Custom HTML",
+    "industry": "Fashion",
+    "year": "2026",
+    "shortDescription": "Concept launch email for the fictional fashion house Orsolane, with a lifestyle hero and three shoppable pieces.",
+    "fullDescription": "A concept product-launch email for Orsolane, a fictional fashion label. The Winter 26 capsule opens with an editorial hero, then the coat, knit and trouser, and one shop-the-capsule button. It is hand-coded, table-based HTML with fluid images so the layout holds on mobile and in Outlook.",
+    "whatWasIncluded": "Custom HTML template\nMobile responsive layout\nDesktop and mobile previews",
+    "coverImage": "/Email_Template/orsolane-fashion-launch/desktop.png",
+    "templateUrl": "/Email_Template/orsolane-fashion-launch/email.html",
+    "cardBackground": "dark-red",
+    "desktopImages": [
+      "/Email_Template/orsolane-fashion-launch/desktop.png"
+    ],
+    "mobileImages": [
+      "/Email_Template/orsolane-fashion-launch/mobile.png"
+    ],
+    "angleViews": [],
+    "compatibility": [
+      "Gmail",
+      "Outlook",
+      "Apple Mail",
+      "iOS Mail"
+    ],
+    "results": {},
+    "tags": [
+      "fashion",
+      "product launch",
+      "concept"
+    ],
+    "status": "published",
+    "featuredOnLanding": false,
+    "sortOrder": {
+      "$numberInt": "30"
+    },
+    "views": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796169605000"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796169605000"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "a5097e1f6e23901b20320be8"
+    },
+    "title": "Saffrowe Beauty Welcome",
+    "slug": "saffrowe-beauty-welcome",
+    "clientName": "Saffrowe",
+    "type": "Email Template",
+    "esp": "Custom HTML",
+    "industry": "Beauty",
+    "year": "2026",
+    "shortDescription": "Concept welcome email for the fictional skincare brand Saffrowe, with a first-order offer and a three-step ritual.",
+    "fullDescription": "A concept welcome email for Saffrowe, a fictional skincare brand. It greets a new subscriber, offers 10% off a first order and walks through cleanse, treat and protect, with a quiz as the next step. Built as responsive HTML that stacks cleanly on a phone.",
+    "whatWasIncluded": "Custom HTML template\nMobile responsive layout\nDesktop and mobile previews",
+    "coverImage": "/Email_Template/saffrowe-beauty-welcome/desktop.png",
+    "templateUrl": "/Email_Template/saffrowe-beauty-welcome/email.html",
+    "cardBackground": "dark-green",
+    "desktopImages": [
+      "/Email_Template/saffrowe-beauty-welcome/desktop.png"
+    ],
+    "mobileImages": [
+      "/Email_Template/saffrowe-beauty-welcome/mobile.png"
+    ],
+    "angleViews": [],
+    "compatibility": [
+      "Gmail",
+      "Outlook",
+      "Apple Mail",
+      "iOS Mail"
+    ],
+    "results": {},
+    "tags": [
+      "welcome",
+      "beauty",
+      "concept"
+    ],
+    "status": "published",
+    "featuredOnLanding": false,
+    "sortOrder": {
+      "$numberInt": "31"
+    },
+    "views": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796169604000"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796169604000"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "b83bd24e746e7383a97b02fe"
+    },
+    "title": "Brindlemark Black Friday Sale",
+    "slug": "brindlemark-black-friday",
+    "clientName": "Brindlemark",
+    "type": "Email Template",
+    "esp": "Custom HTML",
+    "industry": "Outdoor",
+    "year": "2026",
+    "shortDescription": "Concept Black Friday email for the fictional outdoor brand Brindlemark, with a 40% offer and four product highlights.",
+    "fullDescription": "A concept sale email for Brindlemark, a fictional outdoor brand. A high-contrast hero announces up to 40% off through Monday, then jacket, pack, tent and bottle blocks lead into the sale. Colours are set so the design stays readable in dark mode and on small screens.",
+    "whatWasIncluded": "Custom HTML template\nMobile responsive layout\nDesktop and mobile previews",
+    "coverImage": "/Email_Template/brindlemark-black-friday/desktop.png",
+    "templateUrl": "/Email_Template/brindlemark-black-friday/email.html",
+    "cardBackground": "dark-navy",
+    "desktopImages": [
+      "/Email_Template/brindlemark-black-friday/desktop.png"
+    ],
+    "mobileImages": [
+      "/Email_Template/brindlemark-black-friday/mobile.png"
+    ],
+    "angleViews": [],
+    "compatibility": [
+      "Gmail",
+      "Outlook",
+      "Apple Mail",
+      "iOS Mail"
+    ],
+    "results": {},
+    "tags": [
+      "black friday",
+      "sale",
+      "concept"
+    ],
+    "status": "published",
+    "featuredOnLanding": false,
+    "sortOrder": {
+      "$numberInt": "32"
+    },
+    "views": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796169603000"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796169603000"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "febeab53ec6d03873ba54aff"
+    },
+    "title": "Ardentyne Abandoned Cart",
+    "slug": "ardentyne-abandoned-cart",
+    "clientName": "Ardentyne",
+    "type": "Email Template",
+    "esp": "Custom HTML",
+    "industry": "Electronics",
+    "year": "2026",
+    "shortDescription": "Concept abandoned-cart email for the fictional audio brand Ardentyne, showing the headphones left in the cart.",
+    "fullDescription": "A concept cart-recovery email for Ardentyne, a fictional audio brand. It reminds the shopper that the Halo 2 headphones are still in the cart, shows the product and price, and gives a direct path back to checkout. The layout is a single column on mobile.",
+    "whatWasIncluded": "Custom HTML template\nMobile responsive layout\nDesktop and mobile previews",
+    "coverImage": "/Email_Template/ardentyne-abandoned-cart/desktop.png",
+    "templateUrl": "/Email_Template/ardentyne-abandoned-cart/email.html",
+    "cardBackground": "navy",
+    "desktopImages": [
+      "/Email_Template/ardentyne-abandoned-cart/desktop.png"
+    ],
+    "mobileImages": [
+      "/Email_Template/ardentyne-abandoned-cart/mobile.png"
+    ],
+    "angleViews": [],
+    "compatibility": [
+      "Gmail",
+      "Outlook",
+      "Apple Mail",
+      "iOS Mail"
+    ],
+    "results": {},
+    "tags": [
+      "abandoned cart",
+      "ecommerce",
+      "concept"
+    ],
+    "status": "published",
+    "featuredOnLanding": false,
+    "sortOrder": {
+      "$numberInt": "33"
+    },
+    "views": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796169602000"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796169602000"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "ecb9d854def92363857b84ec"
+    },
+    "title": "Pallimar Close Report Newsletter",
+    "slug": "pallimar-saas-newsletter",
+    "clientName": "Pallimar",
+    "type": "Email Template",
+    "esp": "Custom HTML",
+    "industry": "Software",
+    "year": "2026",
+    "shortDescription": "Concept newsletter for the fictional finance product Pallimar, led by a benchmark, a chart and a workflow.",
+    "fullDescription": "A concept newsletter for Pallimar, a fictional finance-operations product. Issue 18 of The Close Report leads with a close-time benchmark, a chart and a workflow module, then a short product note. The modules stack on mobile so each issue stays easy to scan.",
+    "whatWasIncluded": "Custom HTML template\nMobile responsive layout\nDesktop and mobile previews",
+    "coverImage": "/Email_Template/pallimar-saas-newsletter/desktop.png",
+    "templateUrl": "/Email_Template/pallimar-saas-newsletter/email.html",
+    "cardBackground": "navy",
+    "desktopImages": [
+      "/Email_Template/pallimar-saas-newsletter/desktop.png"
+    ],
+    "mobileImages": [
+      "/Email_Template/pallimar-saas-newsletter/mobile.png"
+    ],
+    "angleViews": [],
+    "compatibility": [
+      "Gmail",
+      "Outlook",
+      "Apple Mail",
+      "iOS Mail"
+    ],
+    "results": {},
+    "tags": [
+      "newsletter",
+      "saas",
+      "concept"
+    ],
+    "status": "published",
+    "featuredOnLanding": false,
+    "sortOrder": {
+      "$numberInt": "34"
+    },
+    "views": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796169601000"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796169601000"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "f8dce5fda3feede520357b52"
+    },
+    "title": "Tessarine Order Confirmation",
+    "slug": "tessarine-order-confirmation",
+    "clientName": "Tessarine",
+    "type": "Email Template",
+    "esp": "Custom HTML",
+    "industry": "Home",
+    "year": "2026",
+    "shortDescription": "Concept order confirmation for the fictional ceramics studio Tessarine, with the order number, delivery date and items.",
+    "fullDescription": "A concept transactional email for Tessarine, a fictional ceramics atelier. It confirms order TS-204817, shows the estimated delivery and lists the vase, cups and plate. The editorial layout still uses simple tables so it reads clearly in Outlook.",
+    "whatWasIncluded": "Custom HTML template\nMobile responsive layout\nDesktop and mobile previews",
+    "coverImage": "/Email_Template/tessarine-order-confirmation/desktop.png",
+    "templateUrl": "/Email_Template/tessarine-order-confirmation/email.html",
+    "cardBackground": "dark-navy",
+    "desktopImages": [
+      "/Email_Template/tessarine-order-confirmation/desktop.png"
+    ],
+    "mobileImages": [
+      "/Email_Template/tessarine-order-confirmation/mobile.png"
+    ],
+    "angleViews": [],
+    "compatibility": [
+      "Gmail",
+      "Outlook",
+      "Apple Mail",
+      "iOS Mail"
+    ],
+    "results": {},
+    "tags": [
+      "transactional",
+      "order confirmation",
+      "concept"
+    ],
+    "status": "published",
+    "featuredOnLanding": false,
+    "sortOrder": {
+      "$numberInt": "35"
+    },
+    "views": {
+      "$numberInt": "0"
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1796169600000"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1796169600000"
+      }
+    }
   }
 ]

@@ -34,6 +34,7 @@ type Item = {
     whatWasIncluded?: string;
     coverImage?: string;
     fullTemplateFile?: string;
+    templateUrl?: string;
     desktopImages?: string[];
     mobileImages?: string[];
     angleViews?: { label?: string; imageUrl?: string }[];
@@ -167,6 +168,9 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
                             {item.shortDescription && <p className="pj-lead">{item.shortDescription}</p>}
                             <div className="pj-actions">
                                 <Link href="/quote/" className="home-btn-primary">Get a Similar Email</Link>
+                                {item.templateUrl?.startsWith("/") && (
+                                    <a href={item.templateUrl} className="pj-btn-ghost" target="_blank" rel="noopener noreferrer">View HTML email</a>
+                                )}
                                 {hasCase
                                     ? <Link href={`/case-studies/${caseStudy?.slug}/`} className="pj-btn-ghost">Read the Case Study</Link>
                                     : <a href={wa} target="_blank" rel="noopener noreferrer" className="pj-btn-ghost">Ask on WhatsApp</a>}
