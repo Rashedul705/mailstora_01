@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-export type WorkItem = { _id: string; title: string; slug: string; industry?: string; esp?: string; coverImage: string; imageWidth?: number; imageHeight?: number };
+export type WorkItem = { _id: string; title: string; slug: string; industry?: string; esp?: string; coverImage: string; imageWidth?: number; imageHeight?: number; concept?: boolean };
 
 const Chevron = ({ dir }: { dir: "left" | "right" }) => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -47,6 +47,7 @@ export default function RecentWorkSlider({ items }: { items: WorkItem[] }) {
                     <li key={item._id}>
                         <Link href={`/portfolio/${item.slug}/`} className="recent-work-card">
                             <span className="recent-work-thumb">
+                                {item.concept && <span className="recent-work-concept">Concept design</span>}
                                 <Image
                                     src={item.coverImage}
                                     alt={`${item.title}${item.industry ? `, ${item.industry} email template` : " email template"}`}

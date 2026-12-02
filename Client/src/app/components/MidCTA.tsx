@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type Props = { eyebrow?: string; title?: string; text?: string; cta?: string; href?: string };
+type Props = { eyebrow?: string; title?: string; text?: string; cta?: string; href?: string; secondaryCta?: string; secondaryHref?: string };
 
 /** Full-width call-to-action banner; text defaults to the homepage version. */
 export default function MidCTA({
@@ -9,6 +9,8 @@ export default function MidCTA({
     text = "Share your requirements and get a free quote within 24 hours.",
     cta = "Get a Quote",
     href = "/quote/",
+    secondaryCta,
+    secondaryHref,
 }: Props) {
     return (
         <section className="hs-cta-wrap" aria-labelledby="mid-cta-title">
@@ -24,12 +26,17 @@ export default function MidCTA({
                         <h2 id="mid-cta-title">{title}</h2>
                         <p>{text}</p>
                     </div>
-                    <Link href={href} className="home-btn-primary hs-cta-btn">
-                        {cta}
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M5 12h14M13 6l6 6-6 6" />
-                        </svg>
-                    </Link>
+                    <div className="hs-cta-actions">
+                        <Link href={href} className="home-btn-primary hs-cta-btn">
+                            {cta}
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </Link>
+                        {secondaryCta && secondaryHref && (
+                            <Link href={secondaryHref} className="hs-cta-secondary">{secondaryCta}</Link>
+                        )}
+                    </div>
                 </div>
             </div>
         </section>

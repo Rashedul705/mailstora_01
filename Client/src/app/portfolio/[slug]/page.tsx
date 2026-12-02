@@ -11,6 +11,7 @@ import Breadcrumb from "../../components/Breadcrumb";
 import MidCTA from "../../components/MidCTA";
 import { itemTopics } from "@/lib/portfolioTopics";
 import { hostedSrc } from "@/lib/hostedImages";
+import { CONCEPT_PROJECTS, getConceptProject } from "@/lib/conceptPortfolio";
 import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../../utils/siteConfig";
 import PreviewTabs from "./PreviewTabs";
@@ -25,10 +26,10 @@ export async function generateStaticParams() {
     try {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=200`, { next: { revalidate: 3600 } });
         const items: { slug?: string }[] = res.ok ? (await res.json()).items || [] : [];
-        const slugs = [...new Set(items.map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean))];
+        const slugs = [...new Set([...CONCEPT_PROJECTS.map((p) => p.slug), ...items.map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean)])];
         return slugs.map((slug) => ({ slug }));
     } catch {
-        return [];
+        return CONCEPT_PROJECTS.map((p) => ({ slug: p.slug }));
     }
 }
 const SITE = "https://mailstora.com";
@@ -56,9 +57,16 @@ type Item = {
     tags?: string[];
     results?: { openRate?: string; clickRate?: string; deliveryTime?: string; customMetric?: string };
     caseStudy?: { enabled?: boolean };
+    concept?: boolean;
+    liveHtml?: string;
+    ogImage?: string;
+    desktopSize?: { width: number; height: number };
+    mobileSize?: { width: number; height: number };
 };
 
 async function getPortfolioItem(slug: string): Promise<Item | null> {
+    const concept = getConceptProject(slug);
+    if (concept) return concept;
     const lookup = PORTFOLIO_SLUG_ALIASES[slug] || slug;
     try {
         const res = await fetch(`${API_BASE}/api/portfolio/${lookup}`, { next: { revalidate: 3600 } });
@@ -80,14 +88,16 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
 
 // Same platform or type first, then anything else, so every project shows three neighbours
 async function getRelatedItems(item: Item): Promise<Item[]> {
+    const siblings = CONCEPT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
     try {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 3600 } });
-        if (!res.ok) return [];
+        if (!res.ok) return siblings;
         const all: Item[] = (await res.json()).items || [];
-        const others = all.filter((r) => r._id !== item._id);
-        return [...others.filter((r) => r.esp === item.esp || r.type === item.type), ...others].filter((r, i, a) => a.indexOf(r) === i).slice(0, 3);
+        const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug);
+        const picked = [...others.filter((r) => r.esp === item.esp || r.type === item.type), ...others].filter((r, i, a) => a.indexOf(r) === i).slice(0, 3);
+        return item.concept ? siblings : picked;
     } catch {
-        return [];
+        return item.concept ? siblings : [];
     }
 }
 
@@ -102,7 +112,9 @@ async function baseGenerateMetadata({ params }: { params: Promise<{ slug: string
     const short = item.shortDescription || "";
     const description = item.metaDescription || (short.length >= 70 ? short : tpl.description);
     const url = `${SITE}/portfolio/${canonicalPortfolioSlug(slug)}/`;
-    const images = item.coverImage ? [{ url: item.coverImage, alt: item.title }] : [];
+    const images = item.ogImage
+        ? [{ url: item.ogImage, width: 1200, height: 630, alt: item.title }]
+        : item.coverImage ? [{ url: item.coverImage, alt: item.title }] : [];
     return {
         title,
         description,
@@ -182,30 +194,57 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <Navbar />
-            <main id="main-content" className="main pj pj2">
+            <main id="main-content" className={`main pj pj2${item.concept ? " pj2-concept" : ""}`}>
                 {/* ── Hero ── */}
                 <header className="pj-hero">
-                    <div className="container pj-hero-inner">
+                    <div className={`container pj-hero-inner${item.concept ? " pj-hero-inner--solo" : ""}`}>
                         <div className="pj-hero-copy">
                             <Breadcrumb items={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }, { label: item.title, url: `/portfolio/${slug}/` }]} />
+                            {item.concept && <p className="pj-concept-badge">Concept design</p>}
                             {item.type && <p className="pj2-type">{item.type}</p>}
                             <h1>{item.title}</h1>
                             {item.shortDescription && <p className="pj-lead">{item.shortDescription}</p>}
                             <div className="pj-actions">
                                 <Link href="/quote/" className="home-btn-primary">Get a Similar Email</Link>
-                                {hasCase
-                                    ? <Link href={`/case-studies/${caseStudy?.slug}/`} className="pj-btn-ghost">Read the Case Study</Link>
-                                    : <a href={wa} target="_blank" rel="noopener noreferrer" className="pj-btn-ghost">Ask on WhatsApp</a>}
+                                <Link href="/schedule/" className="pj-btn-ghost">Book a Call</Link>
+                                {item.liveHtml && <a className="pj-btn-ghost" href={item.liveHtml} target="_blank" rel="noopener noreferrer">View live HTML</a>}
+                                {hasCase && <Link href={`/case-studies/${caseStudy?.slug}/`} className="pj-btn-ghost">Read the Case Study</Link>}
+                                {!item.concept && !hasCase && <a href={wa} target="_blank" rel="noopener noreferrer" className="pj-btn-ghost">Ask on WhatsApp</a>}
                             </div>
                         </div>
-                        <PreviewTabs
-                            title={item.title}
-                            label={`${item.clientName} · ${item.esp || "HTML email"}`}
-                            desktop={item.desktopImages?.[0] || item.coverImage}
-                            mobile={item.mobileImages?.[0]}
-                        />
+                        {!item.concept && (
+                            <PreviewTabs
+                                title={item.title}
+                                label={`${item.clientName} · ${item.esp || "HTML email"}`}
+                                desktop={item.desktopImages?.[0] || item.coverImage}
+                                mobile={item.mobileImages?.[0]}
+                            />
+                        )}
                     </div>
                 </header>
+
+                {item.concept && (
+                    <section className="pj-stage" aria-label="Desktop and mobile preview">
+                        <div className="container">
+                            <div className="pj-stage-head">
+                                <div>
+                                    <p className="pj-stage-kicker">Desktop and mobile</p>
+                                    <h2>The full email</h2>
+                                </div>
+                                {item.liveHtml && <a className="pj-live" href={item.liveHtml} target="_blank" rel="noopener noreferrer">View live HTML</a>}
+                            </div>
+                            <PreviewTabs
+                                pair
+                                title={item.title}
+                                label={`${item.clientName} · ${item.esp || "HTML email"}`}
+                                desktop={item.desktopImages?.[0]}
+                                mobile={item.mobileImages?.[0]}
+                                desktopSize={item.desktopSize}
+                                mobileSize={item.mobileSize}
+                            />
+                        </div>
+                    </section>
+                )}
 
                 {/* ── Facts bar (overlaps the hero) ── */}
                 <div className="container">
@@ -265,7 +304,7 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
                     </aside>
                 </div>
 
-                {gallery.length > 0 && (
+                {!item.concept && gallery.length > 0 && (
                     <div className="container pj2-block">
                         <h2>More Views</h2>
                         <ul className="pj-gallery">
@@ -308,7 +347,15 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
                     </div>
                 )}
 
-                <MidCTA eyebrow="Like this design?" title="Get a Custom Email Built for Your Brand" text="Share your design or brand guide and get a free quote within 24 hours." cta="Get a Free Quote" />
+                <MidCTA
+                    eyebrow="Like this design?"
+                    title="Get a Custom Email Built for Your Brand"
+                    text="Share your design or brand guide and get a free quote within 24 hours, or book a call to talk it through."
+                    cta="Get a Free Quote"
+                    href="/quote/"
+                    secondaryCta="Book a Call"
+                    secondaryHref="/schedule/"
+                />
             </main>
             <Footer />
         </>

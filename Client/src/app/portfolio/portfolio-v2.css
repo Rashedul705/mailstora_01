@@ -43,6 +43,8 @@
 .pf-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -28px rgba(15, 23, 42, 0.45); border-color: #fed7aa; }
 .pf-card-link { display: block; color: inherit; text-decoration: none; }
 .pf-card-media { position: relative; height: 300px; overflow: hidden; background: linear-gradient(160deg, #fff7ed, #f0fdf4); }
+.pf-badge-concept { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2; padding: 0.28rem 0.6rem; border-radius: 999px; background: #fff; color: #0f172a; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.pf-card-media:has(.pf-badge-concept) .pf-card-type { left: auto; right: 12px; }
 .pf-card-media img { width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 4s ease-in-out; }
 .pf-card:hover .pf-card-media img { transform: translateY(calc(-100% + 300px)); }
 .pf-card-type { position: absolute; top: 12px; left: 12px; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; }
