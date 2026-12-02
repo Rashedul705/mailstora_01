@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "../../utils/siteConfig";
-import "./HomeSections.css";
 
 const { founder, stats, upwork } = siteConfig;
 

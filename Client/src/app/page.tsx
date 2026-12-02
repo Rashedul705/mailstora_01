@@ -6,7 +6,6 @@ import LogoStrip from "./components/LogoStrip";
 import HomeServices from "./components/HomeServices";
 import HomeProcess from "./components/HomeProcess";
 import PageDecor from "./components/PageDecor";
-import Pricing from "./components/Pricing";
 import RecentWork from "./components/RecentWork";
 import Platforms from "./components/Platforms";
 import HomeReviews from "./components/HomeReviews";
@@ -52,7 +51,7 @@ async function getLandingData() {
     ];
 
     const responses = await Promise.all(
-      urls.map(url => fetch(url, { cache: 'no-store' })
+      urls.map(url => fetch(url, { next: { revalidate: 3600 } })
         .then(res => res.ok ? res : Promise.reject(res))
         .catch(err => {
           console.error(`Failed to fetch ${url}:`, err.status || err.message || err);
@@ -83,7 +82,7 @@ export default async function Home() {
   return (
     <>
       <Navbar />
-      <main className="main">
+      <main id="main-content" className="main">
         <PageDecor />
         <Hero data={activeHero} />
         <LogoStrip clients={Array.isArray(data.clientLogos) ? data.clientLogos : []} />

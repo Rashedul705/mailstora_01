@@ -27,7 +27,7 @@
         }
       },
       {
-        "text": "Tested in 20+ Email Clients",
+        "text": "Tested in 50+ email clients",
         "included": true,
         "order": {
           "$numberInt": "3"
@@ -126,7 +126,7 @@
         }
       },
       {
-        "text": "Tested in 90+ Email Clients",
+        "text": "Tested in 50+ email clients",
         "included": true,
         "order": {
           "$numberInt": "4"

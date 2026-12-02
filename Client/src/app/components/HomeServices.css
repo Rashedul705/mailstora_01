@@ -305,6 +305,12 @@
     margin: 4rem auto 0;
 }
 
+.home-services-extra-note {
+    margin: -0.5rem 0 1.25rem;
+    color: #5b6474;
+    text-align: center;
+}
+
 .home-services-extra-title {
     margin-bottom: 1.5rem;
     font-size: 1.35rem;

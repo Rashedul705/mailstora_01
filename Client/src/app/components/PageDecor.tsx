@@ -1,4 +1,3 @@
-import "./PageDecor.css";
 
 // Email-themed line icons used as faint decoration
 const PATHS = [

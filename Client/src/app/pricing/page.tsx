@@ -13,7 +13,6 @@ import HomeFAQ from "../components/HomeFAQ";
 import HomeContact from "../components/HomeContact";
 import PricingTabs, { type PricingData } from "./PricingTabs";
 import { siteConfig } from "../../utils/siteConfig";
-import "../components/HomeSections.css";
 import "./pricing.css";
 import HomeLink from "../components/HomeLink";
 
@@ -28,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function getJSON(path: string) {
     try {
-        const res = await fetch(`${API}${path}`, { cache: "no-store" });
+        const res = await fetch(`${API}${path}`, { next: { revalidate: 3600 } });
         return res.ok ? await res.json() : null;
     } catch {
         return null;
@@ -83,7 +82,7 @@ export default async function PricingPage() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
                 <PageHero
                     eyebrow="Pricing"
@@ -166,7 +165,7 @@ export default async function PricingPage() {
 
                 <LogoStrip clients={Array.isArray(logos) ? logos : []} />
                 <HomeReviews reviews={Array.isArray(testimonials?.data) ? testimonials.data : []} />
-                <HomeLink />
+                <HomeLink path="/pricing/" />
                 <MidCTA
                     eyebrow="Custom project?"
                     title="Get a Fixed Quote for Your Email Project"

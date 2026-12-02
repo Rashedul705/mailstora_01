@@ -5,6 +5,13 @@ import { headers } from "next/headers";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
+export const OG_IMAGE = {
+    url: "https://mailstora.com/images/og/mailstora-og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "MailStora: HTML email templates and Klaviyo flows",
+};
+
 export type SeoEntry = {
     path: string;
     title?: string;
@@ -45,7 +52,7 @@ export async function currentPath(): Promise<string> {
 
 export async function getSeoEntry(path: string): Promise<SeoEntry | null> {
     try {
-        const res = await fetch(`${API}/api/seo/entry?path=${encodeURIComponent(path)}`, { next: { revalidate: 60 } });
+        const res = await fetch(`${API}/api/seo/entry?path=${encodeURIComponent(path)}`, { next: { revalidate: 3600 } });
         return res.ok ? await res.json() : null;
     } catch {
         return null;
@@ -54,19 +61,39 @@ export async function getSeoEntry(path: string): Promise<SeoEntry | null> {
 
 export async function getSeoSettings(): Promise<SeoSettings> {
     try {
-        const res = await fetch(`${API}/api/seo/settings`, { next: { revalidate: 60 } });
+        const res = await fetch(`${API}/api/seo/settings`, { next: { revalidate: 3600 } });
         return res.ok ? await res.json() : {};
     } catch {
         return {};
     }
 }
 
+function pathFromCanonical(base: Metadata): string | undefined {
+    const canonical = base.alternates?.canonical;
+    if (typeof canonical !== "string") return undefined;
+    try {
+        return new URL(canonical).pathname || "/";
+    } catch {
+        return undefined;
+    }
+}
+
+function ogImages(img: unknown) {
+    if (!img) return [OG_IMAGE];
+    if (typeof img === "string") {
+        const url = img.startsWith("http") ? img : `https://mailstora.com${img}`;
+        return url.endsWith("/images/og/mailstora-og.jpg") ? [{ ...OG_IMAGE, url }] : [{ url, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_IMAGE.alt }];
+    }
+    return img;
+}
+
 /** Merge admin overrides over a page's built-in metadata. Empty admin fields keep the built-in value. */
 export async function withSeo(base: Metadata, path?: string): Promise<Metadata> {
-    const p = path || (await currentPath());
+    // Prefer an explicit path or the page canonical. Reading request headers here forces every page to be dynamic.
+    const p = path || pathFromCanonical(base) || "/";
     const [e, s] = await Promise.all([getSeoEntry(p), getSeoSettings()]);
     const baseOg = (base.openGraph || {}) as Record<string, unknown>;
-    const ogImage = e?.ogImage || (baseOg.images as unknown) || s.defaultOgImage;
+    const ogImage = ogImages(e?.ogImage || (baseOg.images as unknown) || s.defaultOgImage);
 
     const title = e?.title || base.title;
     const description = e?.description || base.description;
@@ -93,10 +120,11 @@ export async function withSeo(base: Metadata, path?: string): Promise<Metadata> 
             ...baseOg,
             type: (baseOg.type as "website" | "article") || "website",
             siteName: "MailStora",
+            locale: "en_US",
             url: `https://mailstora.com${p}`,
             title: e?.ogTitle || (baseOg.title as string) || (title as string),
             description: e?.ogDescription || (baseOg.description as string) || (description as string),
-            ...(ogImage ? { images: ogImage as string } : {}),
+            images: ogImage as string,
         },
         twitter: {
             card: "summary_large_image",

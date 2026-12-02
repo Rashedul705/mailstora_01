@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { EmailOff, PUBLIC_EMAIL } from "./EmailLink";
 import { siteConfig } from "../../utils/siteConfig";
-import "./FounderBar.css";
 
 const { founder, stats, upwork } = siteConfig;
 
@@ -109,7 +109,7 @@ const SOCIALS = () => [
     },
     {
         label: "Send an email",
-        href: `mailto:${founder.email}`,
+        href: `mailto:${PUBLIC_EMAIL}`,
         className: "founder-bar-social--email",
         external: false,
         icon: (
@@ -144,19 +144,20 @@ export default function FounderBar() {
                                 <p className="founder-bar-role">Founder &amp; Lead Developer</p>
                                 <p className="founder-bar-headline">{upwork.headline}</p>
                                 <ul className="founder-bar-socials">
-                                    {SOCIALS().map((s) => (
-                                        <li key={s.label}>
+                                    {SOCIALS().map((s) => {
+                                        const anchor = (
                                             <a
                                                 href={s.href}
                                                 className={`founder-bar-social ${s.className}`}
-                                                aria-label={s.label}
-                                                title={s.label}
+                                                aria-label={s.href.startsWith("mailto:") ? `Email ${PUBLIC_EMAIL}` : s.label}
+                                                title={s.href.startsWith("mailto:") ? PUBLIC_EMAIL : s.label}
                                                 {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                             >
                                                 {s.icon}
                                             </a>
-                                        </li>
-                                    ))}
+                                        );
+                                        return <li key={s.label}>{s.href.startsWith("mailto:") ? <EmailOff>{anchor}</EmailOff> : anchor}</li>;
+                                    })}
                                 </ul>
                             </div>
                         </div>

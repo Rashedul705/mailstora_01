@@ -21,8 +21,8 @@ async function getBlogData() {
     
     try {
         const [postsRes, popularRes] = await Promise.all([
-            fetch(`${API_BASE}/api/blog?page=1`, { cache: 'no-store' }).catch(() => null),
-            fetch(`${API_BASE}/api/blog?sort=popular`, { cache: 'no-store' }).catch(() => null)
+            fetch(`${API_BASE}/api/blog?page=1`, { next: { revalidate: 3600 } }).catch(() => null),
+            fetch(`${API_BASE}/api/blog?sort=popular`, { next: { revalidate: 3600 } }).catch(() => null)
         ]);
 
         return {
@@ -61,7 +61,7 @@ export default async function BlogHome() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
             <PageDecor />
             <BlogClient 
                 initialPosts={postsData.posts} 
@@ -69,7 +69,7 @@ export default async function BlogHome() {
                 initialTotalPages={postsData.totalPages} 
                 initialPopular={popularData.posts.slice(0, 4)} 
             />
-            <HomeLink />
+            <HomeLink path="/blog/" />
             <MidCTA
                 eyebrow="Need help with your emails?"
                 title="Get Hand-Coded Emails That Work in Every Inbox"

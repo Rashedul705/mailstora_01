@@ -1,4 +1,3 @@
-import "./Platforms.css";
 
 type Platform = { name: string; color: string; path?: string; mono?: string };
 

@@ -11,7 +11,7 @@ const seedData = [
     features: [
       { text: "1 Custom HTML Email Template", included: true, order: 1 },
       { text: "Mobile Responsive Design", included: true, order: 2 },
-      { text: "Tested in 20+ Email Clients", included: true, order: 3 },
+      { text: "Tested in 50+ email clients", included: true, order: 3 },
       { text: "Gmail & Outlook Compatible", included: true, order: 4 },
       { text: "1 Revision Round", included: true, order: 5 },
       { text: "2-Day Turnaround", included: true, order: 6 },
@@ -28,7 +28,7 @@ const seedData = [
       { text: "3 Custom HTML Email Templates", included: true, order: 1 },
       { text: "1 Professional HTML Signature", included: true, order: 2 },
       { text: "Mobile Responsive Design", included: true, order: 3 },
-      { text: "Tested in 90+ Email Clients", included: true, order: 4 },
+      { text: "Tested in 50+ email clients", included: true, order: 4 },
       { text: "Platform Integration (Klaviyo/Mailchimp)", included: true, order: 5 },
       { text: "3 Revision Rounds", included: true, order: 6 },
       { text: "Premium Support", included: true, order: 7 },

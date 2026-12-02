@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "../../utils/siteConfig";
 import { RESOURCE_LINKS, SERVICE_GROUPS } from "./navData";
-import "./Navbar.css";
 
 type Menu = "services" | "resources" | null;
 

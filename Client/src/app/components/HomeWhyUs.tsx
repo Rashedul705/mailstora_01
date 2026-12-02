@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { siteConfig } from "../../utils/siteConfig";
-import "./HomeSections.css";
 
 const icon = {
     width: 26,

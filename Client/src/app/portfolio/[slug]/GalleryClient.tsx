@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Image from "next/image";
+import { hostedMedia } from "@/lib/hostedImages";
 
 export default function GalleryClient({ item }: { item: any }) {
     const [galleryTab, setGalleryTab] = useState('All');
@@ -70,8 +71,10 @@ export default function GalleryClient({ item }: { item: any }) {
                 {galleryTab === 'Full Template' ? (
                     <div style={{ width: '100%', display: 'flex', justifyContent: 'center', background: '#fff', borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
                         <img 
-                            src={item.fullTemplateFile} 
-                            alt="Full Template" 
+                            src={hostedMedia(item.fullTemplateFile).src || item.fullTemplateFile} 
+                            alt={`${item.title || "Email template"} full template`} 
+                            width={hostedMedia(item.fullTemplateFile).width || 600}
+                            height={hostedMedia(item.fullTemplateFile).height || 1200}
                             style={{ maxWidth: '100%', height: 'auto', display: 'block' }}
                         />
                     </div>
@@ -79,8 +82,10 @@ export default function GalleryClient({ item }: { item: any }) {
                     <>
                         {activeGalleryImage && activeGalleryImage.imageUrl ? (
                             <img 
-                                src={activeGalleryImage.imageUrl} 
-                                alt={activeGalleryImage.label} 
+                                src={hostedMedia(activeGalleryImage.imageUrl).src || activeGalleryImage.imageUrl} 
+                                alt={`${item.title || "Email template"}: ${activeGalleryImage.label}`} 
+                                width={hostedMedia(activeGalleryImage.imageUrl).width || 600}
+                                height={hostedMedia(activeGalleryImage.imageUrl).height || 800}
                                 style={{ width: '100%', height: 'auto', display: 'block' }}
                             />
                         ) : (
@@ -114,9 +119,10 @@ export default function GalleryClient({ item }: { item: any }) {
                         <div className="thumb-img-wrapper">
                             {img.imageUrl && (
                                 <Image 
-                                    src={img.imageUrl} 
-                                    alt={img.label} 
-                                    fill 
+                                    src={hostedMedia(img.imageUrl).src || img.imageUrl} 
+                                    alt={`${item.title || "Email template"} thumbnail: ${img.label}`} 
+                                    width={hostedMedia(img.imageUrl).width || 120}
+                                    height={hostedMedia(img.imageUrl).height || 160}
                                     sizes="120px"
                                     className="thumb-img" 
                                 />

@@ -17,7 +17,7 @@ const CORE_SERVICES = [
             "Hand-coded clean HTML, no drag & drop",
             "Pixel-perfect conversion from Figma or PSD",
             "Fully mobile responsive design",
-            "Tested across 30+ email clients",
+            "Tested in 50+ email clients",
             "Compatible with Mailchimp, Klaviyo & HubSpot",
             "Fast 24–48h delivery",
         ],

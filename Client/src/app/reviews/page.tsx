@@ -9,8 +9,7 @@ import PageDecor from "../components/PageDecor";
 import FounderBar from "../components/FounderBar";
 import MidCTA from "../components/MidCTA";
 import HomeContact from "../components/HomeContact";
-import { siteConfig } from "../../utils/siteConfig";
-import "../components/HomeSections.css";
+import { REVIEW_COUNT, siteConfig } from "../../utils/siteConfig";
 import "./reviews.css";
 import HomeLink from "../components/HomeLink";
 
@@ -28,7 +27,7 @@ type Review = { _id: string; name: string; role?: string; text: string; rating?:
 
 async function getReviews(): Promise<Review[]> {
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/testimonials`, { cache: "no-store" });
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/testimonials`, { next: { revalidate: 3600 } });
         const json = res.ok ? await res.json() : null;
         return Array.isArray(json?.data) ? json.data : [];
     } catch {
@@ -48,8 +47,13 @@ function Stars({ rating = 5, size = 18 }: { rating?: number; size?: number }) {
     );
 }
 
-const fmt = (iso?: string) =>
-    iso ? new Date(iso).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) : "";
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const fmt = (iso?: string) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
 
 export default async function ReviewsPage() {
     const reviews = (await getReviews())
@@ -63,7 +67,7 @@ export default async function ReviewsPage() {
         "@id": "https://mailstora.com/#mailstora",
         name: "MailStora",
         url: "https://mailstora.com/",
-        aggregateRating: { "@type": "AggregateRating", ratingValue: upwork.rating, reviewCount: upwork.reviews, bestRating: "5" },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: upwork.rating, reviewCount: REVIEW_COUNT, bestRating: "5" },
         review: reviews.slice(0, 10).map((r) => ({
             "@type": "Review",
             author: { "@type": "Person", name: r.name },
@@ -77,7 +81,7 @@ export default async function ReviewsPage() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
 
                 {/* ── Hero with rating summary ── */}
@@ -106,7 +110,7 @@ export default async function ReviewsPage() {
                             <div className="rv-score">
                                 <p className="rv-score-num">{upwork.rating}</p>
                                 <Stars rating={Number(upwork.rating)} size={26} />
-                                <p className="rv-score-label">Average rating from {upwork.reviews} Upwork reviews</p>
+                                <p className="rv-score-label">Average rating from {REVIEW_COUNT} Upwork reviews</p>
                                 <ul className="rv-score-stats">
                                     <li><strong>{upwork.jobSuccess}</strong><span>Job Success</span></li>
                                     <li><strong>{upwork.badge}</strong><span>Upwork badge</span></li>
@@ -166,14 +170,14 @@ export default async function ReviewsPage() {
                         </ul>
                         <p className="rv-more">
                             <a href={UPWORK_FEEDBACK()} target="_blank" rel="noopener noreferrer" className="rv-btn-upwork">
-                                Read all {upwork.feedbackCount} reviews on Upwork
+                                Read all {REVIEW_COUNT} reviews on Upwork
                             </a>
                         </p>
                     </div>
                 </section>
 
                 <FounderBar />
-                <HomeLink />
+                <HomeLink path="/reviews/" />
                 <MidCTA
                     eyebrow="Join our happy clients"
                     title="Get the Same Results for Your Emails"

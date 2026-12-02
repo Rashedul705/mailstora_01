@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
+import { hostedMedia } from "@/lib/hostedImages";
 import RecentWorkSlider, { type WorkItem } from "./RecentWorkSlider";
-import "./RecentWork.css";
 
 type PortfolioItem = {
     _id: string;
@@ -25,6 +25,10 @@ function hasImage(src?: string) {
 
 export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) {
     const shown = items
+        .map((i) => {
+            const media = hostedMedia(i.coverImage);
+            return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width, imageHeight: media.height };
+        })
         .filter((i) => hasImage(i.coverImage))
         .sort((a, b) => Number(b.featuredOnLanding) - Number(a.featuredOnLanding) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
         .slice(0, 10);

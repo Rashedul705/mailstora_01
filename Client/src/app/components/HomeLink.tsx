@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { currentPath } from "@/lib/seo";
-import "./HomeLink.css";
 
 // One contextual link to the homepage from every page, to build the homepage's topical authority.
 // Anchor mix: about 60% the exact target keyword, 40% related / LSI keywords and the brand name.
@@ -40,9 +38,8 @@ export function homeAnchorFor(path: string) {
     return VARIANTS[3 + (b % 5)]; // related keywords
 }
 
-export default async function HomeLink({ inline = false }: { inline?: boolean }) {
-    const path = await currentPath();
-    if (path === "/") return null;
+export default async function HomeLink({ inline = false, path = "/" }: { inline?: boolean; path?: string }) {
+    if (!path || path === "/") return null;
     const v = homeAnchorFor(path);
     const p = (
         <p className="home-link-note">

@@ -10,12 +10,27 @@ import Footer from "../../components/Footer";
 import Breadcrumb from "../../components/Breadcrumb";
 import MidCTA from "../../components/MidCTA";
 import { itemTopics } from "@/lib/portfolioTopics";
+import { hostedSrc } from "@/lib/hostedImages";
+import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../../utils/siteConfig";
 import PreviewTabs from "./PreviewTabs";
 import "./project.css";
 import HomeLink from "../../components/HomeLink";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+    try {
+        const res = await fetch(`${API_BASE}/api/portfolio?limit=200`, { next: { revalidate: 3600 } });
+        const items: { slug?: string }[] = res.ok ? (await res.json()).items || [] : [];
+        const slugs = [...new Set(items.map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean))];
+        return slugs.map((slug) => ({ slug }));
+    } catch {
+        return [];
+    }
+}
 const SITE = "https://mailstora.com";
 
 type Item = {
@@ -44,9 +59,20 @@ type Item = {
 };
 
 async function getPortfolioItem(slug: string): Promise<Item | null> {
+    const lookup = PORTFOLIO_SLUG_ALIASES[slug] || slug;
     try {
-        const res = await fetch(`${API_BASE}/api/portfolio/${slug}`, { cache: "no-store" });
-        return res.ok ? res.json() : null;
+        const res = await fetch(`${API_BASE}/api/portfolio/${lookup}`, { next: { revalidate: 3600 } });
+        if (!res.ok) return null;
+        const item: Item = await res.json();
+        item.slug = canonicalPortfolioSlug(item.slug || lookup);
+        item.title = portfolioDisplayTitle(item.title);
+        if (item.metaTitle) item.metaTitle = portfolioDisplayTitle(item.metaTitle);
+        item.coverImage = hostedSrc(item.coverImage) || item.coverImage;
+        item.desktopImages = item.desktopImages?.map((u) => hostedSrc(u) || u);
+        item.mobileImages = item.mobileImages?.map((u) => hostedSrc(u) || u);
+        item.fullTemplateFile = hostedSrc(item.fullTemplateFile) || item.fullTemplateFile;
+        item.angleViews = item.angleViews?.map((a) => ({ ...a, imageUrl: hostedSrc(a.imageUrl) || a.imageUrl }));
+        return item;
     } catch {
         return null;
     }
@@ -55,7 +81,7 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
 // Same platform or type first, then anything else, so every project shows three neighbours
 async function getRelatedItems(item: Item): Promise<Item[]> {
     try {
-        const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 300 } });
+        const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 3600 } });
         if (!res.ok) return [];
         const all: Item[] = (await res.json()).items || [];
         const others = all.filter((r) => r._id !== item._id);
@@ -72,10 +98,10 @@ async function baseGenerateMetadata({ params }: { params: Promise<{ slug: string
 
     // Own SEO fields first, then a long enough short description, then the portfolio template
     const tpl = await templateMeta("portfolio", { title: item.title, client: item.clientName, platform: item.esp && item.esp !== "Other" ? item.esp : "HTML", excerpt: item.shortDescription, year: item.year });
-    const title = item.metaTitle || tpl.title;
+    const title = portfolioDisplayTitle(item.metaTitle || tpl.title);
     const short = item.shortDescription || "";
     const description = item.metaDescription || (short.length >= 70 ? short : tpl.description);
-    const url = `${SITE}/portfolio/${slug}/`;
+    const url = `${SITE}/portfolio/${canonicalPortfolioSlug(slug)}/`;
     const images = item.coverImage ? [{ url: item.coverImage, alt: item.title }] : [];
     return {
         title,
@@ -156,7 +182,7 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <Navbar />
-            <main className="main pj pj2">
+            <main id="main-content" className="main pj pj2">
                 {/* ── Hero ── */}
                 <header className="pj-hero">
                     <div className="container pj-hero-inner">
@@ -203,7 +229,7 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
                             <div className="pj2-block">
                                 <h2>The Project</h2>
                                 {lines(item.fullDescription).map((p, i) => <p key={i}>{p}</p>)}
-                                <HomeLink inline />
+                                <HomeLink inline path={`/portfolio/${canonicalPortfolioSlug(slug)}/`} />
                             </div>
                         )}
                         {(includedList.length > 0 || (item.compatibility || []).length > 0) && (

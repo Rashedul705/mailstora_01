@@ -15,7 +15,6 @@ import HomeContact from "../components/HomeContact";
 import PageDecor from "../components/PageDecor";
 import FounderBar from "../components/FounderBar";
 import { siteConfig } from "../../utils/siteConfig";
-import "../components/HomeSections.css";
 import "./services.css";
 import HomeLink from "../components/HomeLink";
 
@@ -147,7 +146,7 @@ const check = (
 
 async function getJSON(path: string) {
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}${path}`, { cache: "no-store" });
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}${path}`, { next: { revalidate: 3600 } });
         return res.ok ? await res.json() : null;
     } catch {
         return null;
@@ -174,7 +173,7 @@ export default async function ServicesPage() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
 
                 {/* ── Hero ── */}
@@ -298,7 +297,7 @@ export default async function ServicesPage() {
 
                 <FounderBar />
                 <HomeProcess />
-                <HomeLink />
+                <HomeLink path="/services/" />
                 <MidCTA
                     eyebrow="Not sure where to start?"
                     title="Tell Us What You Need and We Will Recommend the Right Service"

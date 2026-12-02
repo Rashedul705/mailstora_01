@@ -137,7 +137,7 @@ export default function QuoteViewPage() {
     const espDisplay = quote.esp === 'Custom / Other' ? (quote.esp_custom || 'Custom') : (quote.esp || 'N/A');
 
     return (
-        <main style={{ backgroundColor: '#f1f5f9', minHeight: '100vh', paddingBottom: '60px' }}>
+        <main id="main-content" style={{ backgroundColor: '#f1f5f9', minHeight: '100vh', paddingBottom: '60px' }}>
             <Navbar />
             
             <div className="quote-view-container">

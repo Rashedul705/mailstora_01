@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "./bundle.css";
 import Analytics from "./components/Analytics";
 import SiteSchema from "./components/SiteSchema";
 import CookieConsent from "./components/CookieConsent";
 import SiteConfigInit from "./components/SiteConfigInit";
 import PageEditsApplier from "./components/PageEditsApplier";
 import { loadSiteSettings } from "@/lib/siteSettings";
+import { OG_IMAGE } from "@/lib/seo";
 import { siteConfig } from "../utils/siteConfig";
+
+export const revalidate = 3600;
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,7 +27,7 @@ type SeoSettings = {
 // Page Editor changes (Admin › Page Editor)
 async function getPageEdits() {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/page-edits`, { next: { revalidate: 60 } });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/page-edits`, { next: { revalidate: 3600 } });
     return res.ok ? await res.json() : [];
   } catch {
     return [];
@@ -33,7 +36,7 @@ async function getPageEdits() {
 
 async function getSeoSettings(): Promise<SeoSettings> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/seo/settings`, { next: { revalidate: 60 } });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/seo/settings`, { next: { revalidate: 3600 } });
     return res.ok ? await res.json() : {};
   } catch {
     return {};
@@ -49,6 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL("https://mailstora.com"),
     title: "MailStora - Professional HTML Email Templates & Signatures",
     description: "Custom HTML Email Templates & Signatures. Responsive, tested, and compatible with Outlook, Gmail, and major email platforms.",
+    openGraph: { locale: "en_US", siteName: "MailStora", images: [OG_IMAGE] },
     // Favicon and touch icon come from app/icon.png and app/apple-icon.png (the M mark)
     verification: {
       ...(webmaster.google ? { google: webmaster.google } : {}),
@@ -71,6 +75,7 @@ export default async function RootLayout({
         <SiteSchema />
       </head>
       <body className={inter.variable} suppressHydrationWarning>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         {/^GTM-[A-Z0-9]{4,12}$/.test(analytics.gtm || "") && (
           // Google Tag Manager (noscript) for visitors with JavaScript turned off. The main GTM script loads in <Analytics> after cookie consent.
           <noscript dangerouslySetInnerHTML={{ __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${analytics.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe>` }} />

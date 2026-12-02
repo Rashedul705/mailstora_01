@@ -113,7 +113,7 @@ export default function BlogClient({ initialPosts, initialTotal, initialTotalPag
             </section>
 
             <div className="blog-layout">
-                <main className="blog-main">
+                <main id="main-content" className="blog-main">
                     {featuredPost && (
                         <Link href={`/blog/${featuredPost.slug}`} className="featured-post-card">
                             <div className={`featured-post-image ${getCategoryBgClass(featuredPost.category)}`}>

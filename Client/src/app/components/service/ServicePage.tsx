@@ -20,14 +20,13 @@ import HomeContact from "../HomeContact";
 import { siteConfig } from "../../../utils/siteConfig";
 import { SERVICES, type ServiceData } from "./services";
 import RichSections from "./RichSections";
-import "./ServicePage.css";
 import HomeLink from "../HomeLink";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
 async function getJSON(path: string) {
     try {
-        const res = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
+        const res = await fetch(`${API_BASE}${path}`, { next: { revalidate: 3600 } });
         return res.ok ? await res.json() : null;
     } catch {
         return null;
@@ -76,10 +75,10 @@ type Guide = { slug: string; title: string; excerpt?: string; content?: string; 
 // Blog posts that cover this service topic (full posts are needed to read their links and text)
 async function getGuides(slug: string): Promise<Guide[]> {
     try {
-        const list = await fetch(`${API_BASE}/api/blog?limit=30`, { next: { revalidate: 300 } }).then((r) => (r.ok ? r.json() : { posts: [] }));
+        const list = await fetch(`${API_BASE}/api/blog?limit=30`, { next: { revalidate: 3600 } }).then((r) => (r.ok ? r.json() : { posts: [] }));
         const posts: Guide[] = await Promise.all(
             (list.posts || []).map((p: Guide) =>
-                fetch(`${API_BASE}/api/blog/${p.slug}`, { next: { revalidate: 300 } }).then((r) => (r.ok ? r.json() : p)).catch(() => p)
+                fetch(`${API_BASE}/api/blog/${p.slug}`, { next: { revalidate: 3600 } }).then((r) => (r.ok ? r.json() : p)).catch(() => p)
             )
         );
         return postsForTopic(posts, slug, 3);
@@ -141,7 +140,7 @@ export default async function ServicePage({ slug }: { slug: string }) {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Navbar />
-            <main className="main svc">
+            <main id="main-content" className="main svc">
                 <PageDecor />
                 {/* ── Hero ── */}
                 <section className="svc-hero" aria-labelledby="svc-title">
@@ -203,7 +202,7 @@ export default async function ServicePage({ slug }: { slug: string }) {
                             {s.what.slice(1).map((p) => (
                                 <p key={p.slice(0, 20)} className="svc-body">{p}</p>
                             ))}
-                            <HomeLink inline />
+                            <HomeLink inline path={`/${slug}/`} />
                         </div>
                         <aside className="svc-facts" aria-label={`${s.name} at a glance`}>
                             <span className="svc-facts-deco" aria-hidden="true">

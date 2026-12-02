@@ -1,7 +1,32 @@
 import type { NextConfig } from "next";
 
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  {
+    key: "Content-Security-Policy-Report-Only",
+    value: [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'self'",
+      "form-action 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://tagmanager.google.com https://www.google.com https://www.gstatic.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://tagmanager.google.com",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com",
+      "frame-src 'self' https://www.googletagmanager.com",
+    ].join("; "),
+  },
+];
+
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  poweredByHeader: false,
   // Pin the project root: a second package-lock.json in the parent folder made Turbopack pick the wrong root
   turbopack: { root: __dirname },
   // Allow images from your backend and external services
@@ -20,6 +45,7 @@ const nextConfig: NextConfig = {
   async headers() {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, noimageindex' }];
     return [
+      { source: '/:path*', headers: securityHeaders },
       { source: '/Email_Template', headers: noindex },
       { source: '/Email_Template/:path*', headers: noindex },
       { source: '/Email_Template_Index/:path*', headers: noindex },
@@ -30,9 +56,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/portfolio/investment-programes-passport-legacy/',
+        destination: '/portfolio/investment-programs-passport-legacy/',
+        statusCode: 301,
+      },
+      {
         source: '/portfolio/investment-programes/',
-        destination: '/portfolio/investment-programs/',
-        permanent: true,
+        destination: '/portfolio/investment-programs-passport-legacy/',
+        statusCode: 301,
       },
       // Merged service pages (duplicate intent) point to the page that now covers them
       { source: '/psd-to-html-email/', destination: '/figma-to-html-email/', permanent: true },

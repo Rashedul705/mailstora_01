@@ -1,4 +1,4 @@
-import { siteConfig } from "../utils/siteConfig";
+import { REVIEW_COUNT, siteConfig } from "../utils/siteConfig";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
@@ -14,9 +14,12 @@ export function mergeSite(target: Record<string, unknown>, src: Record<string, u
 /** Admin › Site Settings values (cached 60s). Also applies them to the shared siteConfig object on the server. */
 export async function loadSiteSettings(): Promise<Record<string, unknown>> {
     try {
-        const res = await fetch(`${API}/api/seo/site`, { next: { revalidate: 60 } });
+        const res = await fetch(`${API}/api/seo/site`, { next: { revalidate: 3600 } });
         const data = res.ok ? await res.json() : {};
         mergeSite(siteConfig as unknown as Record<string, unknown>, data);
+        // One public review count. Admin may still store a second "feedback" figure; the site shows REVIEW_COUNT.
+        siteConfig.upwork.reviews = REVIEW_COUNT;
+        siteConfig.upwork.feedbackCount = REVIEW_COUNT;
         return data;
     } catch {
         return {};

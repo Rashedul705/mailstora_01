@@ -103,7 +103,7 @@ export default async function CaseStudiesPage() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <Navbar />
-            <main className="main csh">
+            <main id="main-content" className="main csh">
                 {/* ── Hero ── */}
                 <header className="csh-hero">
                     <div className="container">
@@ -233,7 +233,7 @@ export default async function CaseStudiesPage() {
                     </div>
                 </section>
 
-                <HomeLink />
+                <HomeLink path="/case-studies/" />
 
                 <MidCTA eyebrow="Your project next" title="Get Results Like These for Your Emails" text="Share your design or brief and get a free quote within 24 hours." cta="Get a Free Quote" />
                 <HomeContact />

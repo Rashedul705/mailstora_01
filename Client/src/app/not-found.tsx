@@ -2,8 +2,6 @@ import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import NotFoundLogger from "./components/NotFoundLogger";
-import "./components/HomeSections.css";
-
 export const metadata = { title: "Page Not Found | MailStora", robots: { index: false } };
 
 export default function NotFound() {
@@ -11,7 +9,7 @@ export default function NotFound() {
         <>
             <NotFoundLogger />
             <Navbar />
-            <main className="main" style={{ padding: "7rem 1.5rem", textAlign: "center", background: "#fdfaf7" }}>
+            <main id="main-content" className="main" style={{ padding: "7rem 1.5rem", textAlign: "center", background: "#fdfaf7" }}>
                 <p className="home-eyebrow">Error 404</p>
                 <h1 className="hs-title">This page could not be found</h1>
                 <p className="hs-subtitle" style={{ maxWidth: 560, margin: "0 auto 2rem" }}>

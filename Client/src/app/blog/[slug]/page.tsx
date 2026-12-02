@@ -15,6 +15,18 @@ import { SOCIALS } from "../../components/Footer";
 import "./post.css";
 import HomeLink from "../../components/HomeLink";
 
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+    try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/blog?limit=200`, { next: { revalidate: 3600 } });
+        const posts: { slug?: string }[] = res.ok ? (await res.json()).posts || [] : [];
+        return posts.filter((p) => p.slug).map((p) => ({ slug: p.slug as string }));
+    } catch {
+        return [];
+    }
+}
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 const IMG = "/images/media/cropped/";
 
@@ -36,7 +48,7 @@ type Post = {
 
 async function getPost(slug: string): Promise<Post | null> {
     try {
-        const res = await fetch(`${API_BASE}/api/blog/${slug}`, { cache: "no-store" });
+        const res = await fetch(`${API_BASE}/api/blog/${slug}`, { next: { revalidate: 3600 } });
         return res.ok ? res.json() : null;
     } catch {
         return null;
@@ -46,7 +58,7 @@ async function getPost(slug: string): Promise<Post | null> {
 // Related posts: shared tags count most, then same category, then newest
 async function getRelated(post: Post): Promise<Post[]> {
     try {
-        const res = await fetch(`${API_BASE}/api/blog?limit=50`, { next: { revalidate: 300 } });
+        const res = await fetch(`${API_BASE}/api/blog?limit=50`, { next: { revalidate: 3600 } });
         if (!res.ok) return [];
         const data = await res.json();
         const tags = new Set((post.tags || []).map((t) => t.toLowerCase()));
@@ -135,7 +147,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
         return (
             <>
                 <Navbar />
-                <main className="main bp-missing">
+                <main id="main-content" className="main bp-missing">
                     <h1>Post not found</h1>
                     <p>This article may have moved or been unpublished.</p>
                     <Link href="/blog/" className="home-btn-primary">Back to the blog</Link>
@@ -190,7 +202,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />}
             <Navbar />
-            <main className="main bp">
+            <main id="main-content" className="main bp">
                 {/* ── Header: title and meta on the left, featured image on the right ── */}
                 <header className="bp-head">
                     <div className="container bp-head-inner">
@@ -259,7 +271,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
                     <article className="bp-article">
                         {post.excerpt && <p className="bp-lead">{post.excerpt}</p>}
                         <div className="bp-content" dangerouslySetInnerHTML={{ __html: html }} />
-                        <HomeLink inline />
+                        <HomeLink inline path={`/blog/${slug}/`} />
 
                         {topics.length > 0 && (
                             <nav className="bp-topics" aria-label="Services covered in this article">

@@ -17,6 +17,13 @@ import HomeLink from "../../components/HomeLink";
 
 const SITE = "https://mailstora.com";
 
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+    const studies = await getCaseStudies();
+    return studies.map((c) => ({ slug: c.slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const c = await getCaseStudy(slug);
@@ -96,7 +103,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <Navbar />
-            <main className="main csd">
+            <main id="main-content" className="main csd">
                 {/* ── Hero ── */}
                 <header className="csd-hero">
                     <div className="container">
@@ -196,7 +203,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                             </figure>
                         )}
 
-                        <HomeLink inline />
+                        <HomeLink inline path={`/case-studies/${slug}/`} />
                         <Link href={`/portfolio/${c.slug}/`} className="csd-design-link">
                             <span>See the full email design</span>
                             <span aria-hidden="true">→</span>
