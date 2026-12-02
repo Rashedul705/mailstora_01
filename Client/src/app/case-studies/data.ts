@@ -1,3 +1,5 @@
+import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
+
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
 export type CaseStudyItem = {
@@ -40,11 +42,11 @@ type CaseStudyDoc = Omit<CaseStudyItem, "caseStudy"> & Omit<CaseStudyItem["caseS
 
 const toItem = (d: CaseStudyDoc): CaseStudyItem => ({
     _id: d._id, slug: d.slug, title: d.title, clientName: d.clientName, type: d.type, esp: d.esp, industry: d.industry,
-    year: d.year, coverImage: d.coverImage, whatWasIncluded: d.whatWasIncluded, compatibility: d.compatibility, tags: d.tags,
+    year: d.year, coverImage: hostedSrc(d.coverImage) || d.coverImage, whatWasIncluded: d.whatWasIncluded ? rewriteHostedText(d.whatWasIncluded) : d.whatWasIncluded, compatibility: d.compatibility, tags: d.tags,
     updatedAt: d.updatedAt, createdAt: d.createdAt, portfolioSlug: d.portfolioSlug,
     caseStudy: {
-        enabled: true, headline: d.headline, seoTitle: d.seoTitle, seoDescription: d.seoDescription, summary: d.summary,
-        challenge: d.challenge, solution: d.solution, approach: d.approach, results: d.results, duration: d.duration,
+        enabled: true, headline: d.headline, seoTitle: d.seoTitle, seoDescription: d.seoDescription, summary: d.summary ? rewriteHostedText(d.summary) : d.summary,
+        challenge: d.challenge, solution: d.solution, approach: d.approach, results: d.results ? rewriteHostedText(d.results) : d.results, duration: d.duration,
         testimonialQuote: d.testimonialQuote, testimonialAuthor: d.testimonialAuthor, testimonialRole: d.testimonialRole,
     },
 });

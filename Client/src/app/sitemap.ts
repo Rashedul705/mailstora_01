@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { CONCEPT_PROJECTS } from '@/lib/conceptPortfolio';
 import { canonicalPortfolioSlug } from '@/lib/portfolioSlug';
+import { hostedSrc } from '@/lib/hostedImages';
 import { siteConfig } from '../utils/siteConfig';
 
 // Refresh the sitemap at most every hour
@@ -101,7 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(item.updatedAt || SITE_UPDATED),
       changeFrequency: 'yearly',
       priority: 0.5,
-      ...(item.coverImage ? { images: [abs(item.coverImage) as string] } : {}),
+      ...(item.coverImage ? { images: [abs(hostedSrc(item.coverImage) || item.coverImage) as string] } : {}),
     });
   }
 

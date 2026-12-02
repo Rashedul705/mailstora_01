@@ -78,13 +78,36 @@ function pathFromCanonical(base: Metadata): string | undefined {
     }
 }
 
-function ogImages(img: unknown) {
+const REAL_OG = /\/images\/og\/mailstora-og\.jpg$|\/opengraph-image(?:\.jpg)?$|\/portfolio\/concept\/[^/]+\/og\.jpg$/;
+
+function absoluteUrl(src: string) {
+    return src.startsWith("http") ? src : `https://mailstora.com${src.startsWith("/") ? src : `/${src}`}`;
+}
+
+/** Only files that are actually 1200×630 may advertise that size. Anything else uses the site share image. */
+function ogImages(img: unknown): typeof OG_IMAGE[] {
     if (!img) return [OG_IMAGE];
     if (typeof img === "string") {
-        const url = img.startsWith("http") ? img : `https://mailstora.com${img}`;
-        return url.endsWith("/images/og/mailstora-og.jpg") ? [{ ...OG_IMAGE, url }] : [{ url, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_IMAGE.alt }];
+        const url = absoluteUrl(img);
+        return REAL_OG.test(url) ? [{ ...OG_IMAGE, url }] : [OG_IMAGE];
     }
-    return img;
+    if (Array.isArray(img)) {
+        const sized = img.flatMap((item) => {
+            if (!item) return [];
+            if (typeof item === "string") return ogImages(item);
+            if (typeof item === "object" && item && "url" in item) {
+                const url = absoluteUrl(String((item as { url: string }).url));
+                const width = Number((item as { width?: number }).width);
+                const height = Number((item as { height?: number }).height);
+                if (REAL_OG.test(url) || (width === 1200 && height === 630 && /\/og\.(jpg|png|webp)$/.test(url))) {
+                    return [{ ...OG_IMAGE, url, alt: (item as { alt?: string }).alt || OG_IMAGE.alt }];
+                }
+            }
+            return [];
+        });
+        return sized.length ? sized : [OG_IMAGE];
+    }
+    return [OG_IMAGE];
 }
 
 /** Merge admin overrides over a page's built-in metadata. Empty admin fields keep the built-in value. */
@@ -124,14 +147,14 @@ export async function withSeo(base: Metadata, path?: string): Promise<Metadata> 
             url: `https://mailstora.com${p}`,
             title: e?.ogTitle || (baseOg.title as string) || (title as string),
             description: e?.ogDescription || (baseOg.description as string) || (description as string),
-            images: ogImage as string,
+            images: ogImage,
         },
         twitter: {
             card: "summary_large_image",
             title: e?.twitterTitle || e?.ogTitle || (title as string),
             description: e?.twitterDescription || e?.ogDescription || (description as string),
             ...(s.twitterHandle ? { site: s.twitterHandle } : {}),
-            ...(ogImage ? { images: ogImage as string } : {}),
+            images: ogImage.map((image) => image.url),
         },
     };
 }

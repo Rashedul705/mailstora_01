@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
+import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 
 type Item = {
     _id?: string;
@@ -24,7 +25,31 @@ type Item = {
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
 
 /** The strongest real result on a project, for the card badge (never invented) */
-const headline = (i: Item) => i.results?.customMetric || (i.results?.openRate ? `${i.results.openRate} open rate` : '');
+const headline = (i: Item) => {
+    const metric = i.results?.customMetric ? rewriteHostedText(i.results.customMetric) : "";
+    return metric || (i.results?.openRate ? `${i.results.openRate} open rate` : "");
+};
+
+function asCard(item: Item): Item {
+    return {
+        _id: item._id,
+        slug: item.slug,
+        title: item.title,
+        clientName: item.clientName,
+        type: item.type,
+        esp: item.esp,
+        industry: item.industry,
+        coverImage: hostedSrc(item.coverImage) || item.coverImage,
+        shortDescription: item.shortDescription ? rewriteHostedText(item.shortDescription) : item.shortDescription,
+        compatibility: item.compatibility,
+        tags: item.tags,
+        concept: item.concept,
+        results: item.results
+            ? { ...item.results, customMetric: item.results.customMetric ? rewriteHostedText(item.results.customMetric) : item.results.customMetric }
+            : item.results,
+        caseStudy: item.caseStudy ? { enabled: item.caseStudy.enabled } : item.caseStudy,
+    };
+}
 
 function ProjectCard({ item, caseSlug }: { item: Item; caseSlug?: string }) {
     const result = headline(item);
@@ -95,7 +120,9 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
             if (searchQuery) q.set('q', searchQuery);
             try {
                 const data = await (await fetch(`${API}/api/portfolio?${q}`)).json();
-                const remote = ((data.items || []) as Item[]).filter((item) => !local.some((c) => c.slug === item.slug));
+                const remote = ((data.items || []) as Item[])
+                    .map(asCard)
+                    .filter((item) => !local.some((c) => c.slug === item.slug));
                 setItems(page === 1 ? [...local, ...remote] : remote);
                 setTotalPages(data.totalPages || 1);
             } catch (err) {

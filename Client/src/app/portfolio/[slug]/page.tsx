@@ -10,7 +10,7 @@ import Footer from "../../components/Footer";
 import Breadcrumb from "../../components/Breadcrumb";
 import MidCTA from "../../components/MidCTA";
 import { itemTopics } from "@/lib/portfolioTopics";
-import { hostedSrc } from "@/lib/hostedImages";
+import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { CONCEPT_PROJECTS, getConceptProject } from "@/lib/conceptPortfolio";
 import { CLIENT_PROJECTS, getClientProject } from "@/lib/clientPortfolio";
 import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
@@ -85,6 +85,10 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
         item.mobileImages = item.mobileImages?.map((u) => hostedSrc(u) || u);
         item.fullTemplateFile = hostedSrc(item.fullTemplateFile) || item.fullTemplateFile;
         item.angleViews = item.angleViews?.map((a) => ({ ...a, imageUrl: hostedSrc(a.imageUrl) || a.imageUrl }));
+        if (item.fullDescription) item.fullDescription = rewriteHostedText(item.fullDescription);
+        if (item.shortDescription) item.shortDescription = rewriteHostedText(item.shortDescription);
+        if (item.whatWasIncluded) item.whatWasIncluded = rewriteHostedText(item.whatWasIncluded);
+        if (item.results?.customMetric) item.results.customMetric = rewriteHostedText(item.results.customMetric);
         return item;
     } catch {
         return local ? { ...local, desktopImages: [], mobileImages: [] } : null;
@@ -98,7 +102,15 @@ async function getRelatedItems(item: Item): Promise<Item[]> {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 3600 } });
         if (!res.ok) return siblings;
         const all: Item[] = (await res.json()).items || [];
-        const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug);
+        const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug).map((r) => ({
+            _id: r._id,
+            slug: canonicalPortfolioSlug(r.slug),
+            title: r.title,
+            clientName: r.clientName,
+            type: r.type,
+            esp: r.esp,
+            coverImage: hostedSrc(r.coverImage) || r.coverImage,
+        }));
         const picked = [...others.filter((r) => r.esp === item.esp || r.type === item.type), ...others].filter((r, i, a) => a.indexOf(r) === i).slice(0, 3);
         return item.concept ? siblings : picked;
     } catch {

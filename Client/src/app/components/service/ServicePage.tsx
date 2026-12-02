@@ -21,6 +21,7 @@ import { siteConfig } from "../../../utils/siteConfig";
 import { SERVICES, type ServiceData } from "./services";
 import RichSections from "./RichSections";
 import HomeLink from "../HomeLink";
+import { hostedSrc } from "@/lib/hostedImages";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
@@ -133,7 +134,10 @@ export default async function ServicePage({ slug }: { slug: string }) {
     };
 
     const related = s.related.map((r) => ({ slug: r, ...SERVICES[r] })).filter((r) => r.name);
-    const recentItems = Array.isArray(portfolio?.items) ? portfolio.items : [];
+    const recentItems = (Array.isArray(portfolio?.items) ? portfolio.items : []).map((item: WorkItem & { _id?: string; coverImage?: string }) => ({
+        ...item,
+        coverImage: hostedSrc(item.coverImage) || item.coverImage,
+    }));
     const work = s.showWork ? [] : workForTopic(recentItems as WorkItem[], slug, 3);
 
     return (
