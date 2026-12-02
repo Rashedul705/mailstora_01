@@ -13,6 +13,7 @@ import "./portfolio-v2.css";
 import PortfolioClient from "./PortfolioClient";
 import { getCaseStudies } from "../case-studies/data";
 import { hostedSrc } from "@/lib/hostedImages";
+import { CONCEPT_PROJECTS, mergeConceptFirst } from "@/lib/conceptPortfolio";
 import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
@@ -63,10 +64,19 @@ function present(p: ProjectLink): ProjectLink {
 
 export default async function PortfolioPage() {
     const data = await getPortfolioData();
-    const stats = data.stats;
     const featured = (Array.isArray(data.featured) ? data.featured : []).map(present);
-    const itemsData = { ...data.itemsData, items: (data.itemsData.items || []).map(present) };
-    const all = data.all.map(present);
+    const apiAll = data.all.map(present);
+    const all = mergeConceptFirst(apiAll);
+    const itemsData = { ...data.itemsData, items: mergeConceptFirst((data.itemsData.items || []).map(present)) };
+    const known = new Set(apiAll.map((p) => p.slug));
+    const extra = CONCEPT_PROJECTS.filter((c) => !known.has(c.slug));
+    const stats = {
+        ...data.stats,
+        total: data.all.length ? Number(data.stats.total || 0) + extra.length : data.stats.total,
+        emailTemplates: data.all.length
+            ? Number(data.stats.emailTemplates || 0) + extra.filter((c) => c.type === "Email Template").length
+            : CONCEPT_PROJECTS.filter((c) => c.type === "Email Template").length,
+    };
     const allCases = await getCaseStudies();
     const cases = allCases.slice(0, 4);
     const caseSlugs = Object.fromEntries(allCases.filter((c) => c.portfolioSlug).map((c) => [c.portfolioSlug as string, c.slug]));
@@ -161,8 +171,11 @@ export default async function PortfolioPage() {
                 <MidCTA
                     eyebrow="Like what you see?"
                     title="Get a Custom Email Template Built for Your Brand"
-                    text="Share your design or brand guide and get a free quote within 24 hours."
+                    text="Share your design or brand guide and get a free quote within 24 hours, or book a call to talk it through."
                     cta="Get a Free Quote"
+                    href="/quote/"
+                    secondaryCta="Book a Call"
+                    secondaryHref="/schedule/"
                 />
                 <HomeContact />
             </main>

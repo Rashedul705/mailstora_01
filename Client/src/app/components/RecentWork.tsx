@@ -14,6 +14,7 @@ type PortfolioItem = {
     coverImage?: string;
     featuredOnLanding?: boolean;
     sortOrder?: number;
+    concept?: boolean;
 };
 
 // Local cover images that are missing from /public would render as broken tiles, so skip them.
@@ -27,7 +28,7 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
     const shown = items
         .map((i) => {
             const media = hostedMedia(i.coverImage);
-            return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width, imageHeight: media.height };
+            return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width || 800, imageHeight: media.height || 1000 };
         })
         .filter((i) => hasImage(i.coverImage))
         .sort((a, b) => Number(b.featuredOnLanding) - Number(a.featuredOnLanding) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))

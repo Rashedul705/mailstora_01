@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   // Allow images from your backend and external services
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: 'https', hostname: '**.netlify.app' },
       { protocol: 'https', hostname: 'i.ibb.co' },

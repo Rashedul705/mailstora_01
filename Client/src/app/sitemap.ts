@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { CONCEPT_PROJECTS } from '@/lib/conceptPortfolio';
 import { canonicalPortfolioSlug } from '@/lib/portfolioSlug';
 import { siteConfig } from '../utils/siteConfig';
 
@@ -79,9 +80,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getJSON('/api/seo/noindex'),
   ]);
 
-  for (const item of portfolio?.items || []) {
+  const seenPortfolio = new Set<string>();
+  for (const concept of CONCEPT_PROJECTS) {
+    seenPortfolio.add(concept.slug);
     routes.push({
-      url: `${base}/portfolio/${canonicalPortfolioSlug(item.slug)}/`,
+      url: `${base}/portfolio/${concept.slug}/`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      images: [abs(concept.ogImage) as string],
+    });
+  }
+
+  for (const item of portfolio?.items || []) {
+    const slug = canonicalPortfolioSlug(item.slug);
+    if (seenPortfolio.has(slug)) continue;
+    seenPortfolio.add(slug);
+    routes.push({
+      url: `${base}/portfolio/${slug}/`,
       lastModified: new Date(item.updatedAt || SITE_UPDATED),
       changeFrequency: 'yearly',
       priority: 0.5,

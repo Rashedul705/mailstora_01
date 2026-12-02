@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
+import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
 
 type Item = {
     _id?: string;
@@ -14,6 +15,8 @@ type Item = {
     coverImage?: string;
     shortDescription?: string;
     compatibility?: string[];
+    tags?: string[];
+    concept?: boolean;
     results?: { openRate?: string; clickRate?: string; deliveryTime?: string; customMetric?: string };
     caseStudy?: { enabled?: boolean };
 };
@@ -30,8 +33,9 @@ function ProjectCard({ item, caseSlug }: { item: Item; caseSlug?: string }) {
             <Link href={`/portfolio/${item.slug}/`} className="pf-card-link" aria-label={`View ${item.title}`}>
                 <div className="pf-card-media">
                     {item.coverImage && (
-                        <Image src={item.coverImage} alt={item.title} width={600} height={800} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" />
+                        <Image src={item.coverImage} alt={`${item.title} email template`} width={800} height={1000} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" />
                     )}
+                    {item.concept && <span className="pf-badge-concept">Concept design</span>}
                     <span className="pf-card-type">{item.type || 'Email Template'}</span>
                     {result && <span className="pf-card-result">{result}</span>}
                 </div>
@@ -74,6 +78,16 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
             setIsFirstRender(false);
             return;
         }
+        const matches = (item: Item) => {
+            if (activeTab && item.type !== activeTab) return false;
+            if (activeEsp && item.esp !== activeEsp) return false;
+            if (searchQuery) {
+                const hay = `${item.title} ${item.clientName || ""} ${item.industry || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
+                if (!hay.includes(searchQuery.toLowerCase())) return false;
+            }
+            return true;
+        };
+        const local = (CONCEPT_PROJECTS as Item[]).filter(matches);
         const fetchItems = async () => {
             const q = new URLSearchParams({ page: String(page), limit: String(limit), sort });
             if (activeTab) q.set('type', activeTab);
@@ -81,10 +95,12 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
             if (searchQuery) q.set('q', searchQuery);
             try {
                 const data = await (await fetch(`${API}/api/portfolio?${q}`)).json();
-                setItems(data.items || []);
+                const remote = ((data.items || []) as Item[]).filter((item) => !local.some((c) => c.slug === item.slug));
+                setItems(page === 1 ? [...local, ...remote] : remote);
                 setTotalPages(data.totalPages || 1);
             } catch (err) {
                 console.error(err);
+                setItems(local);
             }
         };
         const timer = setTimeout(fetchItems, 250);

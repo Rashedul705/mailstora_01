@@ -126,6 +126,21 @@
     text-decoration: none;
 }
 
+.recent-work-concept {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    z-index: 2;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 .recent-work-thumb {
     position: relative;
     display: block;

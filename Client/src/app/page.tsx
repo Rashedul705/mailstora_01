@@ -1,3 +1,4 @@
+import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
 import { withSeo } from "@/lib/seo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -90,7 +91,10 @@ export default async function Home() {
         <HomeServices />
         <HomeProcess />
       <Platforms />
-      <RecentWork items={Array.isArray(data.portfolio?.items) ? data.portfolio.items : []} />
+      <RecentWork items={[
+        ...CONCEPT_PROJECTS.filter((item) => item.featuredOnLanding),
+        ...(Array.isArray(data.portfolio?.items) ? data.portfolio.items : []).filter((item: { slug?: string }) => !CONCEPT_PROJECTS.some((c) => c.slug === item.slug)),
+      ]} />
       <MidCTA />
       <HomeReviews reviews={Array.isArray(data.testimonials?.data) ? data.testimonials.data : []} />
       <HomeWhyUs />
