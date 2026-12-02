@@ -56,10 +56,10 @@ function Phone({ frame, alt }: { frame: Frame; alt: string }) {
 /** Desktop / Mobile preview of the email: a browser window or a phone frame. */
 export default function PreviewTabs({ title, label, desktop, mobile, desktopSize, mobileSize, pair }: Props) {
     const [view, setView] = useState<"desktop" | "mobile">("desktop");
-    const mobileSrc = mobile || desktop;
     const alt = `${title}, HTML email designed and coded by MailStora`;
     const deskFrame: Frame | undefined = desktop ? { src: desktop, width: desktopSize?.width || 1200, height: desktopSize?.height || 1600 } : undefined;
-    const phoneFrame: Frame | undefined = mobileSrc ? { src: mobileSrc, width: mobileSize?.width || 750, height: mobileSize?.height || 1600 } : undefined;
+    // A missing mobile file is not replaced with the desktop image.
+    const phoneFrame: Frame | undefined = mobile && mobile !== desktop ? { src: mobile, width: mobileSize?.width || 750, height: mobileSize?.height || 1600 } : undefined;
 
     if (pair && deskFrame && phoneFrame) {
         return (
@@ -76,6 +76,15 @@ export default function PreviewTabs({ title, label, desktop, mobile, desktopSize
                     <Phone frame={phoneFrame} alt={`${alt}, mobile view`} />
                 </div>
                 <p className="pj-preview-hint">Scroll inside each frame to read the full email.</p>
+            </div>
+        );
+    }
+
+    if (deskFrame && !phoneFrame) {
+        return (
+            <div className="pj-preview is-solo">
+                <Window label={label} frame={deskFrame} alt={alt} priority />
+                <p className="pj-preview-hint">Scroll inside the frame to see the whole image. A separate mobile render is not on file for this project.</p>
             </div>
         );
     }

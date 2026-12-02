@@ -200,8 +200,17 @@
 
 /* Concept detail: full-width scrolling frames, no hero overlap */
 .pj-hero-inner--solo { grid-template-columns: minmax(0, 760px); }
-.pj2.pj2-concept .pj-hero { padding-bottom: 2.5rem; }
-.pj2.pj2-concept .pj2-factbox { margin-top: 1.5rem; }
+.pj-preview.is-solo { align-items: stretch; }
+.pj-preview.is-solo .pj-window { max-width: 720px; width: 100%; margin: 0 auto; }
+.pj2.pj2-frames .pj-preview.is-solo .pj-window-body {
+    max-height: min(72vh, 720px);
+    overflow-y: auto;
+}
+.pj2.pj2-frames .pj-preview.is-solo .pj-window:hover .pj-window-body img { transform: none; }
+.pj-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.pj-tags li { padding: 0.3rem 0.7rem; border-radius: 999px; background: #f8fafc; border: 1px solid var(--pj-line); color: #334155; font-size: 0.82rem; font-weight: 700; }
+.pj2.pj2-frames .pj-hero { padding-bottom: 2.5rem; }
+.pj2.pj2-frames .pj2-factbox { margin-top: 1.5rem; }
 .pj2.pj2-concept .pj-preview.is-pair .pj-window-body,
 .pj2.pj2-concept .pj-preview.is-pair .pj-phone-screen {
     height: min(72vh, 720px);
