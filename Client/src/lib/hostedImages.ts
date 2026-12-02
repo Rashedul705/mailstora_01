@@ -39,3 +39,13 @@ export function hostedMedia(url?: string): HostedMedia {
 export function hostedSrc(url?: string) {
     return hostedMedia(url).src;
 }
+
+/** Replace known ImgBB URLs inside a longer string, and the leftover "40+ email clients" line. */
+export function rewriteHostedText(value: string) {
+    return value
+        .replace(/https?:\/\/i\.ibb\.co\/[^/\s"'<>]+\/([^/\s"'<>?#]+)/g, (full, file) => {
+            const name = decodeURIComponent(file);
+            return HOSTED[name] ? `/images/portfolio/hosted/${name}` : full;
+        })
+        .replace(/40\+ email clients/gi, "50+ email clients");
+}

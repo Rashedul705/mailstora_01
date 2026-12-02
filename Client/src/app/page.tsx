@@ -1,5 +1,5 @@
 import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
-import { withSeo } from "@/lib/seo";
+import { OG_IMAGE, withSeo } from "@/lib/seo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import FounderBar from "./components/FounderBar";
@@ -26,7 +26,8 @@ const baseMetadata: Metadata = {
   description: "MailStora is a founder-led HTML email development agency. Hand-coded, Outlook-tested email templates, Klaviyo flows and email signatures, delivered in 24–48h.",
   alternates: {
     canonical: "https://mailstora.com/"
-  }
+  },
+  openGraph: { images: [OG_IMAGE] },
 };
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -13,7 +13,7 @@ const seedData = [
     year: "2024",
     shortDescription: "Fully responsive HTML email template for a seasonal campaign.",
     fullDescription: "Canadian Choice needed a responsive email template for their seasonal campaign. The old template was breaking in Outlook. We rebuilt it from scratch with hand-coded HTML and inline CSS.",
-    whatWasIncluded: "Custom HTML + inline CSS\nMobile-first responsive layout\nTested in 20+ email clients",
+    whatWasIncluded: "Custom HTML + inline CSS\nMobile-first responsive layout\nTested in 50+ email clients",
     coverImage: "/images/email1.jpg", 
     cardBackground: "navy",
     desktopImages: ["/images/email1.jpg"],

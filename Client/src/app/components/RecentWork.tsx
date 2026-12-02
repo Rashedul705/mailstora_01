@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import Link from "next/link";
 import { hostedMedia } from "@/lib/hostedImages";
-import RecentWorkSlider, { type WorkItem } from "./RecentWorkSlider";
+import RecentWorkSlider from "./RecentWorkSlider";
 
 type PortfolioItem = {
     _id: string;
@@ -50,7 +50,17 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
                     </p>
                 </header>
 
-                <RecentWorkSlider items={shown as WorkItem[]} />
+                <RecentWorkSlider items={shown.map((item) => ({
+                    _id: item._id,
+                    title: item.title,
+                    slug: item.slug,
+                    industry: item.industry,
+                    esp: item.esp,
+                    coverImage: item.coverImage || "",
+                    imageWidth: item.imageWidth,
+                    imageHeight: item.imageHeight,
+                    concept: item.concept,
+                }))} />
 
                 <div className="recent-work-more">
                     <Link href="/portfolio/" className="recent-work-btn">

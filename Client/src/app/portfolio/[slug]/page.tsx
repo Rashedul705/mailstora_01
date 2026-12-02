@@ -10,10 +10,10 @@ import Footer from "../../components/Footer";
 import Breadcrumb from "../../components/Breadcrumb";
 import MidCTA from "../../components/MidCTA";
 import { itemTopics } from "@/lib/portfolioTopics";
-import { hostedSrc } from "@/lib/hostedImages";
+import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { CONCEPT_PROJECTS, getConceptProject } from "@/lib/conceptPortfolio";
+import { CLIENT_PROJECTS, getClientProject } from "@/lib/clientPortfolio";
 import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
-import { siteConfig } from "../../../utils/siteConfig";
 import PreviewTabs from "./PreviewTabs";
 import "./project.css";
 import HomeLink from "../../components/HomeLink";
@@ -26,10 +26,14 @@ export async function generateStaticParams() {
     try {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=200`, { next: { revalidate: 3600 } });
         const items: { slug?: string }[] = res.ok ? (await res.json()).items || [] : [];
-        const slugs = [...new Set([...CONCEPT_PROJECTS.map((p) => p.slug), ...items.map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean)])];
+        const slugs = [...new Set([
+            ...CONCEPT_PROJECTS.map((p) => p.slug),
+            ...CLIENT_PROJECTS.map((p) => p.slug),
+            ...items.map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean),
+        ])];
         return slugs.map((slug) => ({ slug }));
     } catch {
-        return CONCEPT_PROJECTS.map((p) => ({ slug: p.slug }));
+        return [...CONCEPT_PROJECTS, ...CLIENT_PROJECTS].map((p) => ({ slug: p.slug }));
     }
 }
 const SITE = "https://mailstora.com";
@@ -68,9 +72,10 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
     const concept = getConceptProject(slug);
     if (concept) return concept;
     const lookup = PORTFOLIO_SLUG_ALIASES[slug] || slug;
+    const local = getClientProject(lookup) || getClientProject(slug);
     try {
         const res = await fetch(`${API_BASE}/api/portfolio/${lookup}`, { next: { revalidate: 3600 } });
-        if (!res.ok) return null;
+        if (!res.ok) return local ? { ...local, desktopImages: [], mobileImages: [] } : null;
         const item: Item = await res.json();
         item.slug = canonicalPortfolioSlug(item.slug || lookup);
         item.title = portfolioDisplayTitle(item.title);
@@ -80,9 +85,13 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
         item.mobileImages = item.mobileImages?.map((u) => hostedSrc(u) || u);
         item.fullTemplateFile = hostedSrc(item.fullTemplateFile) || item.fullTemplateFile;
         item.angleViews = item.angleViews?.map((a) => ({ ...a, imageUrl: hostedSrc(a.imageUrl) || a.imageUrl }));
+        if (item.fullDescription) item.fullDescription = rewriteHostedText(item.fullDescription);
+        if (item.shortDescription) item.shortDescription = rewriteHostedText(item.shortDescription);
+        if (item.whatWasIncluded) item.whatWasIncluded = rewriteHostedText(item.whatWasIncluded);
+        if (item.results?.customMetric) item.results.customMetric = rewriteHostedText(item.results.customMetric);
         return item;
     } catch {
-        return null;
+        return local ? { ...local, desktopImages: [], mobileImages: [] } : null;
     }
 }
 
@@ -93,11 +102,19 @@ async function getRelatedItems(item: Item): Promise<Item[]> {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 3600 } });
         if (!res.ok) return siblings;
         const all: Item[] = (await res.json()).items || [];
-        const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug);
+        const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug).map((r) => ({
+            _id: r._id,
+            slug: canonicalPortfolioSlug(r.slug),
+            title: r.title,
+            clientName: r.clientName,
+            type: r.type,
+            esp: r.esp,
+            coverImage: hostedSrc(r.coverImage) || r.coverImage,
+        }));
         const picked = [...others.filter((r) => r.esp === item.esp || r.type === item.type), ...others].filter((r, i, a) => a.indexOf(r) === i).slice(0, 3);
         return item.concept ? siblings : picked;
     } catch {
-        return item.concept ? siblings : [];
+        return item.concept ? siblings : CLIENT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
     }
 }
 
@@ -157,7 +174,6 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
     ].filter((g, i, a) => g.src && g.src !== item.coverImage && a.findIndex((x) => x.src === g.src) === i);
     const caseStudy = await getCaseStudyForProject(slug);
     const hasCase = !!caseStudy;
-    const wa = `https://wa.me/${siteConfig.founder.whatsapp}?text=${encodeURIComponent(`Hi, I saw "${item.title}" in your portfolio and want something similar.`)}`;
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -185,6 +201,9 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
     };
 
     // Every fact appears once: in the facts bar
+    const desktopSrc = item.desktopImages?.find(Boolean) || item.coverImage;
+    const mobileSrc = item.mobileImages?.find((src) => src && src !== desktopSrc);
+    const hasMobile = Boolean(mobileSrc);
     const facts = [["Client", item.clientName], ["Platform", item.esp !== "Other" ? item.esp : ""], ["Industry", item.industry], ["Delivered in", r.deliveryTime], ["Year", item.year]].filter(([, v]) => v) as [string, string][];
     const metrics = results.filter((x) => x.label !== "Delivery");
     // "Tested in ..." is shown once, as client labels, so drop it from the included list
@@ -194,51 +213,51 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <Navbar />
-            <main id="main-content" className={`main pj pj2${item.concept ? " pj2-concept" : ""}`}>
+            <main id="main-content" className={`main pj pj2 pj2-frames${item.concept ? " pj2-concept" : ""}`}>
                 {/* ── Hero ── */}
                 <header className="pj-hero">
-                    <div className={`container pj-hero-inner${item.concept ? " pj-hero-inner--solo" : ""}`}>
+                    <div className="container pj-hero-inner pj-hero-inner--solo">
                         <div className="pj-hero-copy">
                             <Breadcrumb items={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }, { label: item.title, url: `/portfolio/${slug}/` }]} />
                             {item.concept && <p className="pj-concept-badge">Concept design</p>}
                             {item.type && <p className="pj2-type">{item.type}</p>}
                             <h1>{item.title}</h1>
                             {item.shortDescription && <p className="pj-lead">{item.shortDescription}</p>}
+                            {!!item.tags?.length && (
+                                <ul className="pj-tags" aria-label="Tags">
+                                    {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                                </ul>
+                            )}
                             <div className="pj-actions">
                                 <Link href="/quote/" className="home-btn-primary">Get a Similar Email</Link>
                                 <Link href="/schedule/" className="pj-btn-ghost">Book a Call</Link>
-                                {item.liveHtml && <a className="pj-btn-ghost" href={item.liveHtml} target="_blank" rel="noopener noreferrer">View live HTML</a>}
+                                {(item.liveHtml || (item.fullTemplateFile && /\.html?$/i.test(item.fullTemplateFile))) && (
+                                    <a className="pj-btn-ghost" href={item.liveHtml || item.fullTemplateFile} target="_blank" rel="noopener noreferrer">View live HTML</a>
+                                )}
                                 {hasCase && <Link href={`/case-studies/${caseStudy?.slug}/`} className="pj-btn-ghost">Read the Case Study</Link>}
-                                {!item.concept && !hasCase && <a href={wa} target="_blank" rel="noopener noreferrer" className="pj-btn-ghost">Ask on WhatsApp</a>}
                             </div>
                         </div>
-                        {!item.concept && (
-                            <PreviewTabs
-                                title={item.title}
-                                label={`${item.clientName} · ${item.esp || "HTML email"}`}
-                                desktop={item.desktopImages?.[0] || item.coverImage}
-                                mobile={item.mobileImages?.[0]}
-                            />
-                        )}
                     </div>
                 </header>
 
-                {item.concept && (
-                    <section className="pj-stage" aria-label="Desktop and mobile preview">
+                {desktopSrc && (
+                    <section className="pj-stage" aria-label={hasMobile ? "Desktop and mobile preview" : "Desktop preview"}>
                         <div className="container">
                             <div className="pj-stage-head">
                                 <div>
-                                    <p className="pj-stage-kicker">Desktop and mobile</p>
-                                    <h2>The full email</h2>
+                                    <p className="pj-stage-kicker">{hasMobile ? "Desktop and mobile" : "Desktop preview"}</p>
+                                    <h2>{hasMobile ? "The full email" : "The email"}</h2>
                                 </div>
-                                {item.liveHtml && <a className="pj-live" href={item.liveHtml} target="_blank" rel="noopener noreferrer">View live HTML</a>}
+                                {(item.liveHtml || (item.fullTemplateFile && /\.html?$/i.test(item.fullTemplateFile))) && (
+                                    <a className="pj-live" href={item.liveHtml || item.fullTemplateFile} target="_blank" rel="noopener noreferrer">View live HTML</a>
+                                )}
                             </div>
                             <PreviewTabs
-                                pair
+                                pair={hasMobile}
                                 title={item.title}
                                 label={`${item.clientName} · ${item.esp || "HTML email"}`}
-                                desktop={item.desktopImages?.[0]}
-                                mobile={item.mobileImages?.[0]}
+                                desktop={desktopSrc}
+                                mobile={mobileSrc}
                                 desktopSize={item.desktopSize}
                                 mobileSize={item.mobileSize}
                             />

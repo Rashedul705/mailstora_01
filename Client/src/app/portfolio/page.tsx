@@ -12,7 +12,7 @@ import "./PortfolioPage.css";
 import "./portfolio-v2.css";
 import PortfolioClient from "./PortfolioClient";
 import { getCaseStudies } from "../case-studies/data";
-import { hostedSrc } from "@/lib/hostedImages";
+import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { CONCEPT_PROJECTS, mergeConceptFirst } from "@/lib/conceptPortfolio";
 import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return withSeo(baseMetadata());
 }
 
-type ProjectLink = { slug: string; title: string; type?: string; esp?: string; clientName?: string; coverImage?: string; results?: { customMetric?: string; openRate?: string }; caseStudy?: { enabled?: boolean; headline?: string; summary?: string; results?: string } };
+type ProjectLink = { slug: string; title: string; type?: string; esp?: string; clientName?: string; industry?: string; coverImage?: string; shortDescription?: string; results?: { customMetric?: string; openRate?: string; clickRate?: string; deliveryTime?: string }; caseStudy?: { enabled?: boolean; headline?: string; summary?: string; results?: string } };
 
 async function getPortfolioData() {
     const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
@@ -55,10 +55,17 @@ async function getPortfolioData() {
 
 function present(p: ProjectLink): ProjectLink {
     return {
-        ...p,
         slug: canonicalPortfolioSlug(p.slug),
         title: portfolioDisplayTitle(p.title),
+        type: p.type,
+        esp: p.esp,
+        clientName: p.clientName,
+        industry: p.industry,
         coverImage: hostedSrc(p.coverImage) || p.coverImage,
+        shortDescription: p.shortDescription ? rewriteHostedText(p.shortDescription) : p.shortDescription,
+        results: p.results
+            ? { ...p.results, customMetric: p.results.customMetric ? rewriteHostedText(p.results.customMetric) : p.results.customMetric }
+            : p.results,
     };
 }
 

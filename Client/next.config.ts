@@ -72,6 +72,9 @@ const nextConfig: NextConfig = {
       { source: '/company-email-signature-deployment/', destination: '/html-email-signature-design/', permanent: true },
       { source: '/process/', destination: '/', permanent: true },
       { source: '/zoho-campaigns-email-templates/', destination: '/html-email-template-development/', permanent: true },
+      // trailingSlash makes the opengraph file route 404. This URL serves the real 1200×630 image.
+      { source: '/opengraph-image', destination: '/images/og/mailstora-og.jpg', permanent: true },
+      { source: '/opengraph-image/', destination: '/images/og/mailstora-og.jpg', permanent: true },
     ];
   },
 
