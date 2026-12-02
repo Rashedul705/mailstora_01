@@ -7,10 +7,11 @@ import PageHero from "../components/PageHero";
 import PageDecor from "../components/PageDecor";
 import HomeContact from "../components/HomeContact";
 import HomeProcess from "../components/HomeProcess";
+import EmailLink from "../components/EmailLink";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
 import { Suspense } from "react";
-import BookingWidget from "./BookingWidget";
+import BookingWidget, { BookingNotices } from "./BookingWidget";
 
 const { upwork, stats } = siteConfig;
 
@@ -24,7 +25,7 @@ export default function Page() {
     return (
         <>
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
                 <PageHero
                     eyebrow="Free Consultation"
@@ -40,11 +41,15 @@ export default function Page() {
                     </ul>
                 </PageHero>
                 <div className="container bk-wrap">
+                    <p className="bk-fallback">
+                        Pick a date and time in the calendar. If it does not appear, email <EmailLink /> or use the <a href="/contact/">contact form</a> and we will book the call with you.
+                    </p>
                     <Suspense fallback={null}>
-                        <BookingWidget />
+                        <BookingNotices />
                     </Suspense>
+                    <BookingWidget />
                 </div>
-                <HomeLink />
+                <HomeLink path="/schedule/" />
                 <HomeContact />
                 <HomeProcess />
             </main>

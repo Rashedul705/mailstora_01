@@ -12,6 +12,8 @@ import "./PortfolioPage.css";
 import "./portfolio-v2.css";
 import PortfolioClient from "./PortfolioClient";
 import { getCaseStudies } from "../case-studies/data";
+import { hostedSrc } from "@/lib/hostedImages";
+import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
 
@@ -28,10 +30,10 @@ async function getPortfolioData() {
     
     try {
         const [statsRes, featuredRes, itemsRes, allRes] = await Promise.all([
-            fetch(`${API_BASE}/api/portfolio/counts`, { cache: 'no-store' }).catch(() => null),
-            fetch(`${API_BASE}/api/portfolio/featured`, { cache: 'no-store' }).catch(() => null),
-            fetch(`${API_BASE}/api/portfolio?page=1&limit=9&sort=latest`, { cache: 'no-store' }).catch(() => null),
-            fetch(`${API_BASE}/api/portfolio?page=1&limit=200&sort=latest`, { cache: 'no-store' }).catch(() => null)
+            fetch(`${API_BASE}/api/portfolio/counts`, { next: { revalidate: 3600 } }).catch(() => null),
+            fetch(`${API_BASE}/api/portfolio/featured`, { next: { revalidate: 3600 } }).catch(() => null),
+            fetch(`${API_BASE}/api/portfolio?page=1&limit=9&sort=latest`, { next: { revalidate: 3600 } }).catch(() => null),
+            fetch(`${API_BASE}/api/portfolio?page=1&limit=200&sort=latest`, { next: { revalidate: 3600 } }).catch(() => null)
         ]);
 
         return {
@@ -50,8 +52,21 @@ async function getPortfolioData() {
     }
 }
 
+function present(p: ProjectLink): ProjectLink {
+    return {
+        ...p,
+        slug: canonicalPortfolioSlug(p.slug),
+        title: portfolioDisplayTitle(p.title),
+        coverImage: hostedSrc(p.coverImage) || p.coverImage,
+    };
+}
+
 export default async function PortfolioPage() {
-    const { stats, featured, itemsData, all } = await getPortfolioData();
+    const data = await getPortfolioData();
+    const stats = data.stats;
+    const featured = (Array.isArray(data.featured) ? data.featured : []).map(present);
+    const itemsData = { ...data.itemsData, items: (data.itemsData.items || []).map(present) };
+    const all = data.all.map(present);
     const allCases = await getCaseStudies();
     const cases = allCases.slice(0, 4);
     const caseSlugs = Object.fromEntries(allCases.filter((c) => c.portfolioSlug).map((c) => [c.portfolioSlug as string, c.slug]));
@@ -59,7 +74,7 @@ export default async function PortfolioPage() {
     return (
         <>
             <Navbar />
-            <main className="main portfolio-page-wrapper">
+            <main id="main-content" className="main portfolio-page-wrapper">
                 <PageDecor />
                 <PageHero
                     eyebrow="Our Portfolio"
@@ -141,7 +156,7 @@ export default async function PortfolioPage() {
                     </nav>
                 )}
 
-                <HomeLink />
+                <HomeLink path="/portfolio/" />
 
                 <MidCTA
                     eyebrow="Like what you see?"

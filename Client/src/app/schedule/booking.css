@@ -1,5 +1,7 @@
 /* Public booking calendar on /schedule/ */
 .bk-wrap { padding: 56px 0 24px; }
+.bk-fallback { max-width: 1040px; margin: 0 auto 18px; color: #334155; }
+.bk-fallback a { color: #c2410c; font-weight: 700; }
 .bk { max-width: 1040px; margin: 0 auto; }
 .bk-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
 .bk-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px -18px rgba(15, 23, 42, .25); }

@@ -78,8 +78,9 @@ const SECTIONS = (): LegalSection[] => [
         id: "cookies",
         title: "Cookies",
         body: [
-            "The public website uses only the cookies needed for it to work, such as keeping the admin area secure. We do not use advertising cookies.",
-            "If we add analytics or other optional cookies in the future, we will update this policy and ask for your consent where the law requires it.",
+            "The public website uses cookies that are needed for it to work, such as keeping the admin area secure. We do not use advertising cookies and we do not sell your information.",
+            "We also use Google Tag Manager (container GTM-PD8M6KDN). After you accept cookies, Tag Manager may load analytics tools such as Google Analytics. Those tools set analytics cookies and collect information like pages visited, device type and a cookie identifier, so we can see how the site is used.",
+            "You can accept or decline analytics cookies in the banner on the site. If you decline, Tag Manager and analytics cookies are not loaded. You can also clear cookies in your browser.",
         ],
     },
     {
@@ -142,7 +143,7 @@ export default function PrivacyPage() {
             accent="Policy"
             slug="privacy"
             lead="How MailStora collects, uses and protects your information when you visit our website or work with us."
-            updated="September 27, 2026"
+            updated="December 2, 2026"
             summary={[
                 "We collect only what we need to answer you and deliver your project.",
                 "We never sell your data or add you to marketing lists without permission.",

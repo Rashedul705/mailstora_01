@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "../../utils/siteConfig";
-import "./Hero.css";
 
 const HERO = () => ({
     eyebrow: `Founder-led · ${siteConfig.upwork.badge} on Upwork`,
     titleLead: "HTML Email Development Agency for Emails That Work in ",
     titleAccent: "Every Inbox",
-    subtitle: `MailStora hand-codes responsive HTML email templates, Klaviyo flows and email signatures for ecommerce brands and marketing agencies, and helps them grow with SEO, AEO and GEO, performance marketing and Shopify development. Led by ${siteConfig.founder.name}, with ${siteConfig.stats.yearsExperience} years in email development and ${siteConfig.stats.templatesBuilt} templates delivered.`,
+    subtitle: `MailStora hand-codes HTML email templates, Klaviyo flows and email signatures for ecommerce brands and marketing agencies. Led by ${siteConfig.founder.name}, with ${siteConfig.stats.yearsExperience} years in email development and ${siteConfig.stats.templatesBuilt} templates delivered.`,
     primaryCta: { text: "Get a Quote", href: "/quote/" },
     secondaryCta: { text: "View Our Work", href: "/portfolio/" },
     features: [

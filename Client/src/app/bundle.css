@@ -1,0 +1,15 @@
+/* Shared site CSS in one render-blocking file. Order matches the previous cascade: globals first, then components. */
+@import "./globals.css";
+@import "./components/Navbar.css";
+@import "./components/Footer.css";
+@import "./components/PageDecor.css";
+@import "./components/PageHero.css";
+@import "./components/Hero.css";
+@import "./components/LogoStrip.css";
+@import "./components/FounderBar.css";
+@import "./components/HomeSections.css";
+@import "./components/HomeServices.css";
+@import "./components/HomeLink.css";
+@import "./components/RecentWork.css";
+@import "./components/Platforms.css";
+@import "./components/service/ServicePage.css";

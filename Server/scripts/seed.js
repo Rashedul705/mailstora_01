@@ -25,7 +25,7 @@ const seedData = async () => {
 
         // 1. HeroSection
         await HeroSection.create({
-            title: 'Custom <span class="hero-title-highlight-orange">HTML Email Templates</span> That Work Perfectly in <span class="hero-title-highlight">Outlook, Gmail</span> & 30+ Email Clients',
+            title: 'Custom <span class="hero-title-highlight-orange">HTML Email Templates</span> That Work Perfectly in <span class="hero-title-highlight">Outlook, Gmail</span> & 50+ Email Clients',
             subtitle: 'Stop losing engagement due to broken formatting. Get hand-coded, pixel-perfect email templates and professional signatures tested across all major email clients, delivered in 24-48 hours.',
             cta_text: 'Get a Free Quote',
             cta_link: '#contact',
@@ -43,7 +43,7 @@ const seedData = async () => {
                     "Hand-coded clean HTML, no drag & drop",
                     "Pixel-perfect conversion from Figma or PSD",
                     "Fully mobile responsive design",
-                    "Tested across 30+ email clients",
+                    "Tested in 50+ email clients",
                     "Compatible with Mailchimp, Klaviyo & HubSpot",
                     "Fast 24–48h delivery",
                 ]
@@ -65,8 +65,8 @@ const seedData = async () => {
 
         // 3. Pricing
         await Pricing.create([
-            { name: "Single Template", price: 199, billing_cycle: 'project', description: "Perfect for a one-off newsletter or automated welcome email.", features: ["1 Custom HTML Email Template", "Tested in 90+ Email Clients", "Mobile Responsive Design", "1 Revision Round", "2-Day Turnaround"], is_popular: false },
-            { name: "Standard Package", price: 499, billing_cycle: 'project', description: "The most popular choice for growing businesses and agencies.", features: ["3 Custom HTML Email Templates", "1 Professional HTML Signature", "Tested in 90+ Email Clients", "Platform Integration (Klaviyo/Mailchimp)", "3 Revision Rounds", "Premium Support"], is_popular: true },
+            { name: "Single Template", price: 199, billing_cycle: 'project', description: "Perfect for a one-off newsletter or automated welcome email.", features: ["1 Custom HTML Email Template", "Tested in 50+ email clients", "Mobile Responsive Design", "1 Revision Round", "2-Day Turnaround"], is_popular: false },
+            { name: "Standard Package", price: 499, billing_cycle: 'project', description: "The most popular choice for growing businesses and agencies.", features: ["3 Custom HTML Email Templates", "1 Professional HTML Signature", "Tested in 50+ email clients", "Platform Integration (Klaviyo/Mailchimp)", "3 Revision Rounds", "Premium Support"], is_popular: true },
             // Storing price as -1 or 0 for Custom text rendering later
             { name: "Enterprise Custom", price: 0, billing_cycle: 'project', description: "Full service email architecture for complex design systems.", features: ["Unlimited Custom Templates", "Modular Email Design Systems", "Dedicated Account Manager", "Unlimited Revisions", "24/7 Priority Support"], is_popular: false },
             { name: "Basic Signature", price: 49, billing_cycle: 'package', description: "A professional, clickable HTML signature for one person.", features: ["1 Custom HTML Signature", "Tested in major email clients", "Clickable links & social icons", "1 Revision Round", "24-Hour Turnaround"], is_popular: false },

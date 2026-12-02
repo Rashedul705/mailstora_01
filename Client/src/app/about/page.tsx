@@ -12,7 +12,6 @@ import MidCTA from "../components/MidCTA";
 import HomeContact from "../components/HomeContact";
 import { SERVICE_GROUPS } from "../components/navData";
 import { siteConfig } from "../../utils/siteConfig";
-import "../components/HomeSections.css";
 import "./about.css";
 import HomeLink from "../components/HomeLink";
 
@@ -78,7 +77,7 @@ const ABOUT_FAQS = () => [
     { q: "What is MailStora?", a: `MailStora is a founder-led HTML email development agency based in ${upwork.location}. It builds hand-coded HTML email templates, Klaviyo automation flows and HTML email signatures for ecommerce brands, SaaS companies and marketing agencies worldwide.` },
     { q: "Who founded MailStora?", a: `${founder.name} founded MailStora after ${stats.yearsExperience} years of HTML email development, ${stats.upworkHours} hours of client work on Upwork and a ${upwork.jobSuccess} Job Success Score.` },
     { q: "Where is MailStora based?", a: `MailStora is based in ${upwork.location} and works remotely with clients in the United States, United Kingdom, Europe, Australia and worldwide.` },
-    { q: "Does MailStora only do email?", a: "Email is the core of the business: HTML templates, email signatures, Klaviyo flows and campaigns. MailStora also offers Shopify development and social media management for existing email clients." },
+    { q: "Does MailStora only do email?", a: "HTML email and Klaviyo are the core of the business: templates, signatures, flows and campaigns. Shopify, social media and other services are secondary and are offered mainly for existing email clients." },
     { q: "How do I start working with MailStora?", a: "Request a free quote with your design or brief, or book a free consultation. You get a clear price and timeline within 24 hours." },
 ];
 
@@ -138,7 +137,7 @@ export default function AboutPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
                 <PageHero
                     eyebrow="About MailStora"
@@ -161,15 +160,14 @@ export default function AboutPage() {
                             <p className="home-eyebrow">Who We Are</p>
                             <h2 id="ab-who" className="hs-title hs-title--left">A Specialist Email Agency With a <span>Narrow Focus</span></h2>
                             <p className="ab-body">
-                                MailStora started with one skill: making emails that look right in every inbox. Today we help
-                                ecommerce brands, SaaS companies and marketing agencies ship HTML emails that are fast to edit
-                                and never break, and we support the rest of their growth with SEO, AEO and GEO, performance
-                                marketing on Meta, TikTok, Google and ChatGPT, Shopify development and social media.
+                                MailStora is a founder-led HTML email and Klaviyo agency. We hand-code templates, flows and
+                                signatures for ecommerce brands, SaaS companies and marketing agencies so they look right in
+                                every inbox and stay easy to edit.
                             </p>
                             <p className="ab-body">
-                                Email remains our specialism. The growth services exist because they feed it: search and ads
-                                bring the visitors, and our email flows turn them into customers. Every project is led and
-                                quality-checked by our founder, so you always have one senior point of contact.
+                                Other services, including Shopify, social media and search, are secondary. They are there for
+                                clients who already work with us on email. Every project is led and quality-checked by our
+                                founder, so you always have one senior point of contact.
                             </p>
                             <ul className="ab-stats">
                                 <li><strong>{stats.templatesBuilt}</strong><span>Templates delivered</span></li>
@@ -385,7 +383,7 @@ export default function AboutPage() {
                         <p className="ab-center"><Link href="/faq/">See all FAQs</Link></p>
                     </div>
                 </section>
-                <HomeLink />
+                <HomeLink path="/about/" />
                 <MidCTA eyebrow="Work with MailStora" title="Let's Build Emails That Work Everywhere" text="Share your project and get a free quote within 24 hours." cta="Get a Free Quote" />
                 <HomeContact />
             </main>

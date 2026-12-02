@@ -1,5 +1,4 @@
 import Link from "next/link";
-import "./HomeSections.css";
 
 type Feature = { text: string; included?: boolean; order?: number };
 type Plan = {
@@ -31,7 +30,15 @@ function priceText(plan: Plan) {
 
 /** Short pricing overview: the email template plans from the pricing API, plus signature starting price. */
 export default function PricingOverview({ data }: { data?: PricingData }) {
-    const plans = (data?.template ?? []).slice(0, 3);
+    const seen = new Set<string>();
+    const plans = (data?.template ?? [])
+        .filter((p) => {
+            const key = p.name.trim().toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        })
+        .slice(0, 3);
     if (plans.length === 0) return null;
 
     const signatureFrom = (data?.signature ?? [])
@@ -73,7 +80,7 @@ export default function PricingOverview({ data }: { data?: PricingData }) {
                                     {features.map((f) => (
                                         <li key={f.text}>
                                             {check}
-                                            {f.text}
+                                            {f.text.replace(/tested in (20|30|90)\+ email clients/i, "Tested in 50+ email clients")}
                                         </li>
                                     ))}
                                 </ul>

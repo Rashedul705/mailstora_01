@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { EmailOff, PUBLIC_EMAIL } from "./EmailLink";
 import { siteConfig } from "../../utils/siteConfig";
-import "./HomeSections.css";
 
 const SERVICES = [
     ["template", "HTML Email Templates"],
+    ["figma", "Figma to HTML Email"],
+    ["outlook", "Outlook and Dark Mode Fixes"],
     ["signature", "HTML Email Signatures"],
     ["klaviyo_flow", "Klaviyo Automation Flows"],
     ["esp_campaign", "Klaviyo & Mailchimp Campaigns"],
+    ["white_label", "White-Label for Agencies"],
     ["shopify", "Shopify Store Development"],
     ["social_media", "Social Media Management"],
     ["other", "Other / Custom Request"],
@@ -18,7 +21,7 @@ const SERVICES = [
 const { founder } = siteConfig;
 
 export default function HomeContact() {
-    const [form, setForm] = useState({ name: "", email: "", service: "", message: "" });
+    const [form, setForm] = useState({ name: "", email: "", company: "", service: "", message: "" });
     const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
     const [error, setError] = useState("");
 
@@ -40,7 +43,7 @@ export default function HomeContact() {
                 throw new Error(body.error || "Failed to send message.");
             }
             setStatus("sent");
-            setForm({ name: "", email: "", service: "", message: "" });
+            setForm({ name: "", email: "", company: "", service: "", message: "" });
         } catch (err) {
             setStatus("error");
             setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -92,15 +95,17 @@ export default function HomeContact() {
                             </a>
                         </li>
                         <li>
-                            <a href={`mailto:${founder.email}`}>
-                                <span className="hs-contact-icon hs-contact-icon--mail" aria-hidden="true">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
-                                </span>
-                                <span>
-                                    <strong>Email</strong>
-                                    <small>{founder.email}</small>
-                                </span>
-                            </a>
+                            <EmailOff>
+                                <a href={`mailto:${PUBLIC_EMAIL}`}>
+                                    <span className="hs-contact-icon hs-contact-icon--mail" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                                    </span>
+                                    <span>
+                                        <strong>Email</strong>
+                                        <small>{PUBLIC_EMAIL}</small>
+                                    </span>
+                                </a>
+                            </EmailOff>
                         </li>
                         <li>
                             <a href={founder.socials.upwork} target="_blank" rel="noopener noreferrer">
@@ -138,6 +143,10 @@ export default function HomeContact() {
                                     <input name="email" type="email" required value={form.email} onChange={update} placeholder="you@company.com" autoComplete="email" />
                                 </label>
                             </div>
+                            <label>
+                                <span>Company <em>(optional)</em></span>
+                                <input name="company" value={form.company} onChange={update} placeholder="Company name" autoComplete="organization" />
+                            </label>
                             <label>
                                 <span>Service needed</span>
                                 <select name="service" required value={form.service} onChange={update}>

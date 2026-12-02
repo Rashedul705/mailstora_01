@@ -23,7 +23,7 @@ export default function Page() {
     return (
         <>
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
                 <PageHero
                     eyebrow="Free Quote"

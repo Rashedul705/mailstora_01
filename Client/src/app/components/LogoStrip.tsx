@@ -1,5 +1,4 @@
-import type { ReactNode } from "react";
-import "./LogoStrip.css";
+import { hostedMedia } from "@/lib/hostedImages";
 import { siteConfig } from "../../utils/siteConfig";
 
 // Brand marks from Simple Icons (CC0), https://simpleicons.org
@@ -85,66 +84,67 @@ const LOGOS = [
     },
 ];
 
-type ClientLogo = { _id: string; name: string; logoUrl?: string; active?: boolean; order?: number };
+type ClientLogo = { _id?: string; name: string; logoUrl?: string; active?: boolean; order?: number };
 
-type StripItem = { key: string; name: string; content: ReactNode };
+const FALLBACK_CLIENTS: ClientLogo[] = [
+    { name: "Canadian Choice", logoUrl: "/images/clients/canadian-choice.png" },
+    { name: "Equipple", logoUrl: "/images/clients/equipple.png" },
+    { name: "Passport Legacy" },
+];
 
-// Enough items per half that the track always overflows wide screens
-const MIN_ITEMS_PER_HALF = 12;
+const CLIENT_SIZE: Record<string, { w: number; h: number }> = {
+    "/images/clients/canadian-choice.png": { w: 302, h: 78 },
+    "/images/clients/equipple.png": { w: 923, h: 213 },
+};
 
 export default function LogoStrip({ clients = [] }: { clients?: ClientLogo[] }) {
-    const clientItems: StripItem[] = clients
+    const source = clients.filter((c) => c.active !== false && c.name).length ? clients : FALLBACK_CLIENTS;
+    const clientItems = source
         .filter((c) => c.active !== false && c.name)
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-        .map((c) => ({
-            key: `client-${c._id}`,
-            name: c.name,
-            content: c.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={c.logoUrl} alt="" className="logo-strip-client-img" loading="lazy" decoding="async" />
-            ) : (
-                <span className="logo-strip-client-name">{c.name}</span>
-            ),
-        }));
-
-    const platformItems: StripItem[] = LOGOS.map((l) => ({ key: `platform-${l.name}`, name: l.name, content: l.mark }));
-
-    // Alternate client and platform logos so clients are spread across the strip
-    const items: StripItem[] = [];
-    for (let i = 0; i < Math.max(clientItems.length, platformItems.length); i++) {
-        if (clientItems[i]) items.push(clientItems[i]);
-        if (platformItems[i]) items.push(platformItems[i]);
-    }
-
-    const copies = Math.max(1, Math.ceil(MIN_ITEMS_PER_HALF / items.length));
-    const half = Array.from({ length: copies }, () => items).flat();
-    // Duration scales with length so speed stays the same however many logos exist
-    const duration = `${half.length * 3.2}s`;
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
     return (
-        <section className="logo-strip" aria-labelledby="logo-strip-title">
+        <section className="logo-strip" aria-label="Platforms and clients">
             <div className="container">
-                <h2 id="logo-strip-title" className="logo-strip-title">
+                <h2 id="logo-strip-platforms" className="logo-strip-title">
+                    Platforms we build for
+                </h2>
+                <ul className="logo-strip-row">
+                    {LOGOS.map((item) => (
+                        <li key={item.name} className="logo-strip-item">
+                            {item.mark}
+                            <span className="sr-only">{item.name}</span>
+                        </li>
+                    ))}
+                </ul>
+
+                <h2 id="logo-strip-title" className="logo-strip-title logo-strip-title--clients">
                     Trusted by {siteConfig.stats.clientsServed} Brands &amp; Agencies Worldwide
                 </h2>
-            </div>
-
-            <div className="logo-strip-marquee">
-                <ul className="logo-strip-track" style={{ animationDuration: duration }}>
-                    {[0, 1].map((dup) =>
-                        half.map((item, i) => (
-                            <li
-                                key={`${dup}-${i}-${item.key}`}
-                                className="logo-strip-item"
-                                // Second half only exists to make the loop seamless
-                                aria-hidden={dup === 1 || i >= items.length ? true : undefined}
-                                role="img"
-                                aria-label={item.name}
-                            >
-                                {item.content}
+                <ul className="logo-strip-row">
+                    {clientItems.map((c) => {
+                        const media = hostedMedia(c.logoUrl);
+                        const src = c.logoUrl?.startsWith("/images/clients/") ? c.logoUrl : media.src;
+                        const size = (src && CLIENT_SIZE[src]) || (media.width ? { w: media.width, h: media.height || media.width } : undefined);
+                        return (
+                            <li key={c._id || c.name} className="logo-strip-item">
+                                {src ? (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img
+                                        src={src}
+                                        alt={`${c.name} logo`}
+                                        width={size?.w || 160}
+                                        height={size?.h || 48}
+                                        className="logo-strip-client-img"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                ) : (
+                                    <span className="logo-strip-client-name">{c.name}</span>
+                                )}
                             </li>
-                        ))
-                    )}
+                        );
+                    })}
                 </ul>
             </div>
         </section>

@@ -22,7 +22,7 @@ export default function Page() {
     return (
         <>
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
                 <PageHero
                     eyebrow="Contact MailStora"
@@ -37,7 +37,7 @@ export default function Page() {
                         <li>Replies within 2 to 4 hours</li>
                     </ul>
                 </PageHero>
-                <HomeLink />
+                <HomeLink path="/contact/" />
                 <HomeContact />
                 <HomeProcess />
             </main>

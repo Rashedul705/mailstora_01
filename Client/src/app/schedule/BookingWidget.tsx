@@ -2,7 +2,7 @@
 
 // Public booking calendar for /schedule/. Days and hours come from Admin → Schedules (ScheduleSettings);
 // taken slots come from existing bookings. Booking is confirmed by an email code on /schedule/verify/.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import './booking.css';
 
@@ -20,6 +20,13 @@ type Slot = { timeSlot: string; isBooked: boolean; originalTime: string };
 const pad = (n: number) => String(n).padStart(2, '0');
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
+/** Calendar day in New York, so the server and the browser render the same month. */
+function todayInET() {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const n = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+    return new Date(n('year'), n('month') - 1, n('day'));
+}
+
 /** "10:00 AM ET" on a date, shown in the visitor's own time zone. */
 function localTime(date: string, slot: string) {
     const [time, ampm] = slot.replace(' ET', '').split(' ');
@@ -34,11 +41,21 @@ function localTime(date: string, slot: string) {
     return real.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
+export function BookingNotices() {
+    const params = useSearchParams();
+    if (!params.get('expired') && !params.get('cancelled')) return null;
+    return (
+        <>
+            {params.get('expired') && <p className="bk-alert">Your code expired. Please choose a time again.</p>}
+            {params.get('cancelled') && <p className="bk-alert">That booking was cancelled after too many attempts. Please book again.</p>}
+        </>
+    );
+}
+
 export default function BookingWidget() {
     const router = useRouter();
-    const params = useSearchParams();
-    const [activeDays, setActiveDays] = useState<number[] | null>(null);
-    const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
+    const [activeDays, setActiveDays] = useState<number[]>([1, 2, 3, 4, 5]);
+    const [month, setMonth] = useState(() => { const d = todayInET(); return new Date(d.getFullYear(), d.getMonth(), 1); });
     const [date, setDate] = useState('');
     const [slots, setSlots] = useState<Slot[] | null>(null);
     const [slot, setSlot] = useState('');
@@ -46,10 +63,11 @@ export default function BookingWidget() {
     const [form, setForm] = useState({ name: '', email: '', whatsapp: '', company: '', notes: '' });
     const [sending, setSending] = useState(false);
     const [error, setError] = useState('');
-    const zone = useMemo(() => (typeof window === 'undefined' ? '' : Intl.DateTimeFormat().resolvedOptions().timeZone), []);
+    const [zone, setZone] = useState('');
 
     useEffect(() => {
-        fetch(`${API_BASE}/api/bookings/settings`).then((r) => r.json()).then((d) => setActiveDays(d.activeDays || [])).catch(() => setActiveDays([1, 2, 3, 4, 5]));
+        setZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+        fetch(`${API_BASE}/api/bookings/settings`).then((r) => r.json()).then((d) => setActiveDays(d.activeDays?.length ? d.activeDays : [1, 2, 3, 4, 5])).catch(() => setActiveDays([1, 2, 3, 4, 5]));
     }, []);
 
     useEffect(() => {
@@ -59,12 +77,12 @@ export default function BookingWidget() {
         fetch(`${API_BASE}/api/bookings/available?date=${date}`).then((r) => r.json()).then((d) => setSlots(Array.isArray(d) ? d : [])).catch(() => setSlots([]));
     }, [date]);
 
-    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const today = todayInET();
     const last = new Date(today); last.setDate(last.getDate() + DAYS_AHEAD);
     const cells: (Date | null)[] = [];
     for (let i = 0; i < month.getDay(); i++) cells.push(null);
     for (let d = 1; d <= new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(); d++) cells.push(new Date(month.getFullYear(), month.getMonth(), d));
-    const selectable = (d: Date) => d >= today && d <= last && (activeDays ?? []).includes(d.getDay());
+    const selectable = (d: Date) => d >= today && d <= last && activeDays.includes(d.getDay());
     const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1);
     const canNext = new Date(month.getFullYear(), month.getMonth() + 1, 1) <= last;
     const open = (slots ?? []).filter((s) => !s.isBooked);
@@ -92,16 +110,13 @@ export default function BookingWidget() {
 
     return (
         <div className="bk" id="book">
-            {params.get('expired') && <p className="bk-alert">Your code expired. Please choose a time again.</p>}
-            {params.get('cancelled') && <p className="bk-alert">That booking was cancelled after too many attempts. Please book again.</p>}
-
             <div className="bk-grid">
                 {/* Step 1: date */}
                 <div className="bk-panel">
                     <p className="bk-step"><span>1</span> Choose a date</p>
                     <div className="bk-month">
                         <button type="button" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))} disabled={!canPrev} aria-label="Previous month">‹</button>
-                        <strong>{month.toLocaleDateString([], { month: 'long', year: 'numeric' })}</strong>
+                        <strong>{month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong>
                         <button type="button" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))} disabled={!canNext} aria-label="Next month">›</button>
                     </div>
                     <div className="bk-cal" role="grid">

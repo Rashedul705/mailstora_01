@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Breadcrumb from "./Breadcrumb";
-import "./PageHero.css";
 
 type Props = {
     eyebrow: string;

@@ -9,7 +9,6 @@ import PageDecor from "../components/PageDecor";
 import MidCTA from "../components/MidCTA";
 import HomeContact from "../components/HomeContact";
 import { siteConfig } from "../../utils/siteConfig";
-import "../components/HomeSections.css";
 import "./faq.css";
 import HomeLink from "../components/HomeLink";
 
@@ -146,7 +145,7 @@ export default function FAQPage() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageDecor />
 
                 <section className="fq-hero" aria-labelledby="fq-title">
@@ -215,7 +214,7 @@ export default function FAQPage() {
                     </div>
                 </section>
 
-                <HomeLink />
+                <HomeLink path="/faq/" />
 
                 <MidCTA
                     eyebrow="Didn't find your answer?"

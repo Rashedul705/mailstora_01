@@ -38,9 +38,16 @@ export default function PricingTabs({ data }: { data: PricingData | null }) {
     const [active, setActive] = useState<string>((settings.defaultTab as string) || tabs[0]?.id || "template");
 
     const tab = tabs.find((t) => t.id === active) ?? tabs[0];
+    const seen = new Set<string>();
     const plans = ((data?.[tab.id] as Plan[]) ?? [])
         .filter((p) => p.isVisible !== false)
-        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+        .filter((p) => {
+            const key = p.name.trim().toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
 
     return (
         <div className="pr-tabs-wrap">
@@ -86,7 +93,7 @@ export default function PricingTabs({ data }: { data: PricingData | null }) {
                                         <li key={f.text} className={f.included === false ? "is-off" : ""}>
                                             <span aria-hidden="true">{f.included === false ? "–" : "✓"}</span>
                                             <span className="sr-only">{f.included === false ? "Not included: " : "Included: "}</span>
-                                            {f.text}
+                                            {f.text.replace(/tested in (20|30|90)\+ email clients/i, "Tested in 50+ email clients")}
                                         </li>
                                     ))}
                                 </ul>

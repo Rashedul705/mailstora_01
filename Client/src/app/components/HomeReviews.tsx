@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { siteConfig } from "../../utils/siteConfig";
-import "./HomeSections.css";
+import { REVIEW_COUNT, siteConfig } from "../../utils/siteConfig";
 
 type Review = {
     _id: string;
@@ -31,18 +30,43 @@ function Stars({ rating = 5 }: { rating?: number }) {
     );
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 function formatDate(iso?: string) {
     if (!iso) return "";
-    return new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+}
+
+/** A person's job title, not the Upwork contract name. */
+function personRole(role?: string) {
+    if (!role) return "";
+    if (/project-based|urgent|need |improvement|long-term|expert|contracting|followers|instagram|advertising/i.test(role)) return "";
+    return /at |director|founder|owner|lead|manager|head/i.test(role) ? role : "";
+}
+
+function dedupe(reviews: Review[]) {
+    const seen = new Set<string>();
+    return reviews.filter((r) => {
+        const role = (r.role || "").replace(/[–—]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
+        const text = (r.text || "").replace(/\s+/g, " ").trim().toLowerCase();
+        const keys = [`${r.name}|${text}`, role ? `${r.name}|${role}` : ""].filter(Boolean);
+        if (keys.some((k) => seen.has(k))) return false;
+        keys.forEach((k) => seen.add(k));
+        return true;
+    });
 }
 
 /** Client feedback carousel: one review at a time, arrows to move. All slides share one grid cell, so every card is the same height. */
 export default function HomeReviews({ reviews = [] }: { reviews?: Review[] }) {
-    const shown = reviews
-        .filter((r) => r.status !== "pending" && r.text)
-        // Homepage stays on email work; social media reviews live on /reviews/
-        .filter((r) => !/instagram|social media|followers|advertising|facebook ads/i.test(`${r.role || ""} ${r.text}`))
-        .sort((a, b) => Number(b.featured) - Number(a.featured) || (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
+    const shown = dedupe(
+        reviews
+            .filter((r) => r.status !== "pending" && r.text)
+            // Homepage stays on email work; social media reviews live on /reviews/
+            .filter((r) => !/instagram|social media|followers|advertising|facebook ads/i.test(`${r.role || ""} ${r.text}`))
+            .sort((a, b) => Number(b.featured) - Number(a.featured) || (b.createdAt ?? "").localeCompare(a.createdAt ?? ""))
+    );
     const [index, setIndex] = useState(0);
 
     if (shown.length === 0) return null;
@@ -64,7 +88,7 @@ export default function HomeReviews({ reviews = [] }: { reviews?: Review[] }) {
                     </p>
                     <p className="hs-rating-summary">
                         <Stars rating={Number(upwork.rating)} />
-                        <strong>{upwork.rating}/5</strong> from {upwork.feedbackCount} client reviews on Upwork
+                        <strong>{upwork.rating}/5</strong> from {REVIEW_COUNT} client reviews on Upwork
                     </p>
                 </header>
 
@@ -93,7 +117,17 @@ export default function HomeReviews({ reviews = [] }: { reviews?: Review[] }) {
                                 aria-roledescription="slide"
                                 aria-label={`${i + 1} of ${shown.length}`}
                             >
-                                {r.role && <h3 className="hs-feedback-project">{r.role}</h3>}
+                                <p className="hs-feedback-author">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <circle cx="12" cy="10" r="3" />
+                                        <path d="M6.2 18.2c1.4-1.9 3.4-2.9 5.8-2.9s4.4 1 5.8 2.9" />
+                                    </svg>
+                                    <strong>{r.name}</strong>
+                                    {personRole(r.role) && <span>{personRole(r.role)}</span>}
+                                    {r.platform === "upwork" && <span className="hs-feedback-source">Upwork</span>}
+                                </p>
+                                <blockquote className="hs-feedback-text">&ldquo;{r.text}&rdquo;</blockquote>
                                 <div className="hs-feedback-meta">
                                     {r.createdAt && (
                                         <span className="hs-feedback-date">
@@ -109,16 +143,6 @@ export default function HomeReviews({ reviews = [] }: { reviews?: Review[] }) {
                                         <strong>{(r.rating ?? 5).toFixed(1)}</strong>
                                     </span>
                                 </div>
-                                <blockquote className="hs-feedback-text">&ldquo;{r.text}&rdquo;</blockquote>
-                                <p className="hs-feedback-author">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="10" />
-                                        <circle cx="12" cy="10" r="3" />
-                                        <path d="M6.2 18.2c1.4-1.9 3.4-2.9 5.8-2.9s4.4 1 5.8 2.9" />
-                                    </svg>
-                                    {r.name}
-                                    {r.platform === "upwork" && <span className="hs-feedback-source">Upwork</span>}
-                                </p>
                             </article>
                         ))}
                     </div>

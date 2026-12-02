@@ -32,7 +32,7 @@ const seedData = async () => {
         const services = [
             {
                 title: 'HTML Email Template',
-                description: 'Custom handcrafted HTML email templates tested across 90+ clients',
+                description: 'Custom handcrafted HTML email templates tested in 50+ email clients',
                 icon: '<svg className="w-8 h-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>',
                 features: ['Responsive Design', 'Dark Mode Compatible', 'Mailchimp/Klaviyo Ready', 'Litmus Tested']
             },
@@ -114,7 +114,7 @@ const seedData = async () => {
             },
             {
                 question: 'What email clients do you test on?',
-                answer: 'I rigorously test all templates on 90+ email clients including Outlook (all versions), Gmail, Apple Mail, Yahoo, and mobile clients to ensure pixel-perfect rendering everywhere.',
+                answer: 'I rigorously test all templates on 50+ email clients including Outlook (all versions), Gmail, Apple Mail, Yahoo, and mobile clients to ensure pixel-perfect rendering everywhere.',
                 sort_order: 2
             },
             {

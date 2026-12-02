@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-export type WorkItem = { _id: string; title: string; slug: string; industry?: string; esp?: string; coverImage: string };
+export type WorkItem = { _id: string; title: string; slug: string; industry?: string; esp?: string; coverImage: string; imageWidth?: number; imageHeight?: number };
 
 const Chevron = ({ dir }: { dir: "left" | "right" }) => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -49,8 +49,9 @@ export default function RecentWorkSlider({ items }: { items: WorkItem[] }) {
                             <span className="recent-work-thumb">
                                 <Image
                                     src={item.coverImage}
-                                    alt={`${item.title}${item.industry ? ` – ${item.industry} email template` : ""}`}
-                                    fill
+                                    alt={`${item.title}${item.industry ? `, ${item.industry} email template` : " email template"}`}
+                                    width={item.imageWidth || 600}
+                                    height={item.imageHeight || 800}
                                     sizes="(max-width: 640px) 70vw, (max-width: 1024px) 33vw, 270px"
                                     className="recent-work-img"
                                 />

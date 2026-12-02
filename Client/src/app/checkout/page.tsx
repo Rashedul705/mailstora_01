@@ -103,7 +103,7 @@ export default function CheckoutPage() {
     };
 
     return (
-        <main className="checkout-page-root">
+        <main id="main-content" className="checkout-page-root">
             <Navbar />
             <div className="checkout-container">
                 <div className="checkout-header">
@@ -426,7 +426,7 @@ export default function CheckoutPage() {
                                 </div>
                                 <div className="badge-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><path d="M2 10h20"></path></svg>
-                                    <span>Tested in 30+ Email Clients</span>
+                                    <span>Tested in 50+ email clients</span>
                                 </div>
                             </div>
                         </section>

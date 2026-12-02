@@ -58,7 +58,7 @@ export default function Portfolio({ data }: { data?: any }) {
                         Recent Work That <span className="text-orange">Delivers Results</span>
                     </h2>
                     <p className="section-subtitle">
-                        Hand-coded HTML email templates tested across Gmail, Outlook, Apple Mail, and 30+ email clients.
+                        Hand-coded HTML email templates tested in Gmail, Outlook, Apple Mail, and 50+ email clients.
                     </p>
                 </div>
 

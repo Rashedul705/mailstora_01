@@ -1,9 +1,22 @@
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageHero from "./PageHero";
 import "./LegalPage.css";
 import HomeLink from "./HomeLink";
+import EmailLink, { PUBLIC_EMAIL } from "./EmailLink";
+
+function withEmail(text: string): ReactNode {
+    const parts = text.split(PUBLIC_EMAIL);
+    if (parts.length === 1) return text;
+    return parts.map((part, i) => (
+        <Fragment key={i}>
+            {part}
+            {i < parts.length - 1 && <EmailLink />}
+        </Fragment>
+    ));
+}
 
 export type LegalSection = { id: string; title: string; body: (string | string[])[] };
 
@@ -23,7 +36,7 @@ export default function LegalLayout({ title, accent, slug, lead, updated, summar
     return (
         <>
             <Navbar />
-            <main className="main">
+            <main id="main-content" className="main">
                 <PageHero
                     eyebrow="Legal"
                     title={<>{title} <span>{accent}</span></>}
@@ -65,16 +78,16 @@ export default function LegalLayout({ title, accent, slug, lead, updated, summar
                                         Array.isArray(b) ? (
                                             <ul key={j}>
                                                 {b.map((li) => (
-                                                    <li key={li}>{li}</li>
+                                                    <li key={li}>{withEmail(li)}</li>
                                                 ))}
                                             </ul>
                                         ) : (
-                                            <p key={j}>{b}</p>
+                                            <p key={j}>{withEmail(b)}</p>
                                         )
                                     )}
                                 </section>
                             ))}
-                            <HomeLink inline />
+                            <HomeLink inline path={`/${slug}/`} />
                         </article>
                     </div>
                 </section>

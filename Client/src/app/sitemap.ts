@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { canonicalPortfolioSlug } from '@/lib/portfolioSlug';
 import { siteConfig } from '../utils/siteConfig';
 
 // Refresh the sitemap at most every hour
@@ -80,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const item of portfolio?.items || []) {
     routes.push({
-      url: `${base}/portfolio/${item.slug}/`,
+      url: `${base}/portfolio/${canonicalPortfolioSlug(item.slug)}/`,
       lastModified: new Date(item.updatedAt || SITE_UPDATED),
       changeFrequency: 'yearly',
       priority: 0.5,

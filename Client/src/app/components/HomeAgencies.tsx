@@ -1,5 +1,4 @@
 import Link from "next/link";
-import "./HomeSections.css";
 
 const POINTS = [
     { title: "Your brand, not ours", text: "Emails are delivered under your agency's name. We never contact or show work to your clients." },

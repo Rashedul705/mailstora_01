@@ -1,7 +1,10 @@
+/** One review count for the whole site. Use this instead of a second "feedback" number. */
+export const REVIEW_COUNT = 152;
+
 export const siteConfig = {
   name: "MailStora",
   url: "https://mailstora.com",
-  description: "Custom HTML email templates, Klaviyo flows and signatures, plus SEO, AEO, GEO and performance marketing, by Rashedul Islam.",
+  description: "Custom HTML email templates, Klaviyo flows and signatures by Rashedul Islam.",
   founder: {
     name: "Rashedul Islam",
     role: "Freelance HTML Email Developer",
@@ -20,8 +23,8 @@ export const siteConfig = {
     jobSuccess: "100%",
     badge: "Top Rated",
     rating: "4.8",
-    reviews: 152,
-    feedbackCount: 85, // "Client feedback (85)" on the profile
+    reviews: REVIEW_COUNT,
+    feedbackCount: REVIEW_COUNT, // kept equal to reviews so the two numbers cannot drift
     totalJobs: 199,
     totalHours: "16K",
     location: "Rajshahi, Bangladesh",

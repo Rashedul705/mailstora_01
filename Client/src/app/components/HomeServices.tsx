@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ICONS } from "./LogoStrip";
 import { BRAND } from "./ServiceVisual";
-import "./HomeServices.css";
 
 type Accent = "orange" | "green";
 
@@ -250,6 +249,7 @@ export default function HomeServices() {
 
                 <div className="home-services-extra">
                     <h3 className="home-services-extra-title">Additional Services</h3>
+                    <p className="home-services-extra-note">Secondary to HTML email and Klaviyo. Useful when an email client also needs a store, social or search help.</p>
                     <ul className="home-services-extra-grid">
                         {EXTRA_SERVICES.map((service) => (
                             <li key={service.title}>

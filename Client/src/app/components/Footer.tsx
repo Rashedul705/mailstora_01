@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import EmailLink from "./EmailLink";
 import { siteConfig } from "../../utils/siteConfig";
 import { COMPANY_LINKS } from "./navData";
-import "./Footer.css";
 
 const { founder, stats, upwork } = siteConfig;
 
@@ -87,7 +87,7 @@ export default function Footer() {
                         <ul className="site-footer-contact">
                             <li><Link href="/quote/">Request a free quote</Link></li>
                             <li><Link href="/schedule/">Book a consultation</Link></li>
-                            <li><a href={`mailto:${founder.email}`}>{founder.email}</a></li>
+                            <li><EmailLink /></li>
                             <li><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                             <li><a href={founder.socials.upwork} target="_blank" rel="noopener noreferrer">Hire on Upwork</a></li>
                         </ul>

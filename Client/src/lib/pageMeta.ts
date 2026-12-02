@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "./seo";
 import { siteConfig } from "../utils/siteConfig";
 
 const SITE = "https://mailstora.com";
-const DEFAULT_IMG = "/images/media/cropped/service-html-email-templates.webp";
 
 type Spec = { title: string; description: string; keywords: string[]; image?: string; imageAlt?: string; noindex?: boolean };
 
@@ -13,12 +13,12 @@ const SPECS = (): Record<string, Spec> => {
     return {
         "/services/": {
             title: "Email Development Services for Brands & Agencies | MailStora",
-            description: `MailStora services: HTML email templates, Figma to HTML, Klaviyo flows and campaigns, email signatures, plus SEO, AEO, GEO and performance marketing. Email from $25.`,
+            description: "HTML email templates, Figma to HTML, Klaviyo flows and email signatures. Hand-coded, Outlook-tested, from $40.",
             keywords: ["email development services", "HTML email services", "email template development agency", "Klaviyo services", "email signature services"],
         },
         "/about/": {
             title: "About MailStora: Founder-Led HTML Email Agency",
-            description: `MailStora is a founder-led HTML email agency led by ${founder.name}, also offering SEO, AEO, GEO and performance marketing. ${stats.yearsExperience} years, ${upwork.badge} on Upwork.`,
+            description: `MailStora is a founder-led HTML email and Klaviyo agency led by ${founder.name}. ${stats.yearsExperience} years, ${upwork.badge} on Upwork.`,
             keywords: ["about MailStora", "HTML email development agency", founder.name, "email developer Bangladesh", "founder-led email agency"],
         },
         "/pricing/": {
@@ -83,13 +83,15 @@ const SPECS = (): Record<string, Spec> => {
 export function pageMeta(path: string): Metadata {
     const s = SPECS()[path];
     const url = `${SITE}${path}`;
-    const image = { url: `${SITE}${s.image || DEFAULT_IMG}`, alt: s.imageAlt || s.title };
+    const image = s.image
+        ? { url: `${SITE}${s.image}`, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: s.imageAlt || s.title }
+        : OG_IMAGE;
     return {
         title: s.title,
         description: s.description,
         keywords: s.keywords,
         alternates: { canonical: url },
-        openGraph: { type: "website", siteName: "MailStora", title: s.title, description: s.description, url, images: [image] },
+        openGraph: { type: "website", siteName: "MailStora", locale: "en_US", title: s.title, description: s.description, url, images: [image] },
         twitter: { card: "summary_large_image", title: s.title, description: s.description, images: [image.url] },
     };
 }

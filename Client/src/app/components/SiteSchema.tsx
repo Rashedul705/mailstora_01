@@ -1,4 +1,4 @@
-import { currentPath, getSeoEntry, getSeoSettings } from "@/lib/seo";
+import { getSeoSettings } from "@/lib/seo";
 
 const SITE = "https://mailstora.com";
 
@@ -11,8 +11,8 @@ const safe = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
  * Page-specific schema built into each page (Service, FAQPage, BlogPosting...) still renders from the page itself.
  */
 export default async function SiteSchema() {
-    const [settings, path] = await Promise.all([getSeoSettings(), currentPath()]);
-    const entry = await getSeoEntry(path);
+    // Site-wide graph only. Reading the request path here would make every page dynamic (no-store).
+    const settings = await getSeoSettings();
     const o = (settings.organization || {}) as Record<string, string | string[]>;
     const str = (k: string) => (typeof o[k] === "string" ? (o[k] as string) : "");
     const sameAs = Array.isArray(o.sameAs) ? (o.sameAs as string[]).filter(Boolean) : [];
@@ -87,19 +87,7 @@ export default async function SiteSchema() {
         },
     ];
 
-    let custom: unknown = null;
-    if (entry?.schema) {
-        try {
-            custom = JSON.parse(entry.schema);
-        } catch {
-            custom = null;
-        }
-    }
-
     return (
-        <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe({ "@context": "https://schema.org", "@graph": graph }) }} />
-            {custom !== null && <script type="application/ld+json" data-source="admin" dangerouslySetInnerHTML={{ __html: safe(custom) }} />}
-        </>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safe({ "@context": "https://schema.org", "@graph": graph }) }} />
     );
 }

@@ -16,7 +16,7 @@ const steps = [
     {
         num: "02",
         title: "I Code & Test the Email",
-        desc: "Your email is hand-coded in clean HTML/CSS and rigorously tested across 30+ clients including Outlook, Gmail, and Apple Mail.",
+        desc: "Your email is hand-coded in clean HTML/CSS and rigorously tested in 50+ email clients including Outlook, Gmail, and Apple Mail.",
         icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="16 18 22 12 16 6" />

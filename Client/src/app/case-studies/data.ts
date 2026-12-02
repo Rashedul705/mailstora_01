@@ -51,7 +51,7 @@ const toItem = (d: CaseStudyDoc): CaseStudyItem => ({
 
 export async function getCaseStudies(): Promise<CaseStudyItem[]> {
     try {
-        const res = await fetch(`${API}/api/case-studies`, { next: { revalidate: 60 } });
+        const res = await fetch(`${API}/api/case-studies`, { next: { revalidate: 3600 } });
         return res.ok ? ((await res.json()) as CaseStudyDoc[]).map(toItem) : [];
     } catch {
         return [];

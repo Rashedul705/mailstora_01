@@ -1,5 +1,4 @@
 import Link from "next/link";
-import "./HomeSections.css";
 
 type Props = { eyebrow?: string; title?: string; text?: string; cta?: string; href?: string };
 
