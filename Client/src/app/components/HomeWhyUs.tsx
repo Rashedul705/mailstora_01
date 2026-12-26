@@ -54,11 +54,11 @@ export default function HomeWhyUs() {
                 <div className="hs-why-intro">
                     <p className="home-eyebrow">Why Choose MailStora</p>
                     <h2 id="why-title" className="hs-title hs-title--left">
-                        Email Development You <span>Don&apos;t Have to Double-Check</span>
+                        Klaviyo Work You <span>Don&apos;t Have to Double-Check</span>
                     </h2>
                     <p className="hs-subtitle hs-subtitle--left">
-                        MailStora is a founder-led HTML email development agency. Brands and agencies get a tested,
-                        documented delivery process backed by {stats.yearsExperience} years of experience and{" "}
+                        MailStora is a founder-led Klaviyo and email agency. Ecommerce brands get flows, campaigns and
+                        templates built and tested by {siteConfig.founder.name}, backed by {stats.yearsExperience} years of experience and{" "}
                         {stats.templatesBuilt} templates delivered.
                     </p>
                     <ul className="hs-why-stats">

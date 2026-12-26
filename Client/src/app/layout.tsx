@@ -50,8 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (webmaster.pinterest) other["p:domain_verify"] = webmaster.pinterest;
   return {
     metadataBase: new URL("https://mailstora.com"),
-    title: "MailStora - HTML Email Design, Development & Klaviyo",
-    description: "Custom HTML email design and development, Klaviyo flows, campaigns and signatures. Responsive, Outlook-tested, and ready for major email platforms.",
+    title: "MailStora - Klaviyo Flows, Campaigns & Email Revenue",
+    description: "Klaviyo flows, campaigns, segmentation and custom templates for ecommerce brands, plus HTML email development and design when you need them.",
     openGraph: { locale: "en_US", siteName: "MailStora", images: [OG_IMAGE] },
     robots: { index: true, follow: true },
     // Favicon and touch icon come from app/icon.png and app/apple-icon.png (the M mark)

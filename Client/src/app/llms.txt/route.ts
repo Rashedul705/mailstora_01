@@ -8,10 +8,11 @@ export function llmsBody() {
     const S = "https://mailstora.com";
     return `# MailStora
 
-> MailStora is a founder-led HTML email agency based in ${upwork.location}, led by ${founder.name}. It designs and hand-codes responsive, Outlook-tested HTML email templates, builds Klaviyo flows, campaigns, list segments and custom Klaviyo HTML templates, and designs HTML email signatures for ecommerce brands, SaaS companies and marketing agencies worldwide.
+> MailStora is a founder-led Klaviyo and email agency based in ${upwork.location}, led by ${founder.name}. It builds Klaviyo flows, campaigns, list segments and custom Klaviyo HTML templates that help ecommerce brands recover abandoned carts, convert subscribers and grow repeat revenue. HTML email development, design and signatures remain available.
 
 ## Key facts
-- Type: Founder-led HTML email design, development and Klaviyo agency
+- Type: Founder-led Klaviyo flows, campaigns and ecommerce email agency
+- Primary offer: Klaviyo automation, segmented campaigns and deliverability-safe custom templates
 - Founder: ${founder.name}, ${stats.yearsExperience} years of HTML email development
 - Location: ${upwork.location}; works remotely with clients in the US, UK, Europe and Australia
 - Work delivered: ${stats.templatesBuilt} email templates for ${stats.clientsServed} clients
@@ -29,13 +30,22 @@ export function llmsBody() {
 - One-time project fees, no subscriptions; revision rounds included
 
 ## Core services
-- [HTML email design](${S}/html-email-design/): layouts designed from a brand guide, Figma file or brief, then coded for every inbox
-- [HTML email template development](${S}/html-email-template-development/): hand-coded, responsive templates ready for any email platform
-- [Klaviyo flow setup](${S}/klaviyo-flow-setup/): welcome, abandoned cart, browse abandonment, post-purchase and win-back flows
-- [Klaviyo campaign management](${S}/klaviyo-campaign-management/): campaigns, list segmentation, A/B tests and scheduling
-- [Klaviyo email templates](${S}/klaviyo-email-templates/): custom Klaviyo HTML templates with editable blocks and dynamic product content
+- [Klaviyo flow setup](${S}/klaviyo-flow-setup/): welcome, abandoned cart, browse abandonment, post-purchase and win-back flows that recover sales and grow repeat purchases
+- [Klaviyo campaign management](${S}/klaviyo-campaign-management/): segmented campaigns sent to engaged buyers, with A/B tests and scheduling
+- [Klaviyo email templates](${S}/klaviyo-email-templates/): deliverability-safe custom Klaviyo HTML templates with editable blocks and dynamic products
 
-## Other email services
+## How Klaviyo work grows ecommerce revenue
+- Welcome series: turns a new subscriber into a first order while interest is highest
+- Abandoned cart and checkout: reminds shoppers of the products they left behind
+- Browse abandonment: follows up on viewed products that were not added to cart
+- Post-purchase: review requests, product tips and cross-sells that lead to the next order
+- Win-back: re-engages lapsed customers
+- Segmentation: sends campaigns to engaged buyers instead of the whole list by default
+- Custom templates: keep products, offers and checkout links visible in Outlook, Gmail and mobile
+
+## Also available
+- [HTML email template development](${S}/html-email-template-development/): hand-coded, responsive templates ready for any email platform
+- [HTML email design](${S}/html-email-design/): layouts designed from a brand guide, Figma file or brief, then coded for every inbox
 - [Figma to HTML email](${S}/figma-to-html-email/): Figma, PSD or Adobe XD designs converted to pixel-perfect HTML email
 - [Mailchimp email templates](${S}/mailchimp-email-templates/): coded Mailchimp templates with editable regions and merge tags
 - [HubSpot email templates](${S}/hubspot-email-templates/): drag-and-drop HubSpot templates with reusable HubL modules

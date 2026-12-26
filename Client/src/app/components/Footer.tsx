@@ -8,11 +8,11 @@ const { founder, stats, upwork } = siteConfig;
 
 // The 6 main email services; everything else is on /services/
 const FOOTER_SERVICES = [
-    { label: "HTML Email Design", href: "/html-email-design/" },
-    { label: "HTML Email Templates", href: "/html-email-template-development/" },
     { label: "Klaviyo Flow Setup", href: "/klaviyo-flow-setup/" },
     { label: "Klaviyo Campaigns & Segments", href: "/klaviyo-campaign-management/" },
     { label: "Klaviyo HTML Templates", href: "/klaviyo-email-templates/" },
+    { label: "HTML Email Templates", href: "/html-email-template-development/" },
+    { label: "HTML Email Design", href: "/html-email-design/" },
     { label: "HTML Email Signatures", href: "/html-email-signature-design/" },
 ];
 
@@ -44,8 +44,8 @@ export default function Footer() {
                             <Image src="/images/brand/mailstora-logo-2026.webp" alt="MailStora" width={200} height={37} />
                         </Link>
                         <p>
-                            MailStora is a founder-led HTML email development agency. Led by {founder.name}, we build hand-coded
-                            email templates, email signatures and Klaviyo automation for ecommerce brands and agencies worldwide.
+                            MailStora is a founder-led Klaviyo and email agency. Led by {founder.name}, we build flows, campaigns
+                            and custom templates that help ecommerce brands recover sales and grow repeat revenue.
                         </p>
                         <ul className="site-footer-stats">
                             <li><strong>{stats.yearsExperience}</strong> years</li>

@@ -86,9 +86,10 @@
     box-shadow: 0 16px 32px -24px rgba(15, 23, 42, 0.35);
 }
 
-.home-services-core-card:nth-child(3) {
-    border-color: #b7e0c4;
-    background: linear-gradient(180deg, #eefaf2 0%, #fff 70%);
+.home-services-core-card:first-child {
+    border-color: #86d4a0;
+    background: linear-gradient(180deg, #e8f8ee 0%, #fff 70%);
+    box-shadow: 0 20px 36px -22px rgba(22, 163, 74, 0.45);
 }
 
 .home-services-core-kicker {
@@ -100,7 +101,7 @@
     color: var(--hs-orange);
 }
 
-.home-services-core-card:nth-child(3) .home-services-core-kicker {
+.home-services-core-card:first-child .home-services-core-kicker {
     color: var(--hs-green);
 }
 
@@ -172,8 +173,7 @@
 }
 
 .home-services-grid > li {
-    position: sticky;
-    top: calc(110px + var(--i, 0) * 14px);
+    position: static;
     display: flex;
 }
 

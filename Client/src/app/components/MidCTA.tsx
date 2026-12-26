@@ -4,10 +4,10 @@ type Props = { eyebrow?: string; title?: string; text?: string; cta?: string; hr
 
 /** Full-width call-to-action banner; text defaults to the homepage version. */
 export default function MidCTA({
-    eyebrow = "Ready to get started?",
-    title = "Let's Build Your Next Email Template",
-    text = "Share your requirements and get a free quote within 24 hours.",
-    cta = "Get a Quote",
+    eyebrow = "Ready to grow email revenue?",
+    title = "Let's Build the Klaviyo Flows Your Store Is Missing",
+    text = "Share your store and Klaviyo setup and get a free quote within 24 hours.",
+    cta = "Get a Klaviyo Quote",
     href = "/quote/",
     secondaryCta,
     secondaryHref,

@@ -47,7 +47,7 @@ export default function RecentWorkSlider({ items }: { items: WorkItem[] }) {
                     <li key={item._id}>
                         <Link href={`/portfolio/${item.slug}/`} className="recent-work-card">
                             <span className="recent-work-thumb">
-                                {item.concept && <span className="recent-work-concept">Concept design</span>}
+                                {item.concept && <span className="recent-work-concept">Studio concept</span>}
                                 <Image
                                     src={item.coverImage}
                                     alt={`${item.title}${item.industry ? `, ${item.industry} email template` : " email template"}`}

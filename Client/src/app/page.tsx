@@ -1,10 +1,12 @@
 import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
+import { CLIENT_PROJECTS } from "@/lib/clientPortfolio";
 import { OG_IMAGE, withSeo } from "@/lib/seo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import FounderBar from "./components/FounderBar";
 import LogoStrip from "./components/LogoStrip";
 import HomeServices from "./components/HomeServices";
+import HomeKlaviyoRevenue from "./components/HomeKlaviyoRevenue";
 import HomeProcess from "./components/HomeProcess";
 import PageDecor from "./components/PageDecor";
 import RecentWork from "./components/RecentWork";
@@ -21,9 +23,9 @@ import Footer from "./components/Footer";
 import { Metadata } from "next";
 
 const baseMetadata: Metadata = {
-  title: "HTML Email Development, Design & Klaviyo | MailStora",
-  keywords: ["HTML email development agency", "HTML email design", "custom HTML email templates", "Klaviyo flow setup", "Klaviyo email templates", "Klaviyo campaign management", "HTML email signatures", "MailStora"],
-  description: "MailStora designs and hand-codes HTML emails, builds Klaviyo flows, campaigns and templates, and tests every send in Outlook and Gmail. Delivered in 24–48h.",
+  title: "Klaviyo Flows, Campaigns & Automation | MailStora",
+  keywords: ["Klaviyo flow setup", "Klaviyo automation", "Klaviyo campaign management", "Klaviyo abandoned cart flow", "Klaviyo email templates", "ecommerce email revenue", "HTML email development", "MailStora"],
+  description: "MailStora builds Klaviyo flows, campaigns and templates that recover abandoned carts, convert subscribers and grow repeat ecommerce revenue.",
   alternates: {
     canonical: "https://mailstora.com/"
   },
@@ -89,12 +91,13 @@ export default async function Home() {
         <Hero data={activeHero} />
         <LogoStrip clients={Array.isArray(data.clientLogos) ? data.clientLogos : []} />
         <FounderBar />
+        <HomeKlaviyoRevenue />
         <HomeServices />
         <HomeProcess />
       <Platforms />
       <RecentWork items={[
+        ...(Array.isArray(data.portfolio?.items) && data.portfolio.items.length ? data.portfolio.items : CLIENT_PROJECTS).filter((item: { slug?: string }) => !CONCEPT_PROJECTS.some((c) => c.slug === item.slug)),
         ...CONCEPT_PROJECTS.filter((item) => item.featuredOnLanding),
-        ...(Array.isArray(data.portfolio?.items) ? data.portfolio.items : []).filter((item: { slug?: string }) => !CONCEPT_PROJECTS.some((c) => c.slug === item.slug)),
       ]} />
       <MidCTA />
       <HomeReviews reviews={Array.isArray(data.testimonials?.data) ? data.testimonials.data : []} />

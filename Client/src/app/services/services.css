@@ -231,9 +231,9 @@
     text-decoration: none;
 }
 
-.sv-core-card:nth-child(3) {
-    border-color: #b7e0c4;
-    background: linear-gradient(180deg, #eefaf2 0%, #fff 72%);
+.sv-core-card:first-child {
+    border-color: #86d4a0;
+    background: linear-gradient(180deg, #e8f8ee 0%, #fff 72%);
 }
 
 .sv-core-card h3 {

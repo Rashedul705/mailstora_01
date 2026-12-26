@@ -4,24 +4,24 @@ export type NavGroup = { title: string; links: NavLink[] };
 
 export const SERVICE_GROUPS: NavGroup[] = [
     {
+        title: "Klaviyo",
+        links: [
+            { label: "Klaviyo Flow Setup", href: "/klaviyo-flow-setup/", desc: "Recover carts and grow repeat sales" },
+            { label: "Klaviyo Campaigns & Segments", href: "/klaviyo-campaign-management/", desc: "Targeted sends that drive revenue" },
+            { label: "Klaviyo HTML Templates", href: "/klaviyo-email-templates/", desc: "Custom editable Klaviyo templates" },
+            { label: "Mailchimp Templates", href: "/mailchimp-email-templates/" },
+            { label: "HubSpot Templates", href: "/hubspot-email-templates/" },
+        ],
+    },
+    {
         title: "Email Development",
         links: [
-            { label: "HTML Email Design", href: "/html-email-design/", desc: "Layouts from a brand guide or Figma" },
             { label: "HTML Email Templates", href: "/html-email-template-development/", desc: "Hand-coded, responsive templates" },
+            { label: "HTML Email Design", href: "/html-email-design/", desc: "Layouts from a brand guide or Figma" },
             { label: "Figma & PSD to HTML", href: "/figma-to-html-email/", desc: "Designs converted to HTML email" },
             { label: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", desc: "Tested in 50+ email clients" },
             { label: "Newsletter Templates", href: "/newsletter-email-templates/" },
             { label: "Transactional Templates", href: "/transactional-email-templates/" },
-        ],
-    },
-    {
-        title: "Klaviyo & ESP",
-        links: [
-            { label: "Klaviyo Flow Setup", href: "/klaviyo-flow-setup/", desc: "Welcome, cart and post-purchase flows" },
-            { label: "Klaviyo Campaigns & Segments", href: "/klaviyo-campaign-management/", desc: "Campaigns, lists and segmentation" },
-            { label: "Klaviyo HTML Templates", href: "/klaviyo-email-templates/", desc: "Custom editable Klaviyo templates" },
-            { label: "Mailchimp Templates", href: "/mailchimp-email-templates/" },
-            { label: "HubSpot Templates", href: "/hubspot-email-templates/" },
         ],
     },
     {

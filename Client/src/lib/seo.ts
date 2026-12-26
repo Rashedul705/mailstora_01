@@ -9,7 +9,7 @@ export const OG_IMAGE = {
     url: "https://mailstora.com/images/og/mailstora-og.jpg",
     width: 1200,
     height: 630,
-    alt: "MailStora: HTML email templates and Klaviyo flows",
+    alt: "MailStora: Klaviyo flows, campaigns and ecommerce email revenue",
 };
 
 export type SeoEntry = {

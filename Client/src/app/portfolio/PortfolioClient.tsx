@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
+import { CLIENT_PROJECTS } from "@/lib/clientPortfolio";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 
 type Item = {
@@ -60,7 +61,7 @@ function ProjectCard({ item, caseSlug }: { item: Item; caseSlug?: string }) {
                     {item.coverImage && (
                         <Image src={item.coverImage} alt={`${item.title} email template`} width={800} height={1000} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" />
                     )}
-                    {item.concept && <span className="pf-badge-concept">Concept design</span>}
+                    {item.concept && <span className="pf-badge-concept">Studio concept</span>}
                     <span className="pf-card-type">{item.type || 'Email Template'}</span>
                     {result && <span className="pf-card-result">{result}</span>}
                 </div>
@@ -123,11 +124,16 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
                 const remote = ((data.items || []) as Item[])
                     .map(asCard)
                     .filter((item) => !local.some((c) => c.slug === item.slug));
-                setItems(page === 1 ? [...local, ...remote] : remote);
+                const layouts = remote.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
+                const art = remote.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
+                setItems(page === 1 ? [...layouts, ...art, ...local] : remote);
                 setTotalPages(data.totalPages || 1);
             } catch (err) {
                 console.error(err);
-                setItems(local);
+                const fallback = (CLIENT_PROJECTS as unknown as Item[]).map(asCard).filter(matches);
+                const layouts = fallback.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
+                const art = fallback.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
+                setItems(page === 1 ? [...layouts, ...art, ...local] : fallback);
             }
         };
         const timer = setTimeout(fetchItems, 250);

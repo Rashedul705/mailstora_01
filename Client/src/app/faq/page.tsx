@@ -29,7 +29,7 @@ const GROUPS = (): Group[] => [
         id: "about",
         title: "About MailStora",
         items: [
-            { q: "What is MailStora?", a: `MailStora is a founder-led HTML email development agency led by ${founder.name}. It builds hand-coded HTML email templates, HTML email signatures, Klaviyo automation flows and email campaigns for ecommerce brands and marketing agencies worldwide.` },
+            { q: "What is MailStora?", a: `MailStora is a founder-led Klaviyo and email agency led by ${founder.name}. It builds Klaviyo flows, campaigns, list segments and custom templates that help ecommerce brands recover sales and grow repeat revenue, and it also offers HTML email development, design and signatures.` },
             { q: "Who is the founder of MailStora?", a: `${founder.name} founded MailStora. The founder is ${upwork.badge} on Upwork with ${stats.yearsExperience} years of HTML email experience, ${stats.upworkHours} Upwork hours, ${upwork.totalJobs} completed jobs and a ${upwork.jobSuccess} Job Success Score.`, link: { href: "/about/", label: "About the founder" } },
             { q: "Is MailStora an agency or a freelancer?", a: `MailStora is a founder-led email development agency. ${founder.name} started it after ${stats.yearsExperience} years of freelance email development and still leads and quality-checks every project, so clients get an agency process with senior expertise on every email.` },
             { q: "Where is MailStora based?", a: "MailStora is based in Bangladesh and works remotely with clients in the United States, United Kingdom, Europe, Australia and worldwide." },

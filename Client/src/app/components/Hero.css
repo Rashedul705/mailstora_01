@@ -42,8 +42,8 @@
         linear-gradient(180deg, #f8f6f3 0%, rgba(248, 246, 243, 0) 12%),
         linear-gradient(90deg,
             #f8f6f3 0%,
-            rgba(248, 246, 243, 0.85) 18%,
-            rgba(248, 246, 243, 0) 40%);
+            rgba(248, 246, 243, 0.92) 28%,
+            rgba(248, 246, 243, 0) 48%);
 }
 
 .home-hero-inner {
@@ -55,7 +55,7 @@
 }
 
 .home-hero-content {
-    max-width: 570px;
+    max-width: 500px;
 }
 
 .home-hero-eyebrow {

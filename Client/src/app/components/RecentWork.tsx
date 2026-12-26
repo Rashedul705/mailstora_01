@@ -30,9 +30,9 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
             const media = hostedMedia(i.coverImage);
             return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width || 800, imageHeight: media.height || 1000 };
         })
-        .filter((i) => hasImage(i.coverImage))
-        .sort((a, b) => Number(b.featuredOnLanding) - Number(a.featuredOnLanding) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-        .slice(0, 10);
+        .filter((i) => hasImage(i.coverImage) && !String(i.coverImage).includes("/images/media/cropped/service-"))
+        .sort((a, b) => Number(Boolean(a.concept)) - Number(Boolean(b.concept)) || Number(b.featuredOnLanding) - Number(a.featuredOnLanding) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+        .slice(0, 8);
 
     if (shown.length === 0) return null;
 
@@ -40,13 +40,12 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
         <section className="recent-work" aria-labelledby="recent-work-title">
             <div className="container">
                 <header className="recent-work-header">
-                    <p className="recent-work-eyebrow">Our Work</p>
+                    <p className="recent-work-eyebrow">Client work</p>
                     <h2 id="recent-work-title" className="recent-work-title">
-                        Recent <span>Email Templates</span>
+                        Emails built for <span>real stores and brands</span>
                     </h2>
                     <p className="recent-work-subtitle">
-                        A selection of our latest hand-coded HTML email templates, built for different industries and
-                        email platforms.
+                        Hand-coded campaign, flow and transactional emails. Each card is a real layout, not a stock mockup.
                     </p>
                 </header>
 
@@ -64,7 +63,7 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
 
                 <div className="recent-work-more">
                     <Link href="/portfolio/" className="recent-work-btn">
-                        View More Templates
+                        View the portfolio
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M5 12h14M13 6l6 6-6 6" />
                         </svg>
