@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS = {
         region: '',
         postalCode: '',
         country: 'BD',
-        priceRange: '$$',
+        priceRange: 'Custom quote',
         sameAs: [
             'https://www.upwork.com/freelancers/rashedul705',
             'https://www.linkedin.com/in/rislam05/',

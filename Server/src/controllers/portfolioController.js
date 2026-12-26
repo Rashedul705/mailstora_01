@@ -1,10 +1,11 @@
 const PortfolioItem = require('../models/Portfolio');
+const { isHiddenConceptItem, publicPortfolioFilter } = require('../utils/publicPortfolio');
 
 exports.getPublished = async (req, res) => {
     try {
         const { type, esp, page = 1, limit = 9, sort, q } = req.query;
-        
-        const filter = { status: 'published' };
+
+        const filter = publicPortfolioFilter({ status: 'published' });
         if (type) filter.type = type;
         if (esp) filter.esp = esp;
         if (q) {
@@ -43,7 +44,7 @@ exports.getPublished = async (req, res) => {
 
 exports.getFeatured = async (req, res) => {
     try {
-        const items = await PortfolioItem.find({ status: 'published', featuredOnLanding: true })
+        const items = await PortfolioItem.find(publicPortfolioFilter({ status: 'published', featuredOnLanding: true }))
             .sort({ sortOrder: 1 })
             .limit(6);
         res.json(items);
@@ -59,7 +60,7 @@ exports.getBySlug = async (req, res) => {
             { $inc: { views: 1 } },
             { new: true }
         );
-        if (!item) return res.status(404).json({ message: 'Portfolio item not found' });
+        if (!item || isHiddenConceptItem(item)) return res.status(404).json({ message: 'Portfolio item not found' });
         res.json(item);
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -68,11 +69,12 @@ exports.getBySlug = async (req, res) => {
 
 exports.getCounts = async (req, res) => {
     try {
-        const totalCount = await PortfolioItem.countDocuments({ status: 'published' });
-        const emailTemplatesCount = await PortfolioItem.countDocuments({ status: 'published', type: 'Email Template' });
-        const emailSignaturesCount = await PortfolioItem.countDocuments({ status: 'published', type: 'Email Signature' });
-        const caseStudiesCount = await PortfolioItem.countDocuments({ status: 'published', type: 'Case Study' });
-        
+        const published = publicPortfolioFilter({ status: 'published' });
+        const totalCount = await PortfolioItem.countDocuments(published);
+        const emailTemplatesCount = await PortfolioItem.countDocuments({ ...published, type: 'Email Template' });
+        const emailSignaturesCount = await PortfolioItem.countDocuments({ ...published, type: 'Email Signature' });
+        const caseStudiesCount = await PortfolioItem.countDocuments({ ...published, type: 'Case Study' });
+
         res.json({
             total: totalCount,
             emailTemplates: emailTemplatesCount,
@@ -86,7 +88,7 @@ exports.getCounts = async (req, res) => {
 
 exports.getStats = async (req, res) => {
     try {
-        const totalTemplates = await PortfolioItem.countDocuments({ status: 'published', type: 'Email Template' });
+        const totalTemplates = await PortfolioItem.countDocuments(publicPortfolioFilter({ status: 'published', type: 'Email Template' }));
         res.json({ totalTemplates });
     } catch (error) {
         res.status(500).json({ error: error.message });

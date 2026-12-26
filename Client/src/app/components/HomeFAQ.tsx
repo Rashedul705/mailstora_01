@@ -21,7 +21,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
     },
     {
         q: "How much does a custom HTML email template cost?",
-        a: "A single custom HTML email template starts at $40, and the Standard Package with 3 templates and 1 HTML signature is $149. HTML email signatures start at $25. Klaviyo flows, Shopify work and larger design systems are quoted per project.",
+        a: "Every MailStora project is a custom quote. Pricing for HTML email templates, signatures, Klaviyo flows, Shopify work and larger design systems is discussed per project, and you get a fixed price before work starts.",
     },
     {
         q: "How long does it take to deliver an HTML email template?",

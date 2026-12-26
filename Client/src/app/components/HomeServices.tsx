@@ -31,14 +31,14 @@ const CORE: { title: string; description: string; href: string; cta: string; poi
         description: "Hand-coded, deliverability-safe templates that keep Klaviyo and other ESP emails rendering, so the offer and checkout link actually get seen.",
         href: "/html-email-template-development/",
         cta: "View Development",
-        points: ["Table-based HTML", "ESP-ready files", "From $40"],
+        points: ["Table-based HTML", "ESP-ready files", "Custom quote"],
     },
     {
         title: "HTML Email Design",
         description: "Available when you need a layout from a brand guide or Figma file. Design supports the Klaviyo and campaign work; it is not the whole offer.",
         href: "/html-email-design/",
         cta: "View Email Design",
-        points: ["Brand-guide design", "Figma to HTML", "From $40"],
+        points: ["Brand-guide design", "Figma to HTML", "Custom quote"],
     },
 ];
 

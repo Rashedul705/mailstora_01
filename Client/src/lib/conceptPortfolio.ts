@@ -216,17 +216,16 @@ export function getConceptProject(slug: string) {
     return bySlug.get(slug);
 }
 
-/** Concept pieces first, then everything else, with duplicate slugs removed. */
-export function mergeConceptFirst<T extends { slug: string }>(items: T[]): T[] {
+/** Public listings show real client work only. Studio concepts stay in the data files and admin. */
+export function mergeConceptFirst<T extends { slug?: string; clientName?: string; concept?: boolean; tags?: string[] }>(items: T[]): T[] {
     return mergeClientWorkFirst(items);
 }
 
-/** Real client work first. Studio concepts stay available, but they do not lead the portfolio. */
-export function mergeClientWorkFirst<T extends { slug: string }>(items: T[]): T[] {
+export function mergeClientWorkFirst<T extends { slug?: string; clientName?: string; concept?: boolean; tags?: string[] }>(items: T[]): T[] {
     const slugs = new Set(CONCEPT_PROJECTS.map((p) => p.slug));
-    const client = items.filter((i) => i.slug && !slugs.has(i.slug));
+    const client = items.filter((i) => i.slug && !slugs.has(i.slug) && !i.concept && !/^concept design$/i.test(String(i.clientName || "").trim()) && !(i.tags || []).some((tag) => /concept design/i.test(String(tag))));
     const illustrated = (item: T) => String((item as { coverImage?: string }).coverImage || "").includes("/images/media/cropped/service-");
     const realLayouts = client.filter((item) => !illustrated(item));
     const serviceArt = client.filter(illustrated);
-    return [...realLayouts, ...serviceArt, ...(CONCEPT_PROJECTS as unknown as T[])];
+    return [...realLayouts, ...serviceArt];
 }

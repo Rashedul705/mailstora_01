@@ -2,6 +2,7 @@ const Inquiry = require('../models/Inquiry');
 const baseController = require('./baseController');
 const CustomerService = require('../services/CustomerService');
 const { sendEmail } = require('../services/email');
+const { escapeHtml, cleanReply } = require('../utils/escapeHtml');
 
 exports.getAll = async (req, res) => {
     try {
@@ -42,25 +43,16 @@ exports.reply = async (req, res) => {
         const inquiry = await Inquiry.findById(req.params.id);
         if (!inquiry) return res.status(404).json({ message: 'Not found' });
 
-        const { message } = req.body;
+        const message = cleanReply(req.body?.message);
         if (!message) return res.status(400).json({ message: 'Message is required' });
+        if (!inquiry.email) return res.status(400).json({ message: 'This inquiry has no client email address.' });
 
-        inquiry.conversation.push({
-            from: 'admin',
-            message: message,
-            sentAt: new Date()
-        });
-        inquiry.status = 'Replied';
-        await inquiry.save();
-
-        // Build email content
         const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
-        const safeMessage = String(message).replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
         const emailContent = `
-            <p>Hi <strong>${inquiry.name}</strong>,</p>
+            <p>Hi <strong>${escapeHtml(inquiry.name)}</strong>,</p>
             <p>You have received a reply regarding your inquiry from the <strong>MailStora</strong> team.</p>
             <div style="background:#f9fafb;padding:16px;border-radius:6px;border-left:4px solid #2d287b;font-size:15px;line-height:1.7;">
-                ${safeMessage.split('\n').join('<br/>')}
+                ${escapeHtml(message).split('\n').join('<br/>')}
             </div>
             <p style="margin-top:20px;color:#666;font-size:13px;">
                 If you have any further questions, please reply directly to this email.
@@ -70,19 +62,27 @@ exports.reply = async (req, res) => {
         await sendEmail(
             inquiry.email,
             'Reply to your inquiry from MailStora',
-            safeMessage,
+            message,
             emailContent,
             {
                 title: 'New Message from MailStora',
-                preheader: `MailStora team replied: ${safeMessage.slice(0, 80)}`,
+                preheader: `MailStora team replied: ${message.slice(0, 80)}`,
                 buttonText: 'Contact Us',
                 buttonUrl: `${FRONTEND_URL}/#contact`
             }
         );
 
+        inquiry.conversation.push({
+            from: 'admin',
+            message,
+            sentAt: new Date()
+        });
+        inquiry.status = 'Replied';
+        await inquiry.save();
+
         res.status(200).json({ inquiry, message: 'Reply sent successfully' });
     } catch (error) {
         console.error('Reply Error:', error);
-        res.status(500).json({ error: error.message });
+        res.status(error.code === 'EMAIL_NOT_CONFIGURED' ? 503 : 500).json({ message: error.message, error: error.message });
     }
 };

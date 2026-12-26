@@ -94,14 +94,14 @@ const GROUPS = (): Group[] => [
             { q: "Will my signature work in Outlook?", a: "Yes. Signatures use table-based HTML with fixed image sizes and are tested in classic Outlook, the new Outlook, Outlook on the web and mobile.", link: { href: "/outlook-email-signature/", label: "Outlook email signatures" } },
             { q: "Can you create signatures for my whole team?", a: "Yes. MailStora creates one master design with individual versions for every team member and supports rollout in Google Workspace and Microsoft 365." },
             { q: "Can my signature include a promotional banner?", a: "Yes. A clickable banner can be added and swapped for new campaigns, offers or events." },
-            { q: "How much does an email signature cost?", a: "A simple HTML email signature starts at $25 and a signature with a banner is $65. Team packages are quoted per project." },
+            { q: "How much does an email signature cost?", a: "HTML email signature pricing is discussed per project, including signatures with a banner and team packages. Request a custom quote for a fixed price before work starts." },
         ],
     },
     {
         id: "pricing",
         title: "Pricing & Payment",
         items: [
-            { q: "How much does a custom HTML email template cost?", a: "A single custom HTML email template starts at $40. The Standard Package with 3 templates and 1 HTML signature is $149. Larger projects are quoted individually.", link: { href: "/pricing/", label: "See full pricing" } },
+            { q: "How much does a custom HTML email template cost?", a: "Custom HTML email template pricing is discussed per project. Request a custom quote and MailStora will confirm scope and a fixed price before work starts.", link: { href: "/pricing/", label: "See how pricing works" } },
             { q: "Are there any subscriptions or hidden fees?", a: "No. Most services are one-time project fees with a clear quote before work starts. Monthly packages are optional for ongoing campaigns or social media." },
             { q: "How do I get a quote?", a: "Send your design, brief or website through the quote form and receive a clear price and timeline, usually within 24 hours.", link: { href: "/quote/", label: "Get a free quote" } },
             { q: "How do I pay?", a: "Projects can be paid directly or through Upwork, which protects both sides with milestone payments." },

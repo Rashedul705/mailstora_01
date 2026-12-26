@@ -29,9 +29,7 @@ const TABS = [
     { id: "social_media", label: "Social Media", setting: "showSocialMediaTab", service: "Social Media Management" },
 ];
 
-const isNumber = (p: string) => /^\d+(\.\d+)?$/.test(p);
-
-/** Pricing plans by service, loaded from the pricing API and editable in Admin. */
+/** Pricing plans by service, loaded from the pricing API. Public prices are always a custom quote. */
 export default function PricingTabs({ data }: { data: PricingData | null }) {
     const settings = (data?.settings ?? {}) as Record<string, unknown>;
     const tabs = TABS.filter((t) => settings[t.setting] !== false);
@@ -71,22 +69,18 @@ export default function PricingTabs({ data }: { data: PricingData | null }) {
                     {plans.map((p) => {
                         const popular = Boolean(p.isPopular);
                         const features = (p.features ?? []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-                        const priced = isNumber(p.price);
                         return (
                             <li key={p._id} className={`pr-plan${popular ? " pr-plan--popular" : ""}`}>
                                 {popular && <span className="pr-badge">{p.badgeText || "Most Popular"}</span>}
                                 <p className="pr-label">{p.label || p.name}</p>
                                 <h3>{p.name}</h3>
                                 {p.description && <p className="pr-desc">{p.description}</p>}
-                                <p className="pr-price">
-                                    {priced ? <><sup>$</sup>{p.price}</> : p.price}
-                                    {priced && p.priceUnit && <span>{p.priceUnit}</span>}
-                                </p>
+                                <p className="pr-price">Custom quote</p>
                                 <Link
                                     href={`/quote/?service=${encodeURIComponent(`${tab.service}: ${p.name}`)}`}
                                     className={popular ? "pr-cta pr-cta--solid" : "pr-cta"}
                                 >
-                                    {priced ? "Get Started" : "Request a Quote"}
+                                    Discuss this project
                                 </Link>
                                 <ul className="pr-features">
                                     {features.map((f) => (

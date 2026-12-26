@@ -23,7 +23,7 @@ export default function QuoteDetailPage() {
 
     const fetchQuote = async () => {
         try {
-            const res = await fetch(`${API_URL}/${quoteId}`, { credentials: 'omit' });
+            const res = await fetch(`${API_URL}/${quoteId}`, { credentials: 'include' });
             if (!res.ok) throw new Error('Quote not found');
             const data = await res.json();
             setQuote(data);
@@ -64,13 +64,13 @@ export default function QuoteDetailPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: replyText })
             });
+            const data = await res.json().catch(() => ({}));
             if (res.ok) {
-                const data = await res.json();
                 setQuote(data.quote);
                 setStatus(data.quote.status);
                 setReplyText('');
             } else {
-                alert('Failed to send reply');
+                alert(data.message || data.error || 'Failed to send reply');
             }
         } catch (error) {
             alert('Error sending reply');
@@ -119,6 +119,7 @@ export default function QuoteDetailPage() {
                             <option value="new">New</option>
                             <option value="in review">In Review</option>
                             <option value="quote sent">Quote Sent</option>
+                            <option value="replied">Replied</option>
                             <option value="accepted">Accepted</option>
                             <option value="declined">Declined</option>
                             <option value="closed">Closed</option>

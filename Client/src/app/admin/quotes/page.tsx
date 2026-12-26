@@ -27,7 +27,7 @@ export default function QuotesAdmin() {
     const fetchQuotes = async () => {
         setLoading(true);
         try {
-            const res = await fetch(API_URL, { credentials: 'omit' });
+            const res = await fetch(API_URL, { credentials: 'include' });
             const data = await res.json();
             setQuotes(Array.isArray(data) ? data : []);
         } catch (error) {
@@ -49,7 +49,7 @@ export default function QuotesAdmin() {
                 return;
             }
             try {
-                const res = await fetch(`${API_URL}/${selectedQuoteId}`, { credentials: 'omit' });
+                const res = await fetch(`${API_URL}/${selectedQuoteId}`, { credentials: 'include' });
                 if (res.ok) {
                     const data = await res.json();
                     setSelectedQuoteDetail(data);
@@ -70,7 +70,7 @@ export default function QuotesAdmin() {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus }),
-                credentials: 'omit'
+                credentials: 'include'
             });
             if (res.ok) {
                 const updated = await res.json();
@@ -94,18 +94,19 @@ export default function QuotesAdmin() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: replyText }),
-                credentials: 'omit'
+                credentials: 'include'
             });
+            const data = await res.json().catch(() => ({}));
             if (res.ok) {
-                const data = await res.json();
                 setSelectedQuoteDetail(data.quote);
                 setQuotes(quotes.map(q => q._id === data.quote._id ? data.quote : q));
                 setReplyText('');
             } else {
-                alert('Failed to send reply');
+                alert(data.message || data.error || 'Failed to send reply');
             }
         } catch (err) {
             console.error(err);
+            alert('Network error while sending the reply.');
         } finally {
             setReplying(false);
         }
@@ -277,6 +278,7 @@ export default function QuotesAdmin() {
                                         <option value="new">New</option>
                                         <option value="in review">In Review</option>
                                         <option value="quote sent">Quote Sent</option>
+                                        <option value="replied">Replied</option>
                                         <option value="accepted">Accepted</option>
                                         <option value="declined">Declined</option>
                                         <option value="closed">Closed</option>

@@ -97,7 +97,7 @@ export default function Navbar() {
                                 ))}
                                 <div className="mega-promo">
                                     <p className="mega-promo-eyebrow">Free Quote in 24 Hours</p>
-                                    <p className="mega-promo-title">Custom HTML emails from $40</p>
+                                    <p className="mega-promo-title">Custom quote — let's discuss</p>
                                     <p className="mega-promo-text">Hand-coded, tested in 50+ email clients and ready for your ESP.</p>
                                     <Link href="/quote/" className="mega-promo-btn" onClick={closeAll}>
                                         Get a Free Quote

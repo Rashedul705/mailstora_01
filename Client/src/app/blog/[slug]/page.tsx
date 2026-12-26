@@ -263,7 +263,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
                         <div className="bp-cta-card">
                             <p className="bp-cta-eyebrow">Free quote</p>
                             <p className="bp-cta-title">Get your email template quoted in 24 hours</p>
-                            <p className="bp-cta-text">Send your design or brief. Templates from $40, hand-coded and tested in 50+ inboxes.</p>
+                            <p className="bp-cta-text">Send your design or brief. Pricing is discussed per project. Templates are hand-coded and tested in 50+ inboxes.</p>
                             <Link href="/quote/" className="bp-cta-btn">Get a Free Quote</Link>
                         </div>
                     </aside>

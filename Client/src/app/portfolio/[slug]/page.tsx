@@ -11,8 +11,8 @@ import Breadcrumb from "../../components/Breadcrumb";
 import MidCTA from "../../components/MidCTA";
 import { itemTopics } from "@/lib/portfolioTopics";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
-import { CONCEPT_PROJECTS, getConceptProject } from "@/lib/conceptPortfolio";
-import { CLIENT_PROJECTS, getClientProject } from "@/lib/clientPortfolio";
+import { getClientProject } from "@/lib/clientPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, isHiddenConceptItem, publicPortfolioItems } from "@/lib/publicPortfolio";
 import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import PreviewTabs from "./PreviewTabs";
 import "./project.css";
@@ -27,13 +27,12 @@ export async function generateStaticParams() {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=200`, { next: { revalidate: 3600 } });
         const items: { slug?: string }[] = res.ok ? (await res.json()).items || [] : [];
         const slugs = [...new Set([
-            ...CONCEPT_PROJECTS.map((p) => p.slug),
-            ...CLIENT_PROJECTS.map((p) => p.slug),
-            ...items.map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean),
+            ...PUBLIC_CLIENT_PROJECTS.map((p) => p.slug),
+            ...publicPortfolioItems(items).map((i) => canonicalPortfolioSlug(i.slug || "")).filter(Boolean),
         ])];
         return slugs.map((slug) => ({ slug }));
     } catch {
-        return [...CONCEPT_PROJECTS, ...CLIENT_PROJECTS].map((p) => ({ slug: p.slug }));
+        return PUBLIC_CLIENT_PROJECTS.map((p) => ({ slug: p.slug }));
     }
 }
 const SITE = "https://mailstora.com";
@@ -69,10 +68,9 @@ type Item = {
 };
 
 async function getPortfolioItem(slug: string): Promise<Item | null> {
-    const concept = getConceptProject(slug);
-    if (concept) return concept;
     const lookup = PORTFOLIO_SLUG_ALIASES[slug] || slug;
     const local = getClientProject(lookup) || getClientProject(slug);
+    if (isHiddenConceptItem({ slug }) || isHiddenConceptItem({ slug: lookup }) || isHiddenConceptItem(local)) return null;
     try {
         const res = await fetch(`${API_BASE}/api/portfolio/${lookup}`, { next: { revalidate: 3600 } });
         if (!res.ok) return local ? { ...local, desktopImages: [], mobileImages: [] } : null;
@@ -89,19 +87,19 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
         if (item.shortDescription) item.shortDescription = rewriteHostedText(item.shortDescription);
         if (item.whatWasIncluded) item.whatWasIncluded = rewriteHostedText(item.whatWasIncluded);
         if (item.results?.customMetric) item.results.customMetric = rewriteHostedText(item.results.customMetric);
+        if (isHiddenConceptItem(item)) return null;
         return item;
     } catch {
-        return local ? { ...local, desktopImages: [], mobileImages: [] } : null;
+        return local && !isHiddenConceptItem(local) ? { ...local, desktopImages: [], mobileImages: [] } : null;
     }
 }
 
 // Same platform or type first, then anything else, so every project shows three neighbours
 async function getRelatedItems(item: Item): Promise<Item[]> {
-    const siblings = CONCEPT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
     try {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 3600 } });
-        if (!res.ok) return siblings;
-        const all: Item[] = (await res.json()).items || [];
+        if (!res.ok) return PUBLIC_CLIENT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
+        const all: Item[] = publicPortfolioItems((await res.json()).items || []);
         const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug).map((r) => ({
             _id: r._id,
             slug: canonicalPortfolioSlug(r.slug),
@@ -112,9 +110,9 @@ async function getRelatedItems(item: Item): Promise<Item[]> {
             coverImage: hostedSrc(r.coverImage) || r.coverImage,
         }));
         const picked = [...others.filter((r) => r.esp === item.esp || r.type === item.type), ...others].filter((r, i, a) => a.indexOf(r) === i).slice(0, 3);
-        return item.concept ? siblings : picked;
+        return picked;
     } catch {
-        return item.concept ? siblings : CLIENT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
+        return PUBLIC_CLIENT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
     }
 }
 

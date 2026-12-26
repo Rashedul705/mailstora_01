@@ -1,5 +1,6 @@
 const Quote = require('../models/Quote');
 const { sendEmail } = require('../services/email');
+const { escapeHtml, cleanReply } = require('../utils/escapeHtml');
 
 // @route GET /api/quotes
 exports.getAll = async (req, res) => {
@@ -138,7 +139,7 @@ exports.create = async (req, res) => {
 exports.updateStatus = async (req, res) => {
     try {
         const { status } = req.body;
-        if (!['new', 'in review', 'quote sent', 'accepted', 'declined', 'closed'].includes(status)) {
+        if (!['new', 'in review', 'quote sent', 'replied', 'accepted', 'declined', 'closed'].includes(status)) {
             return res.status(400).json({ message: 'Invalid status' });
         }
 
@@ -153,31 +154,20 @@ exports.updateStatus = async (req, res) => {
 // @route POST /api/quotes/:id/reply
 exports.reply = async (req, res) => {
     try {
-        const { message } = req.body;
+        const message = cleanReply(req.body?.message);
         if (!message) return res.status(400).json({ message: 'Message is required' });
 
         const query = req.params.id.startsWith('QT-') ? { quoteId: req.params.id } : { _id: req.params.id };
         const quote = await Quote.findOne(query);
         if (!quote) return res.status(404).json({ message: 'Quote not found' });
+        if (!quote.client?.email) return res.status(400).json({ message: 'This quote has no client email address.' });
 
-        // Add to conversation
-        quote.conversation.push({
-            from: 'admin',
-            message: message,
-            sentAt: new Date()
-        });
-
-        // Update status to replied
-        quote.status = 'replied';
-        await quote.save();
-
-        // Send Email to Client
         const subject = `Re: Your Quote Request ${quote.quoteId} — MailStora`;
         const content = `
-            <p>Hi ${quote.client.name},</p>
-            <p>Our team has reviewed your quote request (<strong>${quote.quoteId}</strong>) and sent a reply:</p>
+            <p>Hi ${escapeHtml(quote.client.name)},</p>
+            <p>Our team has reviewed your quote request (<strong>${escapeHtml(quote.quoteId)}</strong>) and sent a reply:</p>
             <div style="background:#f3f4f6;padding:15px;border-radius:8px;margin:20px 0;">
-                ${message.split('\n').join('<br/>')}
+                ${escapeHtml(message).split('\n').join('<br/>')}
             </div>
             <p>You can reply directly to this email or message us on WhatsApp.</p>
         `;
@@ -190,10 +180,18 @@ exports.reply = async (req, res) => {
             { title: subject, buttonText: 'Chat on WhatsApp', buttonUrl: 'https://wa.me/+8801744350705' }
         );
 
+        quote.conversation.push({
+            from: 'admin',
+            message,
+            sentAt: new Date()
+        });
+        quote.status = 'replied';
+        await quote.save();
+
         res.status(200).json({ message: 'Reply sent successfully', quote });
     } catch (error) {
         console.error('Quote Reply Error:', error);
-        res.status(500).json({ error: error.message });
+        res.status(error.code === 'EMAIL_NOT_CONFIGURED' ? 503 : 500).json({ message: error.message, error: error.message });
     }
 };
 

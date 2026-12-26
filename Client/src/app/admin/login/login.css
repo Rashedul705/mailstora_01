@@ -1,11 +1,14 @@
 .login-page {
-    padding: 80px 0;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #F8FAFC;
+    background:
+        radial-gradient(900px 420px at 10% -10%, rgba(67, 56, 202, 0.16), transparent 55%),
+        radial-gradient(700px 360px at 100% 100%, rgba(249, 115, 22, 0.12), transparent 50%),
+        #f6f4fb;
     padding: 2rem;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), Inter, sans-serif;
 }
 
 .login-card {

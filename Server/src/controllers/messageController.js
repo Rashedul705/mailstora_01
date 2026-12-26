@@ -1,5 +1,6 @@
 const Message = require('../models/Message');
 const { sendEmail } = require('../services/email');
+const { escapeHtml, cleanReply } = require('../utils/escapeHtml');
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
 const ADMIN_EMAIL  = process.env.EMAIL_USER   || 'rashedul.afl@gmail.com';
 
@@ -11,32 +12,20 @@ exports.send = async (req, res) => {
     try {
         const { scheduleId, userId, userName, userEmail, subject, message, attachments } = req.body;
 
-        if (!userEmail || !message) {
+        const safeMessage = cleanReply(message);
+        if (!userEmail || !safeMessage) {
             return res.status(400).json({ message: 'Recipient email and message are required.' });
         }
 
-        // Basic sanitisation — strip dangerous script tags
-        const safeMessage = String(message).replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
         const safeSubject = String(subject || 'Message from MailStora').replace(/<[^>]*>/g, '').trim();
-
-        const record = await Message.create({
-            scheduleId: scheduleId || null,
-            userId:     userId     || null,
-            userEmail,
-            userName:   userName   || '',
-            subject:    safeSubject,
-            message:    safeMessage,
-            attachments: Array.isArray(attachments) ? attachments : [],
-            sender: 'admin'
-        });
 
         // Build email content
         const emailContent = `
-            <p>Hi <strong>${userName || 'there'}</strong>,</p>
+            <p>Hi <strong>${escapeHtml(userName || 'there')}</strong>,</p>
             <p>You have received a new message from the <strong>MailStora</strong> team.</p>
-            ${safeSubject ? `<h3 style="color:#2d287b;font-size:16px;margin:20px 0 10px 0;">Subject: ${safeSubject}</h3>` : ''}
+            ${safeSubject ? `<h3 style="color:#2d287b;font-size:16px;margin:20px 0 10px 0;">Subject: ${escapeHtml(safeSubject)}</h3>` : ''}
             <div style="background:#f9fafb;padding:16px;border-radius:6px;border-left:4px solid #2d287b;font-size:15px;line-height:1.7;">
-                ${safeMessage.split('\n').join('<br/>')}
+                ${escapeHtml(safeMessage).split('\n').join('<br/>')}
             </div>
             ${attachments && attachments.length > 0 ? `
             <h3 style="color:#2d287b;font-size:15px;margin:20px 0 8px 0;">Attachments</h3>
@@ -61,10 +50,21 @@ exports.send = async (req, res) => {
             }
         );
 
+        const record = await Message.create({
+            scheduleId: scheduleId || null,
+            userId:     userId     || null,
+            userEmail,
+            userName:   userName   || '',
+            subject:    safeSubject,
+            message:    safeMessage,
+            attachments: Array.isArray(attachments) ? attachments : [],
+            sender: 'admin'
+        });
+
         res.status(201).json({ message: 'Message sent successfully.', record });
     } catch (error) {
         console.error('Message Send Error:', error);
-        res.status(500).json({ error: error.message });
+        res.status(error.code === 'EMAIL_NOT_CONFIGURED' ? 503 : 500).json({ message: error.message, error: error.message });
     }
 };
 
