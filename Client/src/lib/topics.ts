@@ -7,6 +7,7 @@ export type Topic = { slug: string; name: string; anchors: string[] };
 // Anchor phrases are matched case-insensitively in post text, longest first.
 // Keep them specific: generic words ("email") would create spammy links.
 export const TOPICS: Topic[] = [
+    { slug: "html-email-design", name: "HTML Email Design", anchors: ["HTML email design", "email template design", "custom email design", "email design service"] },
     { slug: "html-email-template-development", name: "HTML Email Template Development", anchors: ["HTML email template development", "custom HTML email templates", "custom HTML email template", "HTML email templates", "responsive email templates"] },
     { slug: "figma-to-html-email", name: "Figma to HTML Email", anchors: ["Figma to HTML email", "Figma to HTML", "PSD to HTML email", "PSD to HTML", "design to HTML"] },
     { slug: "klaviyo-email-templates", name: "Klaviyo Email Templates", anchors: ["Klaviyo email templates", "Klaviyo templates", "Klaviyo template"] },

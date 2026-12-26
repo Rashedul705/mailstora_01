@@ -14,6 +14,7 @@ import PortfolioClient from "./PortfolioClient";
 import { getCaseStudies } from "../case-studies/data";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { CONCEPT_PROJECTS, mergeConceptFirst } from "@/lib/conceptPortfolio";
+import { CLIENT_PROJECTS } from "@/lib/clientPortfolio";
 import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
@@ -72,9 +73,10 @@ function present(p: ProjectLink): ProjectLink {
 export default async function PortfolioPage() {
     const data = await getPortfolioData();
     const featured = (Array.isArray(data.featured) ? data.featured : []).map(present);
-    const apiAll = data.all.map(present);
+    const apiAll = (data.all.length ? data.all : CLIENT_PROJECTS).map(present);
     const all = mergeConceptFirst(apiAll);
-    const itemsData = { ...data.itemsData, items: mergeConceptFirst((data.itemsData.items || []).map(present)) };
+    const sourceItems = (data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : CLIENT_PROJECTS).map(present);
+    const itemsData = { ...data.itemsData, items: mergeConceptFirst(sourceItems) };
     const known = new Set(apiAll.map((p) => p.slug));
     const extra = CONCEPT_PROJECTS.filter((c) => !known.has(c.slug));
     const stats = {
@@ -95,8 +97,8 @@ export default async function PortfolioPage() {
                 <PageDecor />
                 <PageHero
                     eyebrow="Our Portfolio"
-                    title={<>HTML Email Template <span>Portfolio</span></>}
-                    lead="Hand-coded email templates, newsletters, transactional emails and signatures for brands in every industry, tested in Gmail, Outlook, Apple Mail and 50+ email clients."
+                    title={<>Client emails and <span>Klaviyo work</span></>}
+                    lead="Hand-coded campaign, flow and transactional emails for real brands, plus a few labelled studio concepts. Every piece is built to render in Gmail, Outlook and Apple Mail."
                     crumbs={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }]}
                 >
                     <ul className="ph-trust">

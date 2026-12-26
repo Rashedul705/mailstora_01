@@ -18,12 +18,13 @@ export const ICONS: Record<string, string> = {
 };
 
 export const SERVICES = [
+    { id: 'klaviyo-flows', group: 'Klaviyo', name: 'Klaviyo flow setup', desc: 'Recover carts, convert subscribers, grow repeat sales', icon: 'zap' },
+    { id: 'campaigns', group: 'Klaviyo', name: 'Klaviyo campaigns and segments', desc: 'Targeted sends that drive revenue', icon: 'send' },
+    { id: 'esp-templates', group: 'Klaviyo', name: 'Klaviyo HTML templates', desc: 'Custom editable Klaviyo, Mailchimp or HubSpot templates', icon: 'layout' },
     { id: 'html-email-templates', group: 'Email development', name: 'HTML email templates', desc: 'Hand-coded, responsive, ready for any ESP', icon: 'code' },
+    { id: 'html-email-design', group: 'Email development', name: 'HTML email design', desc: 'Layouts designed from your brand guide or Figma', icon: 'pen' },
     { id: 'figma-psd-to-html', group: 'Email development', name: 'Figma and PSD to HTML', desc: 'Your design, converted to HTML email', icon: 'layers' },
     { id: 'email-testing', group: 'Email development', name: 'Email testing and Outlook fixes', desc: 'Tested in 50+ email clients', icon: 'check' },
-    { id: 'klaviyo-flows', group: 'Klaviyo and ESP', name: 'Klaviyo flow setup', desc: 'Welcome, cart and post-purchase flows', icon: 'zap' },
-    { id: 'campaigns', group: 'Klaviyo and ESP', name: 'Klaviyo and Mailchimp campaigns', desc: 'Campaigns designed and scheduled', icon: 'send' },
-    { id: 'esp-templates', group: 'Klaviyo and ESP', name: 'Templates for your ESP', desc: 'Klaviyo, Mailchimp or HubSpot templates', icon: 'layout' },
     { id: 'signatures', group: 'Signatures and more', name: 'HTML email signatures', desc: 'Gmail, Outlook and Apple Mail', icon: 'pen' },
     { id: 'white-label', group: 'Signatures and more', name: 'White-label for agencies', desc: 'Email development under your brand', icon: 'users' },
     { id: 'shopify', group: 'Signatures and more', name: 'Shopify development', desc: 'New stores, redesigns and fixes', icon: 'bag' },
@@ -38,6 +39,13 @@ const COUNT = ['1 email', '2 to 5', '6 to 10', 'More than 10'];
 const NOTES = { key: 'notes', label: 'Anything else we should know?', type: 'long', ph: 'Brand, audience, examples you like, deadlines.', opt: true };
 
 export const QS: Record<string, any[]> = {
+    'html-email-design': [
+        { key: 'design', label: 'What do you already have?', type: 'single', opts: ['Brand guide only', 'Figma or PSD', 'Past emails', 'Brief only'] },
+        { key: 'count', label: 'How many emails?', type: 'single', opts: COUNT },
+        { key: 'platform', label: 'Which platform will you send from?', type: 'single', opts: PLAT },
+        { key: 'link', label: 'Brand guide or design link', type: 'link', ph: 'Figma, Drive or brand guide link', opt: true, attach: true },
+        NOTES
+    ],
     'html-email-templates': [
         { key: 'design', label: 'Do you have a design?', type: 'single', opts: DESIGN },
         { key: 'count', label: 'How many emails?', type: 'single', opts: COUNT },

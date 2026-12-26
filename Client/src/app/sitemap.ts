@@ -28,13 +28,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const routes: MetadataRoute.Sitemap = [
-    page('/', 1.0, 'weekly', '/images/home/html-email-template-design-hero.webp'),
-    page('/services/', 0.9, 'monthly', IMG + 'service-html-email-templates.webp'),
+    page('/', 1.0, 'weekly', '/images/media/generated/klaviyo-flow-setup-hero.webp'),
+    page('/services/', 0.9, 'monthly', IMG + 'service-klaviyo-automation-flows.webp'),
 
-    // Core services
-    page('/html-email-template-development/', 0.9, 'monthly', IMG + 'service-html-email-templates.webp'),
+    // Core services: Klaviyo first, then HTML email development and design
+    page('/klaviyo-flow-setup/', 0.95, 'monthly', IMG + 'service-klaviyo-automation-flows.webp'),
+    page('/klaviyo-campaign-management/', 0.95, 'monthly', IMG + 'service-klaviyo-mailchimp-campaigns.webp'),
+    page('/klaviyo-email-templates/', 0.9, 'monthly', IMG + 'service-klaviyo-automation-flows.webp'),
+    page('/html-email-template-development/', 0.85, 'monthly', IMG + 'service-html-email-templates.webp'),
+    page('/html-email-design/', 0.8, 'monthly', '/images/home/html-email-template-design-hero.webp'),
     page('/figma-to-html-email/', 0.8, 'monthly', IMG + 'service-figma-psd-to-html-email.webp'),
-    page('/klaviyo-email-templates/', 0.8, 'monthly', IMG + 'service-klaviyo-automation-flows.webp'),
     page('/mailchimp-email-templates/', 0.8),
     page('/hubspot-email-templates/', 0.8),
     page('/transactional-email-templates/', 0.8),
@@ -43,8 +46,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/html-email-signature-design/', 0.9, 'monthly', IMG + 'service-html-email-signatures.webp'),
     page('/outlook-email-signature/', 0.8),
     page('/gmail-email-signature/', 0.8),
-    page('/klaviyo-flow-setup/', 0.8, 'monthly', IMG + 'service-klaviyo-automation-flows.webp'),
-    page('/klaviyo-campaign-management/', 0.8, 'monthly', IMG + 'service-klaviyo-mailchimp-campaigns.webp'),
     page('/white-label-email-development/', 0.8),
     page('/shopify-development/', 0.6),
     page('/social-media-management/', 0.6),

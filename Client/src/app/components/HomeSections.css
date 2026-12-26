@@ -1,3 +1,53 @@
+/* ── Klaviyo revenue moments ── */
+.home-klaviyo-revenue {
+    background: #f7fbf8;
+}
+
+.home-klaviyo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    list-style: none;
+}
+
+.home-klaviyo-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.35rem 1.3rem 1.2rem;
+    border: 1px solid #d7eadc;
+    border-radius: 16px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-klaviyo-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0b1b2b;
+}
+
+.home-klaviyo-card p {
+    flex: 1;
+    margin-bottom: 0.85rem;
+    color: #5b6474;
+    line-height: 1.55;
+}
+
+.home-klaviyo-card span {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #f97316;
+}
+
+@media (max-width: 900px) {
+    .home-klaviyo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ── Shared styles for homepage sections: reviews, why us, founder quote, pricing ── */
 .hs-section {
     --hs-ink: #0b1b2b;

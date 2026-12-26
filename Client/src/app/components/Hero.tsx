@@ -4,20 +4,20 @@ import { siteConfig } from "../../utils/siteConfig";
 
 const HERO = () => ({
     eyebrow: `Founder-led · ${siteConfig.upwork.badge} on Upwork`,
-    titleLead: "HTML Email Development Agency for Emails That Work in ",
-    titleAccent: "Every Inbox",
-    subtitle: `MailStora hand-codes HTML email templates, Klaviyo flows and email signatures for ecommerce brands and marketing agencies. Led by ${siteConfig.founder.name}, with ${siteConfig.stats.yearsExperience} years in email development and ${siteConfig.stats.templatesBuilt} templates delivered.`,
-    primaryCta: { text: "Get a Quote", href: "/quote/" },
-    secondaryCta: { text: "View Our Work", href: "/portfolio/" },
+    titleLead: "Klaviyo Flows and Campaigns That Recover Sales and ",
+    titleAccent: "Grow Repeat Revenue",
+    subtitle: `Many stores win the first order and then go quiet. MailStora builds the Klaviyo flows, segments and campaigns that recover unfinished checkouts and bring past buyers back. Led by ${siteConfig.founder.name}, with ${siteConfig.stats.yearsExperience} years in email and Klaviyo.`,
+    primaryCta: { text: "Get a Klaviyo Quote", href: "/quote/?service=klaviyo-flows" },
+    secondaryCta: { text: "See Klaviyo Work", href: "/klaviyo-flow-setup/" },
     features: [
+        "Abandoned cart and welcome flows",
+        "Segmented Klaviyo campaigns",
         `${siteConfig.upwork.rating}/5 from ${siteConfig.upwork.reviews} Upwork reviews`,
         `${siteConfig.upwork.jobSuccess} Job Success`,
-        "Tested in 50+ email clients",
-        `${siteConfig.stats.turnaround} delivery`,
     ],
     image: {
         src: "/images/home/html-email-template-design-hero.webp",
-        alt: "Responsive HTML email template shown on a laptop and phone, with Gmail, Outlook, Mailchimp, Klaviyo, Shopify, HubSpot and Zoho icons",
+        alt: "Hand-coded ecommerce email on a laptop and phone, ready for Klaviyo and other platforms",
     },
 });
 

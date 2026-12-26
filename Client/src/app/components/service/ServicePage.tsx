@@ -58,7 +58,9 @@ const STEP_ICONS = [
 ];
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
+    "html-email-design": <svg {...line}><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>,
     "html-email-template-development": <svg {...line}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M2 7l10 6 10-6" /></svg>,
+    "klaviyo-email-templates": <svg {...line}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>,
     "html-email-signature-design": <svg {...line}><rect x="2" y="4" width="20" height="16" rx="2" /><circle cx="8" cy="10" r="2" /><path d="M5 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 9h5M14 12h5" /></svg>,
     "klaviyo-flow-setup": <svg {...line}><circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M9 6h5a4 4 0 0 1 4 4v5" /></svg>,
     "klaviyo-campaign-management": <svg {...line}><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>,

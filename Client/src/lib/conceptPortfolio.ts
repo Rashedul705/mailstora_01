@@ -218,6 +218,15 @@ export function getConceptProject(slug: string) {
 
 /** Concept pieces first, then everything else, with duplicate slugs removed. */
 export function mergeConceptFirst<T extends { slug: string }>(items: T[]): T[] {
+    return mergeClientWorkFirst(items);
+}
+
+/** Real client work first. Studio concepts stay available, but they do not lead the portfolio. */
+export function mergeClientWorkFirst<T extends { slug: string }>(items: T[]): T[] {
     const slugs = new Set(CONCEPT_PROJECTS.map((p) => p.slug));
-    return [...(CONCEPT_PROJECTS as unknown as T[]), ...items.filter((i) => i.slug && !slugs.has(i.slug))];
+    const client = items.filter((i) => i.slug && !slugs.has(i.slug));
+    const illustrated = (item: T) => String((item as { coverImage?: string }).coverImage || "").includes("/images/media/cropped/service-");
+    const realLayouts = client.filter((item) => !illustrated(item));
+    const serviceArt = client.filter(illustrated);
+    return [...realLayouts, ...serviceArt, ...(CONCEPT_PROJECTS as unknown as T[])];
 }

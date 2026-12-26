@@ -3,40 +3,50 @@ import { loadSiteSettings } from "@/lib/siteSettings";
 
 export const revalidate = 3600;
 
-// Plain-text summary for AI assistants (llmstxt.org format): who MailStora is, what it offers, and where to read more.
-export async function GET() {
-    await loadSiteSettings();
+export function llmsBody() {
     const { founder, upwork, stats } = siteConfig;
     const S = "https://mailstora.com";
-    const body = `# MailStora
+    return `# MailStora
 
-> MailStora is a founder-led HTML email development agency based in ${upwork.location}, led by ${founder.name}. It hand-codes responsive, Outlook-tested HTML email templates, builds Klaviyo automation flows and designs HTML email signatures for ecommerce brands, SaaS companies and marketing agencies worldwide. It also offers growth services that feed email: SEO, AEO and GEO (search and AI visibility), performance marketing (Meta, TikTok, Google and ChatGPT ads), Shopify development and social media management.
+> MailStora is a founder-led Klaviyo and email agency based in ${upwork.location}, led by ${founder.name}. It builds Klaviyo flows, campaigns, list segments and custom Klaviyo HTML templates that help ecommerce brands recover abandoned carts, convert subscribers and grow repeat revenue. HTML email development, design and signatures remain available.
 
 ## Key facts
-- Type: HTML email development agency (founder-led), with SEO, AEO, GEO and performance marketing services
+- Type: Founder-led Klaviyo flows, campaigns and ecommerce email agency
+- Primary offer: Klaviyo automation, segmented campaigns and deliverability-safe custom templates
 - Founder: ${founder.name}, ${stats.yearsExperience} years of HTML email development
 - Location: ${upwork.location}; works remotely with clients in the US, UK, Europe and Australia
 - Work delivered: ${stats.templatesBuilt} email templates for ${stats.clientsServed} clients
 - Upwork: ${upwork.badge}, ${upwork.jobSuccess} Job Success, ${upwork.rating}/5 from ${upwork.reviews} reviews, ${stats.upworkHours} hours
 - Typical delivery: ${stats.turnaround} for a single template
 - Testing: every email is tested in 50+ email clients (Gmail, Outlook 2016/2019/365, new Outlook, Apple Mail, iOS Mail, Yahoo Mail, Samsung Email), in light and dark mode
-- Platforms: Klaviyo, Mailchimp, HubSpot, Salesforce Marketing Cloud, Brevo, ActiveCampaign, Campaign Monitor, Omnisend, Shopify
+- Platforms: Klaviyo, Mailchimp, HubSpot, Salesforce Marketing Cloud, Brevo, ActiveCampaign, Campaign Monitor, Omnisend, Shopify, Zoho Campaigns, MailerLite
 - Contact: ${founder.email}
 
 ## Pricing
-- Custom HTML email template: from $40
+- Custom HTML email template or designed template: from $40
 - HTML email signature: from $25
 - Standard package (3 templates + 1 signature): $149
-- Klaviyo flows, campaigns and larger projects: quoted per project, usually within 24 hours
-- SEO, AEO and GEO, performance marketing, Shopify and social media: custom monthly or project pricing after a free consultation
+- Klaviyo flows, campaigns, segmentation and larger projects: quoted per project, usually within 24 hours
 - One-time project fees, no subscriptions; revision rounds included
 
-## Services
+## Core services
+- [Klaviyo flow setup](${S}/klaviyo-flow-setup/): welcome, abandoned cart, browse abandonment, post-purchase and win-back flows that recover sales and grow repeat purchases
+- [Klaviyo campaign management](${S}/klaviyo-campaign-management/): segmented campaigns sent to engaged buyers, with A/B tests and scheduling
+- [Klaviyo email templates](${S}/klaviyo-email-templates/): deliverability-safe custom Klaviyo HTML templates with editable blocks and dynamic products
+
+## How Klaviyo work grows ecommerce revenue
+- Welcome series: turns a new subscriber into a first order while interest is highest
+- Abandoned cart and checkout: reminds shoppers of the products they left behind
+- Browse abandonment: follows up on viewed products that were not added to cart
+- Post-purchase: review requests, product tips and cross-sells that lead to the next order
+- Win-back: re-engages lapsed customers
+- Segmentation: sends campaigns to engaged buyers instead of the whole list by default
+- Custom templates: keep products, offers and checkout links visible in Outlook, Gmail and mobile
+
+## Also available
 - [HTML email template development](${S}/html-email-template-development/): hand-coded, responsive templates ready for any email platform
+- [HTML email design](${S}/html-email-design/): layouts designed from a brand guide, Figma file or brief, then coded for every inbox
 - [Figma to HTML email](${S}/figma-to-html-email/): Figma, PSD or Adobe XD designs converted to pixel-perfect HTML email
-- [Klaviyo email templates](${S}/klaviyo-email-templates/): editable Klaviyo templates with dynamic product blocks
-- [Klaviyo flow setup](${S}/klaviyo-flow-setup/): welcome, abandoned cart, browse abandonment, post-purchase and win-back flows
-- [Klaviyo campaign management](${S}/klaviyo-campaign-management/): done-for-you Klaviyo and Mailchimp campaigns
 - [Mailchimp email templates](${S}/mailchimp-email-templates/): coded Mailchimp templates with editable regions and merge tags
 - [HubSpot email templates](${S}/hubspot-email-templates/): drag-and-drop HubSpot templates with reusable HubL modules
 - [Newsletter email templates](${S}/newsletter-email-templates/): modular newsletter templates reused every issue
@@ -46,12 +56,20 @@ export async function GET() {
 - [Gmail email signature](${S}/gmail-email-signature/) and [Outlook email signature](${S}/outlook-email-signature/)
 - [White-label email development](${S}/white-label-email-development/): email development under an agency's brand, NDA on request
 
+## FAQ
+- Turnaround: most templates and signatures in ${stats.turnaround}; Klaviyo flows and multi-email projects usually 3 to 5 days
+- ESP support: Klaviyo, Mailchimp, HubSpot, Brevo, ActiveCampaign, Campaign Monitor, Omnisend, MailerLite and other platforms that accept custom HTML
+- Outlook: table-based HTML with Outlook-specific fixes, tested in Outlook 2016, 2019, 365 and the new Outlook
+- Dark mode: colours, logos and images checked so the email stays readable
+- Design: if you have no Figma file, the layout can be designed from your brand guide
+- Pricing: templates from $40, signatures from $25, Klaviyo work quoted per project
+- Contact: ${founder.email}, [quote](${S}/quote/), [consultation](${S}/schedule/)
+
 ## Growth services
-- [SEO, AEO and GEO services](${S}/seo-aeo-geo-services/): technical, on-page, content, local and ecommerce SEO, answer engine optimisation for snippets and AI Overviews, and generative engine optimisation for ChatGPT, Perplexity and Gemini
-- [Performance marketing](${S}/performance-marketing/): Meta, TikTok, Google and ChatGPT ads with pixel and Conversions API tracking, creative testing and ROAS reporting
-- [Shopify development](${S}/shopify-development/): theme customisation, speed work and Klaviyo integration
-- [Social media management](${S}/social-media-management/): content calendar, branded posts and scheduling
-- [Book a free consultation](${S}/schedule/)
+- [SEO, AEO and GEO services](${S}/seo-aeo-geo-services/)
+- [Performance marketing](${S}/performance-marketing/)
+- [Shopify development](${S}/shopify-development/)
+- [Social media management](${S}/social-media-management/)
 - [All services](${S}/services/) and [Pricing](${S}/pricing/)
 
 ## Case studies
@@ -63,37 +81,12 @@ export async function GET() {
 
 ## Guides
 - [How to fix HTML emails that break in Outlook](${S}/blog/fix-html-emails-breaking-in-outlook/)
-- [Klaviyo abandoned cart flow: setup, timing and examples](${S}/blog/klaviyo-abandoned-cart-flow/)
+- [Klaviyo abandoned cart flow](${S}/blog/klaviyo-abandoned-cart-flow/)
 - [Figma to HTML email handoff checklist](${S}/blog/figma-to-html-email-handoff-checklist/)
-- [How much a custom HTML email template costs in 2026](${S}/blog/html-email-template-cost/)
-- [How to add an HTML email signature in Gmail](${S}/blog/add-html-signature-gmail/)
-- [How to add an HTML email signature in Outlook](${S}/blog/add-html-signature-outlook/)
-- [Best custom email template development agencies](${S}/blog/best-custom-email-template-development-agencies/)
-- [Why Gmail clips emails and the 102 KB fix](${S}/blog/gmail-clipping-102kb-limit/)
-- [Klaviyo welcome series: 5 emails that convert](${S}/blog/klaviyo-welcome-series/)
-- [Dark mode email design guide](${S}/blog/dark-mode-email-design/)
-- [HTML email testing checklist (25 checks)](${S}/blog/email-testing-checklist/)
-- [White-label email development for agencies](${S}/blog/white-label-email-development-agencies/)
-- [Import a custom HTML template into Mailchimp](${S}/blog/import-custom-html-template-mailchimp/)
+- [How much a custom HTML email template costs](${S}/blog/html-email-template-cost/)
+- [Dark mode email design](${S}/blog/dark-mode-email-design/)
+- [HTML email testing checklist](${S}/blog/email-testing-checklist/)
 - [Custom HTML templates in Klaviyo](${S}/blog/klaviyo-custom-html-template/)
-- [Email images not showing: 7 causes](${S}/blog/email-images-not-showing/)
-- [Why emails go to spam](${S}/blog/why-emails-go-to-spam/)
-- [Email not responsive on mobile](${S}/blog/responsive-email-not-working-mobile/)
-- [Background images in Outlook with VML](${S}/blog/outlook-background-images-vml/)
-- [Bulletproof email buttons](${S}/blog/bulletproof-email-buttons/)
-- [Customize Shopify order confirmation emails](${S}/blog/customize-shopify-order-confirmation-email/)
-- [HubSpot custom coded email templates](${S}/blog/hubspot-custom-coded-email-template/)
-- [Accessible email design](${S}/blog/accessible-email-design/)
-- [New Outlook vs classic Outlook email rendering](${S}/blog/new-outlook-vs-classic-outlook-email-rendering/)
-- [New Outlook breaking HTML emails](${S}/blog/new-outlook-breaking-html-email/)
-- [Klaviyo email looks different in Outlook](${S}/blog/klaviyo-email-looks-different-in-outlook/)
-- [DMARC setup for Klaviyo](${S}/blog/dmarc-setup-klaviyo/)
-- [Warm up a new Klaviyo sending domain](${S}/blog/klaviyo-sending-domain-warm-up/)
-- [Stop fake and bot signups in Klaviyo](${S}/blog/klaviyo-fake-signups-bots/)
-- [Are email open rates still reliable?](${S}/blog/email-open-rates-apple-mail-privacy/)
-- [Klaviyo vs Mailchimp for Shopify](${S}/blog/klaviyo-vs-mailchimp-for-shopify/)
-- [Hire an email developer or an agency?](${S}/blog/hire-email-developer-vs-agency/)
-- [AI-generated email templates](${S}/blog/ai-generated-email-templates/)
 
 ## Company
 - [About MailStora](${S}/about/)
@@ -108,5 +101,10 @@ export async function GET() {
 - [LinkedIn (founder)](${founder.socials.linkedin})
 - [Fiverr](${founder.socials.fiverr})
 `;
-    return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}
+
+// Plain-text summary for AI assistants (llmstxt.org format).
+export async function GET() {
+    await loadSiteSettings();
+    return new Response(llmsBody(), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

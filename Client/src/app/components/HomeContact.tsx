@@ -6,12 +6,14 @@ import { EmailOff, PUBLIC_EMAIL } from "./EmailLink";
 import { siteConfig } from "../../utils/siteConfig";
 
 const SERVICES = [
+    ["klaviyo_flow", "Klaviyo Automation Flows"],
+    ["esp_campaign", "Klaviyo Campaigns & Segmentation"],
+    ["klaviyo_templates", "Custom Klaviyo HTML Templates"],
     ["template", "HTML Email Templates"],
+    ["email_design", "HTML Email Design"],
     ["figma", "Figma to HTML Email"],
     ["outlook", "Outlook and Dark Mode Fixes"],
     ["signature", "HTML Email Signatures"],
-    ["klaviyo_flow", "Klaviyo Automation Flows"],
-    ["esp_campaign", "Klaviyo & Mailchimp Campaigns"],
     ["white_label", "White-Label for Agencies"],
     ["shopify", "Shopify Store Development"],
     ["social_media", "Social Media Management"],
@@ -67,10 +69,10 @@ export default function HomeContact() {
                 <div className="hs-contact-info">
                     <p className="home-eyebrow">Get in Touch</p>
                     <h2 id="contact-title" className="hs-title hs-title--left">
-                        Let&apos;s Talk About <span>Your Project</span>
+                        Let&apos;s Talk About <span>Your Klaviyo and Store</span>
                     </h2>
                     <p className="hs-subtitle hs-subtitle--left">
-                        Tell us what you need and get a reply from the founder, usually within 2 to 4 hours.
+                        Tell us about your flows, campaigns or templates and get a reply from the founder, usually within 2 to 4 hours.
                     </p>
 
                     {/* Who replies: the founder */}

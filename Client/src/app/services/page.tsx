@@ -38,12 +38,38 @@ type Cluster = {
     spokes: Spoke[];
 };
 
+const CORE = [
+    { title: "Klaviyo Flows, Campaigns & Automation", text: "Recover abandoned carts, convert subscribers and grow repeat purchases with flows, segments and campaigns.", href: "/klaviyo-flow-setup/", cta: "View Klaviyo services" },
+    { title: "HTML Email Development", text: "Hand-coded, deliverability-safe templates so the offer and checkout link render in every inbox.", href: "/html-email-template-development/", cta: "View development" },
+    { title: "HTML Email Design", text: "Available when you need a layout from a brand guide or Figma file before the email is coded.", href: "/html-email-design/", cta: "View email design" },
+];
+
 const CLUSTERS: Cluster[] = [
+    {
+        id: "klaviyo-esp",
+        eyebrow: "Klaviyo",
+        title: "Klaviyo Flows, Campaigns and Templates",
+        text: "Klaviyo is the primary MailStora service: automation that recovers lost sales, segmented campaigns, and custom templates that stay editable and deliverable.",
+        hub: {
+            name: "Klaviyo Flow Setup",
+            href: "/klaviyo-flow-setup/",
+            price: "Custom quote",
+            image: IMG + "service-klaviyo-automation-flows.webp",
+            alt: "Klaviyo automation flow diagram",
+            points: ["Abandoned cart and checkout recovery", "Welcome, browse, post-purchase and win-back", "Smart triggers, filters and dynamic products"],
+        },
+        spokes: [
+            { name: "Klaviyo Campaigns & Segmentation", href: "/klaviyo-campaign-management/", text: "Targeted campaigns sent to engaged segments so launches and offers reach buyers ready to purchase." },
+            { name: "Custom Klaviyo HTML Templates", href: "/klaviyo-email-templates/", text: "Deliverability-safe templates with editable blocks and dynamic products for campaigns and flows." },
+            { name: "Mailchimp Email Templates", href: "/mailchimp-email-templates/", text: "Coded Mailchimp templates with editable regions and merge tags." },
+            { name: "HubSpot Email Templates", href: "/hubspot-email-templates/", text: "Drag-and-drop HubSpot templates with custom, reusable modules." },
+        ],
+    },
     {
         id: "email-development",
         eyebrow: "Email Development",
         title: "HTML Email Template Development",
-        text: "Hand-coded, responsive HTML emails that render correctly in Gmail, Outlook, Apple Mail and every mobile app.",
+        text: "Hand-coded, responsive HTML emails that keep the offer, product and checkout link visible in Gmail, Outlook and mobile apps.",
         hub: {
             name: "Custom HTML Email Templates",
             href: "/html-email-template-development/",
@@ -53,30 +79,30 @@ const CLUSTERS: Cluster[] = [
             points: ["Table-based, hand-coded HTML", "Tested in 50+ email clients", "Editable blocks for your ESP"],
         },
         spokes: [
+            { name: "HTML Email Design", href: "/html-email-design/", text: "Need the layout designed first? Start from a brand guide or brief." },
             { name: "Figma & PSD to HTML Email", href: "/figma-to-html-email/", text: "Figma, Photoshop, XD and Illustrator designs coded into pixel-perfect HTML email." },
-            { name: "Newsletter Email Templates", href: "/newsletter-email-templates/", text: "Reusable, modular newsletter templates your team can fill in every week." },
             { name: "Transactional Email Templates", href: "/transactional-email-templates/", text: "Order, shipping, password and account emails that are clear and on-brand." },
             { name: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", text: "Broken emails tested in 50+ clients and repaired for Outlook and dark mode." },
         ],
     },
     {
-        id: "klaviyo-esp",
-        eyebrow: "Klaviyo & ESP",
-        title: "Klaviyo and Email Platform Services",
-        text: "Automation flows, campaigns and platform-ready templates for Klaviyo, Mailchimp and HubSpot.",
+        id: "email-design",
+        eyebrow: "Email Design",
+        title: "HTML Email Design",
+        text: "Available when a store needs a layout designed from a brand guide, Figma file or brief, then coded for the inbox.",
         hub: {
-            name: "Klaviyo Flow Setup",
-            href: "/klaviyo-flow-setup/",
-            price: "Custom quote",
-            image: IMG + "service-klaviyo-automation-flows.webp",
-            alt: "Klaviyo automation flow diagram",
-            points: ["Welcome, cart and post-purchase flows", "Smart triggers and dynamic products", "Branded, hand-coded flow emails"],
+            name: "HTML Email Design",
+            href: "/html-email-design/",
+            price: "From $40",
+            image: IMG + "service-html-email-templates.webp",
+            alt: "Custom HTML email design on laptop and phone",
+            points: ["Design from a brand guide or brief", "Figma, PSD and XD files welcome", "Mobile, Outlook and dark mode planned in"],
         },
         spokes: [
-            { name: "Klaviyo & Mailchimp Campaigns", href: "/klaviyo-campaign-management/", text: "Campaigns planned, designed, segmented, tested and scheduled for you." },
-            { name: "Klaviyo Email Templates", href: "/klaviyo-email-templates/", text: "Custom templates built with Klaviyo's editable blocks and dynamic content." },
-            { name: "Mailchimp Email Templates", href: "/mailchimp-email-templates/", text: "Coded Mailchimp templates with editable regions and merge tags." },
-            { name: "HubSpot Email Templates", href: "/hubspot-email-templates/", text: "Drag-and-drop HubSpot templates with custom, reusable modules." },
+            { name: "Figma & PSD to HTML Email", href: "/figma-to-html-email/", text: "Figma, Photoshop, XD and Illustrator designs coded into pixel-perfect HTML email." },
+            { name: "HTML Email Template Development", href: "/html-email-template-development/", text: "Hand-coded, reusable templates ready for Klaviyo, Mailchimp, HubSpot and more." },
+            { name: "Newsletter Email Templates", href: "/newsletter-email-templates/", text: "Reusable, modular newsletter templates your team can fill in every week." },
+            { name: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", text: "Broken emails tested in 50+ clients and repaired for Outlook and dark mode." },
         ],
     },
     {
@@ -108,10 +134,10 @@ const MORE: Spoke[] = [
 ];
 
 const FAQS = () => [
-    { q: "What services does MailStora offer?", a: "MailStora offers custom HTML email template development, Figma and PSD to HTML email conversion, email testing and Outlook fixes, Klaviyo flow setup, Klaviyo and Mailchimp campaign management, Klaviyo, Mailchimp and HubSpot templates, HTML email signatures, and white-label email development for agencies." },
+    { q: "What services does MailStora offer?", a: "MailStora's primary service is Klaviyo: flow setup, campaigns, list segmentation and custom Klaviyo HTML templates that help ecommerce brands recover sales and grow repeat revenue. HTML email development, email design, Figma to HTML, Outlook fixes, signatures and white-label work are also available." },
     { q: "How much do MailStora services cost?", a: `HTML email signatures start at $25 and custom HTML email templates start at $40. Klaviyo flows, campaigns, Shopify and social media work are quoted per project after a free consultation.` },
     { q: "How fast can you deliver?", a: `Most email templates and signatures are delivered in ${stats.turnaround}. Klaviyo flow setups and multi-email projects usually take 3 to 5 days.` },
-    { q: "Which service do I need?", a: "If you have a design, choose Figma to HTML. If you need a design and code, choose HTML Email Templates. If you want automated emails in Klaviyo, choose Klaviyo Flow Setup. If you are not sure, book a free consultation." },
+    { q: "Which service do I need?", a: "If you sell online and use Klaviyo, start with flows, campaigns or custom Klaviyo templates. Those recover abandoned carts, convert subscribers and bring past buyers back. Choose HTML email development or design when you need a coded template or a new layout. If you are not sure, book a free consultation." },
     { q: "Do you work with agencies?", a: "Yes. MailStora builds email templates, signatures and Klaviyo setups for marketing agencies, including under white label with no MailStora branding." },
     { q: "What is the difference between an HTML email template and Klaviyo flow setup?", a: "An HTML email template is the design and code of a single reusable email. Klaviyo flow setup builds the automation around several emails, including triggers, delays, filters and dynamic product content." },
     { q: "Which email platforms do your templates work with?", a: "MailStora templates work with Klaviyo, Mailchimp, HubSpot, Brevo, ActiveCampaign, Campaign Monitor, Omnisend and most platforms that accept custom HTML, and are tested in Gmail, Outlook, Apple Mail and Yahoo Mail." },
@@ -180,7 +206,7 @@ export default async function ServicesPage() {
                 <section className="sv-hero" aria-labelledby="sv-title">
                     {/* Background photo under a dark overlay (swap the file to change it) */}
                     <Image
-                        src="/images/home/html-email-template-design-hero.webp"
+                        src="/images/media/generated/klaviyo-flow-setup-hero.webp"
                         alt=""
                         fill
                         priority
@@ -188,25 +214,16 @@ export default async function ServicesPage() {
                         className="sv-hero-bg"
                     />
                     <span className="sv-hero-overlay" aria-hidden="true" />
-                    <div className="sv-hero-float" aria-hidden="true">
-                        {FLOATS.map((f, i) => (
-                            <span key={i} className={`sv-float sv-float--${i + 1}`}>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d={f} />
-                                </svg>
-                            </span>
-                        ))}
-                    </div>
                     <div className="container sv-hero-content">
                         <Breadcrumb items={[{ label: "Home", url: "/" }, { label: "Services", url: "/services/" }]} />
                         <div className="sv-hero-inner">
                             <p className="sv-hero-eyebrow">MailStora Services</p>
                             <h1 id="sv-title">
-                                Email Development Services <span>for Brands and Agencies</span>
+                                Klaviyo Flows, Campaigns <span>and Ecommerce Email Revenue</span>
                             </h1>
                             <p className="sv-hero-lead">
-                                Custom HTML email templates, Klaviyo automation and HTML email signatures, hand-coded by a
-                                founder-led specialist agency and tested in every inbox. Pick a service below or get a free quote in 24 hours.
+                                Klaviyo automation, segmented campaigns and custom templates that recover abandoned carts, convert subscribers
+                                and grow repeat purchases. HTML email development and design stay available when you need them.
                             </p>
                             <div className="sv-hero-actions">
                                 <Link href="/quote/" className="home-btn-primary">Get a Free Quote {arrow}</Link>
@@ -230,9 +247,31 @@ export default async function ServicesPage() {
 
                 <LogoStrip clients={Array.isArray(clientLogos) ? clientLogos : []} />
 
+                <section className="sv-core" aria-labelledby="sv-core-title">
+                    <div className="container">
+                        <header className="sv-cluster-head">
+                            <p className="home-eyebrow">Core services</p>
+                            <h2 id="sv-core-title" className="hs-title hs-title--left">Klaviyo first, <span>then email development and design</span></h2>
+                            <p className="hs-subtitle hs-subtitle--left">Klaviyo flows, campaigns and templates lead the work. HTML email development and design support that revenue system.</p>
+                        </header>
+                        <ul className="sv-core-grid">
+                            {CORE.map((item) => (
+                                <li key={item.title}>
+                                    <Link href={item.href} className="sv-core-card">
+                                        <p className="sv-hub-tag">{item.title.startsWith("Klaviyo") ? "Primary service" : "Also available"}</p>
+                                        <h3>{item.title}</h3>
+                                        <p>{item.text}</p>
+                                        <span className="sv-spoke-more">{item.cta} {arrow}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
                 {/* ── Clusters ── */}
                 {CLUSTERS.map((c, ci) => (
-                    <section key={c.id} id={c.id} className={`sv-cluster${ci % 2 ? " sv-cluster--alt" : ""}`} aria-labelledby={`${c.id}-title`}>
+                    <section key={c.id} id={c.id} className={`sv-cluster${ci % 2 ? " sv-cluster--alt" : ""}${c.id === "klaviyo-esp" ? " sv-cluster--klaviyo" : ""}`} aria-labelledby={`${c.id}-title`}>
                         <div className="container">
                             <header className="sv-cluster-head">
                                 <p className="home-eyebrow">{c.eyebrow}</p>

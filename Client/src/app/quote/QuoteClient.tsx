@@ -34,8 +34,9 @@ export default function QuoteClient() {
 
     useEffect(() => {
         const s = searchParams.get('service');
-        if (s && SERVICES.find(x => x.id === s)) {
-            setService(s);
+        const match = s && SERVICES.find(x => x.id === s || x.name.toLowerCase() === s.toLowerCase());
+        if (match) {
+            setService(match.id);
             setStep(2);
         }
     }, [searchParams]);

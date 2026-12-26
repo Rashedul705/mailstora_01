@@ -50,9 +50,10 @@ export async function generateMetadata(): Promise<Metadata> {
   if (webmaster.pinterest) other["p:domain_verify"] = webmaster.pinterest;
   return {
     metadataBase: new URL("https://mailstora.com"),
-    title: "MailStora - Professional HTML Email Templates & Signatures",
-    description: "Custom HTML Email Templates & Signatures. Responsive, tested, and compatible with Outlook, Gmail, and major email platforms.",
+    title: "MailStora - Klaviyo Flows, Campaigns & Email Revenue",
+    description: "Klaviyo flows, campaigns, segmentation and custom templates for ecommerce brands, plus HTML email development and design when you need them.",
     openGraph: { locale: "en_US", siteName: "MailStora", images: [OG_IMAGE] },
+    robots: { index: true, follow: true },
     // Favicon and touch icon come from app/icon.png and app/apple-icon.png (the M mark)
     verification: {
       ...(webmaster.google ? { google: webmaster.google } : {}),
@@ -73,6 +74,7 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <SiteSchema />
+        <link rel="describedby" href="https://mailstora.com/llms.txt" />
       </head>
       <body className={inter.variable} suppressHydrationWarning>
         <a className="skip-link" href="#main-content">Skip to content</a>
