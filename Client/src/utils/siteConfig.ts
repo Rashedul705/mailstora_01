@@ -4,7 +4,7 @@ export const REVIEW_COUNT = 152;
 export const siteConfig = {
   name: "MailStora",
   url: "https://mailstora.com",
-  description: "Custom HTML email templates, Klaviyo flows and signatures by Rashedul Islam.",
+  description: "HTML email design, hand-coded templates, Klaviyo flows and signatures by Rashedul Islam.",
   founder: {
     name: "Rashedul Islam",
     role: "Freelance HTML Email Developer",

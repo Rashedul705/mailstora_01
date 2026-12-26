@@ -4,10 +4,11 @@ import { SERVICES } from "./services";
 // Target keywords per service page: primary keyword first, then close variants and long-tail terms.
 // Used for the meta keywords tag (read by Bing and some AI crawlers; Google ignores it) and kept here as the keyword plan.
 export const SERVICE_KEYWORDS: Record<string, string[]> = {
+    "html-email-design": ["HTML email design", "email template design", "custom email design service", "email design from brand guide", "newsletter email design", "Klaviyo email design"],
     "html-email-template-development": ["HTML email template development", "custom HTML email templates", "HTML email developer", "responsive email templates", "hand-coded email templates", "email template coding service", "HTML email development agency"],
     "html-email-signature-design": ["HTML email signature design", "custom email signature", "HTML email signature developer", "clickable email signature", "email signature for teams", "professional email signature service"],
-    "klaviyo-flow-setup": ["Klaviyo flow setup", "Klaviyo automation flows", "Klaviyo welcome series", "Klaviyo abandoned cart flow", "Klaviyo expert", "Klaviyo email automation service"],
-    "klaviyo-campaign-management": ["Klaviyo campaign management", "Klaviyo email campaigns", "Klaviyo campaign manager", "Mailchimp campaign management", "email campaign management service"],
+    "klaviyo-flow-setup": ["Klaviyo flow setup", "Klaviyo automation flows", "Klaviyo welcome series", "Klaviyo abandoned cart flow", "Klaviyo expert", "Klaviyo email automation service", "Klaviyo list segmentation"],
+    "klaviyo-campaign-management": ["Klaviyo campaign management", "Klaviyo email campaigns", "Klaviyo campaign manager", "Klaviyo list segmentation", "Mailchimp campaign management", "email campaign management service"],
     "figma-to-html-email": ["Figma to HTML email", "PSD to HTML email", "design to HTML email conversion", "Adobe XD to HTML email", "email template slicing", "convert Figma to email template"],
     "outlook-email-rendering-fix": ["Outlook email rendering fix", "fix HTML email in Outlook", "Outlook email template issues", "email rendering testing", "Litmus email testing", "dark mode email fix"],
     "shopify-development": ["Shopify store development", "Shopify development", "Shopify store setup", "Shopify theme customization", "Shopify developer", "Shopify email integration"],

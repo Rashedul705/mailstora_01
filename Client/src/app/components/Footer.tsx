@@ -8,12 +8,12 @@ const { founder, stats, upwork } = siteConfig;
 
 // The 6 main email services; everything else is on /services/
 const FOOTER_SERVICES = [
+    { label: "HTML Email Design", href: "/html-email-design/" },
     { label: "HTML Email Templates", href: "/html-email-template-development/" },
-    { label: "Figma & PSD to HTML", href: "/figma-to-html-email/" },
-    { label: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/" },
-    { label: "HTML Email Signatures", href: "/html-email-signature-design/" },
     { label: "Klaviyo Flow Setup", href: "/klaviyo-flow-setup/" },
-    { label: "Klaviyo & Mailchimp Campaigns", href: "/klaviyo-campaign-management/" },
+    { label: "Klaviyo Campaigns & Segments", href: "/klaviyo-campaign-management/" },
+    { label: "Klaviyo HTML Templates", href: "/klaviyo-email-templates/" },
+    { label: "HTML Email Signatures", href: "/html-email-signature-design/" },
 ];
 
 export const SOCIALS = () => [

@@ -9,7 +9,7 @@ const { stats, upwork, founder } = siteConfig;
 export const HOME_FAQS: { q: string; a: string }[] = [
     {
         q: "What is MailStora?",
-        a: `MailStora is a founder-led HTML email development agency based in ${upwork.location} and led by ${founder.name}. It builds hand-coded HTML email templates, HTML email signatures, Klaviyo automation flows and Klaviyo or Mailchimp campaigns for ecommerce brands and marketing agencies worldwide.`,
+        a: `MailStora is a founder-led HTML email development agency based in ${upwork.location} and led by ${founder.name}. It designs and hand-codes HTML email templates, builds Klaviyo flows, campaigns, list segments and custom Klaviyo templates, and creates HTML email signatures for ecommerce brands and marketing agencies worldwide.`,
     },
     {
         q: "Is MailStora an agency or a freelancer?",
@@ -36,12 +36,20 @@ export const HOME_FAQS: { q: string; a: string }[] = [
         a: "Templates are built for Klaviyo, Mailchimp, HubSpot, Brevo, ActiveCampaign, Campaign Monitor, Constant Contact, Zoho Campaigns, Omnisend, MailerLite and Salesforce Marketing Cloud, with editable sections set up for your platform.",
     },
     {
+        q: "Can you design an email if I only have a brand guide?",
+        a: "Yes. MailStora designs the layout from your brand guide or brief, or follows a Figma, PSD or Adobe XD file, then codes it as a responsive HTML email. See the HTML email design service for the full process.",
+    },
+    {
         q: "Can you convert my Figma, PSD or Adobe XD design into an HTML email?",
         a: "Yes. MailStora converts Figma, PSD, Adobe XD and Illustrator designs into pixel-perfect, responsive HTML emails. If you do not have a design, a layout can be created for you based on your brand.",
     },
     {
         q: "Do you set up Klaviyo automation flows?",
         a: "Yes. MailStora sets up Klaviyo flows end to end, including welcome series, abandoned cart, browse abandonment, post-purchase and win-back flows, with branded templates, triggers, filters and dynamic product blocks.",
+    },
+    {
+        q: "Do you manage Klaviyo campaigns, segmentation and custom templates?",
+        a: "Yes. MailStora plans and sends Klaviyo campaigns, builds list segments, and creates custom Klaviyo HTML email templates with editable blocks and dynamic product content.",
     },
     {
         q: "Are MailStora email templates mobile responsive and dark mode friendly?",

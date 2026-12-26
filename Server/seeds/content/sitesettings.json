@@ -30,7 +30,7 @@
         "clarity": "",
         "metaPixel": ""
       },
-      "robots": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /Email_Template/\nDisallow: /Email_Template_Index/\n\nSitemap: https://mailstora.com/sitemap.xml",
+      "robots": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /Email_Template/\nDisallow: /Email_Template_Index/\nDisallow: /checkout/\n\nSitemap: https://mailstora.com/sitemap.xml",
       "titleSeparator": "|",
       "templates": {
         "blog": {
@@ -47,7 +47,7 @@
         }
       },
       "siteName": "MailStora",
-      "defaultOgImage": "/images/media/cropped/service-html-email-templates.webp",
+      "defaultOgImage": "/images/og/mailstora-og.jpg",
       "twitterHandle": "",
       "organization": {
         "type": "ProfessionalService",

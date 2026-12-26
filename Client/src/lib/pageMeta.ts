@@ -12,9 +12,9 @@ const SPECS = (): Record<string, Spec> => {
     const { stats, upwork, founder } = siteConfig;
     return {
         "/services/": {
-            title: "Email Development Services for Brands & Agencies | MailStora",
-            description: "HTML email templates, Figma to HTML, Klaviyo flows and email signatures. Hand-coded, Outlook-tested, from $40.",
-            keywords: ["email development services", "HTML email services", "email template development agency", "Klaviyo services", "email signature services"],
+            title: "Email Design, HTML Development & Klaviyo | MailStora",
+            description: "HTML email design, hand-coded templates, Klaviyo flows, campaigns, segmentation and signatures. Outlook-tested, from $40.",
+            keywords: ["email development services", "HTML email design", "Klaviyo services", "Klaviyo flow setup", "email template development agency", "email signature services"],
         },
         "/about/": {
             title: "About MailStora: Founder-Led HTML Email Agency",

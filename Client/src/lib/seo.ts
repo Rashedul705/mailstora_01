@@ -116,7 +116,8 @@ export async function withSeo(base: Metadata, path?: string): Promise<Metadata> 
     const p = path || pathFromCanonical(base) || "/";
     const [e, s] = await Promise.all([getSeoEntry(p), getSeoSettings()]);
     const baseOg = (base.openGraph || {}) as Record<string, unknown>;
-    const ogImage = ogImages(e?.ogImage || (baseOg.images as unknown) || s.defaultOgImage);
+    // Prefer a verified 1200×630 share image. Admin defaults that point at square crops are ignored.
+    const ogImage = ogImages(e?.ogImage || (baseOg.images as unknown) || OG_IMAGE);
 
     const title = e?.title || base.title;
     const description = e?.description || base.description;

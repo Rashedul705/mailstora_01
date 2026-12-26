@@ -232,7 +232,7 @@ export const SERVICES: Record<string, ServiceData> = {
         platforms: ESPS,
         showWork: false, // the Examples gallery already shows this work
         showPricing: true,
-        related: ["figma-to-html-email", "outlook-email-rendering-fix", "klaviyo-campaign-management", "html-email-signature-design"],
+        related: ["html-email-design", "figma-to-html-email", "outlook-email-rendering-fix", "klaviyo-email-templates"],
         faqIntro: "Answers about custom HTML email templates: price, delivery time, Outlook support and editing.",
         faqs: [
             { q: "How much does a custom HTML email template cost?", a: "A single custom HTML email template from MailStora starts at $40. The Standard Package includes 3 templates and 1 HTML email signature for $149, and larger design systems are quoted per project." },

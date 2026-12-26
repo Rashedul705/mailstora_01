@@ -6,7 +6,7 @@ const HERO = () => ({
     eyebrow: `Founder-led · ${siteConfig.upwork.badge} on Upwork`,
     titleLead: "HTML Email Development Agency for Emails That Work in ",
     titleAccent: "Every Inbox",
-    subtitle: `MailStora hand-codes HTML email templates, Klaviyo flows and email signatures for ecommerce brands and marketing agencies. Led by ${siteConfig.founder.name}, with ${siteConfig.stats.yearsExperience} years in email development and ${siteConfig.stats.templatesBuilt} templates delivered.`,
+    subtitle: `MailStora designs and hand-codes HTML email templates, builds Klaviyo flows, campaigns and custom templates, and creates email signatures for ecommerce brands and marketing agencies. Led by ${siteConfig.founder.name}, with ${siteConfig.stats.yearsExperience} years in email development and ${siteConfig.stats.templatesBuilt} templates delivered.`,
     primaryCta: { text: "Get a Quote", href: "/quote/" },
     secondaryCta: { text: "View Our Work", href: "/portfolio/" },
     features: [

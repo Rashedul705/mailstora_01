@@ -18,7 +18,48 @@ const iconProps = {
     "aria-hidden": true,
 };
 
-const SERVICES: { title: string; description: string; points: string[]; image: string; cta: string; secondary: string; href: string; accent: Accent; icon: ReactNode }[] = [
+const CORE: { title: string; description: string; href: string; cta: string; points: string[] }[] = [
+    {
+        title: "HTML Email Development",
+        description: "Hand-coded templates for Klaviyo, Mailchimp, HubSpot and other platforms, tested in Outlook and Gmail.",
+        href: "/html-email-template-development/",
+        cta: "View Development",
+        points: ["Table-based HTML", "ESP-ready files", "From $40"],
+    },
+    {
+        title: "HTML Email Design",
+        description: "Layouts designed from your brand guide or Figma file, then coded so the approved look holds in every inbox.",
+        href: "/html-email-design/",
+        cta: "View Email Design",
+        points: ["Brand-guide design", "Figma to HTML", "From $40"],
+    },
+    {
+        title: "Klaviyo Services",
+        description: "Flows and automation, campaigns, list segmentation and custom Klaviyo HTML email templates.",
+        href: "/klaviyo-flow-setup/",
+        cta: "View Klaviyo Work",
+        points: ["Flows and automation", "Campaigns and segments", "Custom templates"],
+    },
+];
+
+const SERVICES: { title: string; description: string; points: string[]; image: string; cta: string; secondary: string; href: string; accent: Accent; featured?: boolean; icon: ReactNode }[] = [
+    {
+        title: "HTML Email Design",
+        description: "Custom email layouts designed from your brand guide, Figma file or brief, then coded for every inbox.",
+        points: ["Design from a brand guide", "Figma, PSD or XD files", "Mobile and dark mode layouts", "Outlook-safe visual choices", "Ready to code and reuse"],
+        image: "/images/home/html-email-template-design-hero.webp",
+        cta: "Get a Design Quote",
+        secondary: "See Email Design",
+        href: "/html-email-design/",
+        accent: "orange",
+        featured: true,
+        icon: (
+            <svg {...iconProps}>
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+        ),
+    },
     {
         title: "HTML Email Templates",
         description: "Custom-coded templates for newsletters, promos and transactional emails that render in every inbox.",
@@ -27,7 +68,7 @@ const SERVICES: { title: string; description: string; points: string[]; image: s
         cta: "Get a Template Quote",
         secondary: "View Templates",
         href: "/html-email-template-development/",
-        accent: "orange",
+        accent: "green",
         icon: (
             <svg {...iconProps}>
                 <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -54,7 +95,7 @@ const SERVICES: { title: string; description: string; points: string[]; image: s
         ),
     },
     {
-        title: "Klaviyo Automation Flows",
+        title: "Klaviyo Flows & Automation",
         description: "Welcome, abandoned cart and post-purchase flows built in Klaviyo with branded, editable templates.",
         points: ["Welcome and nurture series", "Abandoned cart and browse flows", "Post-purchase and win-back", "Smart triggers and filters", "Branded, editable templates"],
         image: "/images/media/cropped/service-klaviyo-automation-flows.webp",
@@ -62,6 +103,7 @@ const SERVICES: { title: string; description: string; points: string[]; image: s
         secondary: "Explore Flows",
         href: "/klaviyo-flow-setup/",
         accent: "orange",
+        featured: true,
         icon: (
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 4h18l-4.5 7L21 18H3z" fill="#1a1a1a" />
@@ -69,17 +111,35 @@ const SERVICES: { title: string; description: string; points: string[]; image: s
         ),
     },
     {
-        title: "Klaviyo & Mailchimp Campaigns",
-        description: "Campaign emails designed, built and scheduled in Klaviyo or Mailchimp, with segments and A/B tests.",
-        points: ["Campaign design and build", "Audience segments and lists", "A/B subject line testing", "Scheduling and send setup", "Clear performance reports"],
+        title: "Klaviyo Campaigns & Segmentation",
+        description: "Campaign emails designed, built, segmented and scheduled in Klaviyo, with list targeting and A/B tests.",
+        points: ["Campaign design and build", "List segmentation", "A/B subject line testing", "Scheduling and send setup", "Clear performance reports"],
         image: "/images/media/cropped/service-klaviyo-mailchimp-campaigns.webp",
         cta: "Plan My Campaign",
         secondary: "See Campaigns",
         href: "/klaviyo-campaign-management/",
         accent: "green",
+        featured: true,
         icon: (
             <svg width="28" height="28" viewBox="0 0 24 24" fill="#241C15" aria-hidden="true">
                 <path d={BRAND.mailchimp} />
+            </svg>
+        ),
+    },
+    {
+        title: "Custom Klaviyo HTML Templates",
+        description: "Custom Klaviyo HTML email templates with editable blocks, dynamic products and Outlook-safe code.",
+        points: ["Editable Klaviyo blocks", "Dynamic product feeds", "Campaign and flow ready", "Uploaded to your account", "Tested in 50+ clients"],
+        image: "/images/media/generated/klaviyo-email-templates-hero.webp",
+        cta: "Get a Klaviyo Template",
+        secondary: "See Klaviyo Templates",
+        href: "/klaviyo-email-templates/",
+        accent: "orange",
+        featured: true,
+        icon: (
+            <svg {...iconProps}>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
             </svg>
         ),
     },
@@ -196,20 +256,42 @@ export default function HomeServices() {
                 <header className="home-services-header">
                     <p className="home-services-eyebrow">Our Services</p>
                     <h2 id="home-services-title" className="home-services-title">
-                        HTML Email Development <span>Services for Brands &amp; Agencies</span>
+                        Email Design, HTML Development <span>and Klaviyo Services</span>
                     </h2>
                     <p className="home-services-subtitle">
-                        From custom campaign emails to complex <strong>automation templates</strong>, we build emails that{" "}
-                        <strong>look great</strong> and perform even better.
+                        Three core offerings: <strong>HTML email development</strong>, <strong>email design</strong> and{" "}
+                        <strong>Klaviyo</strong> flows, campaigns, segmentation and custom templates.
                     </p>
                 </header>
+
+                <ul className="home-services-core">
+                    {CORE.map((item) => (
+                        <li key={item.title}>
+                            <article className="home-services-core-card">
+                                <p className="home-services-core-kicker">Core service</p>
+                                <h3>{item.title}</h3>
+                                <p>{item.description}</p>
+                                <ul>
+                                    {item.points.map((point) => (
+                                        <li key={point}>{point}</li>
+                                    ))}
+                                </ul>
+                                <Link href={item.href} className="home-services-btn home-services-btn--primary">
+                                    {item.cta}
+                                    <Arrow size={16} />
+                                </Link>
+                            </article>
+                        </li>
+                    ))}
+                </ul>
 
                 <ul className="home-services-grid">
                     {SERVICES.map((service, i) => (
                         <li key={service.title} style={{ "--i": i } as CSSProperties}>
-                            <article className={`home-services-card home-services-card--${service.accent}`}>
+                            <article className={`home-services-card home-services-card--${service.accent}${service.featured ? " home-services-card--featured" : ""}`}>
                                 <span className="home-services-body">
                                     <span className="home-services-icon">{service.icon}</span>
+                                    {service.featured ? <p className="home-services-featured-label">Featured</p> : null}
                                     <h3 className="home-services-card-title">{service.title}</h3>
                                     <p className="home-services-card-text">{service.description}</p>
                                     <ul className="home-services-points">

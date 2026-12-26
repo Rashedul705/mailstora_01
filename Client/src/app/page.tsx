@@ -21,9 +21,9 @@ import Footer from "./components/Footer";
 import { Metadata } from "next";
 
 const baseMetadata: Metadata = {
-  title: "HTML Email Development Agency: Custom Templates | MailStora",
-  keywords: ["HTML email development agency", "custom HTML email templates", "email template development", "Klaviyo email templates", "HTML email signatures", "Outlook email rendering", "MailStora"],
-  description: "MailStora is a founder-led HTML email development agency. Hand-coded, Outlook-tested email templates, Klaviyo flows and email signatures, delivered in 24–48h.",
+  title: "HTML Email Development, Design & Klaviyo | MailStora",
+  keywords: ["HTML email development agency", "HTML email design", "custom HTML email templates", "Klaviyo flow setup", "Klaviyo email templates", "Klaviyo campaign management", "HTML email signatures", "MailStora"],
+  description: "MailStora designs and hand-codes HTML emails, builds Klaviyo flows, campaigns and templates, and tests every send in Outlook and Gmail. Delivered in 24–48h.",
   alternates: {
     canonical: "https://mailstora.com/"
   },

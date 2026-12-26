@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
       // Merged service pages (duplicate intent) point to the page that now covers them
       { source: '/psd-to-html-email/', destination: '/figma-to-html-email/', permanent: true },
       { source: '/responsive-email-template-design/', destination: '/html-email-template-development/', permanent: true },
+      { source: '/email-design/', destination: '/html-email-design/', permanent: true },
+      { source: '/html-email-template-design/', destination: '/html-email-design/', permanent: true },
+      { source: '/email-template-design/', destination: '/html-email-design/', permanent: true },
       { source: '/company-email-signature-deployment/', destination: '/html-email-signature-design/', permanent: true },
       { source: '/process/', destination: '/', permanent: true },
       { source: '/zoho-campaigns-email-templates/', destination: '/html-email-template-development/', permanent: true },
