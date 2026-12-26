@@ -54,6 +54,11 @@ export default function SeoGeneral() {
                 <div className="seo-field"><label>Site name</label><input value={s.siteName || ""} onChange={(e) => setS({ ...s, siteName: e.target.value })} /></div>
                 <div className="seo-field"><label>Title separator</label><input value={s.titleSeparator || ""} onChange={(e) => setS({ ...s, titleSeparator: e.target.value })} /></div>
                 <div className="seo-field"><label>Default share image URL</label><input value={s.defaultOgImage || ""} onChange={(e) => setS({ ...s, defaultOgImage: e.target.value })} /></div>
+                {(s.defaultOgImage || "/images/og/mailstora-og.jpg") && (
+                    <p className="seo-help">
+                        Preview: <img src={s.defaultOgImage || "/images/og/mailstora-og.jpg"} alt="Default share image" style={{ display: "block", maxWidth: 360, marginTop: 8, borderRadius: 8, border: "1px solid #e5e7eb" }} />
+                    </p>
+                )}
                 <div className="seo-field"><label>X (Twitter) handle</label><input value={s.twitterHandle || ""} placeholder="@mailstora" onChange={(e) => setS({ ...s, twitterHandle: e.target.value })} /></div>
             </section>
 

@@ -5,7 +5,7 @@ import { hostedMedia } from "@/lib/hostedImages";
 import RecentWorkSlider from "./RecentWorkSlider";
 
 type PortfolioItem = {
-    _id: string;
+    _id?: string;
     title: string;
     slug: string;
     type?: string;
@@ -30,7 +30,7 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
             const media = hostedMedia(i.coverImage);
             return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width || 800, imageHeight: media.height || 1000 };
         })
-        .filter((i) => hasImage(i.coverImage) && !String(i.coverImage).includes("/images/media/cropped/service-"))
+        .filter((i) => hasImage(i.coverImage))
         .sort((a, b) => Number(Boolean(a.concept)) - Number(Boolean(b.concept)) || Number(b.featuredOnLanding) - Number(a.featuredOnLanding) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
         .slice(0, 8);
 
@@ -45,12 +45,12 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
                         Emails built for <span>real stores and brands</span>
                     </h2>
                     <p className="recent-work-subtitle">
-                        Hand-coded campaign, flow and transactional emails. Each card is a real layout, not a stock mockup.
+                        Hand-coded campaign, flow and transactional emails for real client projects.
                     </p>
                 </header>
 
                 <RecentWorkSlider items={shown.map((item) => ({
-                    _id: item._id,
+                    _id: item._id || item.slug,
                     title: item.title,
                     slug: item.slug,
                     industry: item.industry,

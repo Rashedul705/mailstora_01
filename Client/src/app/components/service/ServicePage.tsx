@@ -7,6 +7,7 @@ import Breadcrumb from "../Breadcrumb";
 import { SERVICE_KEYWORDS } from "./seoMeta";
 import { postsForTopic } from "@/lib/topics";
 import { workForTopic, type WorkItem } from "@/lib/portfolioTopics";
+import { publicPortfolioItems } from "@/lib/publicPortfolio";
 import RecentWork from "../RecentWork";
 import HomeReviews from "../HomeReviews";
 import PricingOverview from "../PricingOverview";
@@ -118,7 +119,7 @@ export default async function ServicePage({ slug }: { slug: string }) {
         audience: { "@type": "BusinessAudience", audienceType: "Ecommerce brands, marketing teams and agencies" },
         provider: { "@type": "Organization", "@id": "https://mailstora.com/#mailstora", name: "MailStora", url: siteConfig.url },
         brand: { "@id": "https://mailstora.com/#mailstora" },
-        ...(s.priceFrom ? { offers: { "@type": "Offer", priceCurrency: "USD", price: s.priceFrom, url: `${siteConfig.url}/pricing/` } } : {}),
+        offers: { "@type": "Offer", priceCurrency: "USD", description: "Custom quote — pricing discussed per project", url: `${siteConfig.url}/pricing/`, availability: "https://schema.org/InStock" },
         additionalProperty: s.facts.map((f) => ({ "@type": "PropertyValue", name: f.label, value: f.value })),
         // Each sub-service card becomes a named service in the catalogue, linked to the things it is about
         ...(s.cards ? {
@@ -136,7 +137,7 @@ export default async function ServicePage({ slug }: { slug: string }) {
     };
 
     const related = s.related.map((r) => ({ slug: r, ...SERVICES[r] })).filter((r) => r.name);
-    const recentItems = (Array.isArray(portfolio?.items) ? portfolio.items : []).map((item: WorkItem & { _id?: string; coverImage?: string }) => ({
+    const recentItems = publicPortfolioItems((Array.isArray(portfolio?.items) ? portfolio.items : []) as (WorkItem & { _id?: string; coverImage?: string })[]).map((item) => ({
         ...item,
         coverImage: hostedSrc(item.coverImage) || item.coverImage,
     }));

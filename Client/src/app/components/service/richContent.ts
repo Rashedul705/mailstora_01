@@ -39,7 +39,7 @@ export const RICH: Record<string, RichContent> = {
         cta: {
             eyebrow: "HTML Email Signatures",
             title: "Get a Clickable Email Signature That Works in Gmail and Outlook",
-            text: "Send your logo and details and get a free quote within 24 hours. Signatures from $25, with an install guide included.",
+            text: "Send your logo and details and get a free quote within 24 hours. Signatures custom quote, with an install guide included.",
             button: "Order a Signature",
         },
         cta2: consult("Email Signature"),
@@ -75,9 +75,9 @@ export const RICH: Record<string, RichContent> = {
         offer: {
             title: "Custom HTML Email Signature",
             text: "A clickable, on-brand HTML email signature tested in Gmail, Outlook and Apple Mail, delivered with a step-by-step install guide.",
-            priceLabel: "Starting at",
-            price: "$25",
-            priceNote: "per signature, one-time",
+            priceLabel: "Pricing",
+            price: "Custom quote",
+            priceNote: "discussed per project",
             cta: "Order a Signature",
             image: "/images/media/generated/html-email-signature-design-offer.webp",
             alt: "Custom HTML email signature: clickable, Outlook-safe and Gmail-ready",
@@ -287,7 +287,7 @@ export const RICH: Record<string, RichContent> = {
         cta: {
             eyebrow: "Figma & PSD to HTML Email",
             title: "Turn Your Figma or PSD Design Into Pixel-Perfect HTML Email",
-            text: `Upload your design and get a free quote within 24 hours. Conversions from $40, delivered in ${stats.turnaround}.`,
+            text: `Upload your design and get a free quote within 24 hours. Conversions custom quote, delivered in ${stats.turnaround}.`,
             button: "Convert My Design",
         },
         cta2: consult("Email Design"),
@@ -323,9 +323,9 @@ export const RICH: Record<string, RichContent> = {
         offer: {
             title: "Figma to HTML Email Conversion",
             text: "Your Figma, PSD, XD or AI design hand-coded into responsive, Outlook-safe HTML email, tested in 50+ clients and ready for your ESP.",
-            priceLabel: "Starting at",
-            price: "$40",
-            priceNote: "per design, one-time",
+            priceLabel: "Pricing",
+            price: "Custom quote",
+            priceNote: "discussed per project",
             cta: "Convert My Design",
             image: "/images/media/generated/figma-to-html-email-offer.webp",
             alt: "Figma to HTML email: any design file, pixel-perfect, mobile layout included",

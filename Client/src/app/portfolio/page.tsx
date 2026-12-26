@@ -13,8 +13,8 @@ import "./portfolio-v2.css";
 import PortfolioClient from "./PortfolioClient";
 import { getCaseStudies } from "../case-studies/data";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
-import { CONCEPT_PROJECTS, mergeConceptFirst } from "@/lib/conceptPortfolio";
-import { CLIENT_PROJECTS } from "@/lib/clientPortfolio";
+import { mergeConceptFirst } from "@/lib/conceptPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems } from "@/lib/publicPortfolio";
 import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
@@ -72,19 +72,17 @@ function present(p: ProjectLink): ProjectLink {
 
 export default async function PortfolioPage() {
     const data = await getPortfolioData();
-    const featured = (Array.isArray(data.featured) ? data.featured : []).map(present);
-    const apiAll = (data.all.length ? data.all : CLIENT_PROJECTS).map(present);
+    const featured = publicPortfolioItems((Array.isArray(data.featured) ? data.featured : []).map(present));
+    const apiAll = publicPortfolioItems((data.all.length ? data.all : PUBLIC_CLIENT_PROJECTS).map(present));
     const all = mergeConceptFirst(apiAll);
-    const sourceItems = (data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : CLIENT_PROJECTS).map(present);
+    const sourceItems = publicPortfolioItems((data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : PUBLIC_CLIENT_PROJECTS).map(present));
     const itemsData = { ...data.itemsData, items: mergeConceptFirst(sourceItems) };
-    const known = new Set(apiAll.map((p) => p.slug));
-    const extra = CONCEPT_PROJECTS.filter((c) => !known.has(c.slug));
     const stats = {
         ...data.stats,
-        total: data.all.length ? Number(data.stats.total || 0) + extra.length : data.stats.total,
+        total: data.all.length ? Number(data.stats.total || all.length) : all.length,
         emailTemplates: data.all.length
-            ? Number(data.stats.emailTemplates || 0) + extra.filter((c) => c.type === "Email Template").length
-            : CONCEPT_PROJECTS.filter((c) => c.type === "Email Template").length,
+            ? Number(data.stats.emailTemplates || 0)
+            : all.filter((c) => c.type === "Email Template").length,
     };
     const allCases = await getCaseStudies();
     const cases = allCases.slice(0, 4);
@@ -98,7 +96,7 @@ export default async function PortfolioPage() {
                 <PageHero
                     eyebrow="Our Portfolio"
                     title={<>Client emails and <span>Klaviyo work</span></>}
-                    lead="Hand-coded campaign, flow and transactional emails for real brands, plus a few labelled studio concepts. Every piece is built to render in Gmail, Outlook and Apple Mail."
+                    lead="Hand-coded campaign, flow and transactional emails for real brands. Every piece is built to render in Gmail, Outlook and Apple Mail."
                     crumbs={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }]}
                 >
                     <ul className="ph-trust">

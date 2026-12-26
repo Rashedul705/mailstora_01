@@ -377,7 +377,7 @@ export default function QuoteClient() {
                                 <li><Icon name="check" /><span>You get a clear price and timeline within 24 hours.</span></li>
                                 <li><Icon name="check" /><span>No obligation. Say no and nothing happens.</span></li>
                             </ul>
-                            <div className="price"><strong>Custom HTML emails from $40</strong>Hand-coded and tested in 50+ email clients.</div>
+                            <div className="price"><strong>Custom quote — let's discuss</strong>Hand-coded and tested in 50+ email clients.</div>
                             <div className="rate"><span className="quote-stars" aria-hidden="true">★★★★★</span><span>4.8/5 from 152 reviews on Upwork</span></div>
                         </div>
                         <div className="quote-brief" aria-live="polite">

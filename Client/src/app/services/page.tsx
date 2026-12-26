@@ -73,7 +73,7 @@ const CLUSTERS: Cluster[] = [
         hub: {
             name: "Custom HTML Email Templates",
             href: "/html-email-template-development/",
-            price: "From $40",
+            price: "Custom quote",
             image: IMG + "service-html-email-templates.webp",
             alt: "Custom HTML email template on laptop and phone",
             points: ["Table-based, hand-coded HTML", "Tested in 50+ email clients", "Editable blocks for your ESP"],
@@ -93,7 +93,7 @@ const CLUSTERS: Cluster[] = [
         hub: {
             name: "HTML Email Design",
             href: "/html-email-design/",
-            price: "From $40",
+            price: "Custom quote",
             image: IMG + "service-html-email-templates.webp",
             alt: "Custom HTML email design on laptop and phone",
             points: ["Design from a brand guide or brief", "Figma, PSD and XD files welcome", "Mobile, Outlook and dark mode planned in"],
@@ -113,7 +113,7 @@ const CLUSTERS: Cluster[] = [
         hub: {
             name: "HTML Email Signatures",
             href: "/html-email-signature-design/",
-            price: "From $25",
+            price: "Custom quote",
             image: IMG + "service-html-email-signatures.webp",
             alt: "HTML email signature with photo and social icons",
             points: ["Clickable links and social icons", "Retina-sharp logos and photos", "Company-wide rollout support"],
@@ -135,7 +135,7 @@ const MORE: Spoke[] = [
 
 const FAQS = () => [
     { q: "What services does MailStora offer?", a: "MailStora's primary service is Klaviyo: flow setup, campaigns, list segmentation and custom Klaviyo HTML templates that help ecommerce brands recover sales and grow repeat revenue. HTML email development, email design, Figma to HTML, Outlook fixes, signatures and white-label work are also available." },
-    { q: "How much do MailStora services cost?", a: `HTML email signatures start at $25 and custom HTML email templates start at $40. Klaviyo flows, campaigns, Shopify and social media work are quoted per project after a free consultation.` },
+    { q: "How much do MailStora services cost?", a: `Every MailStora service is a custom quote. Pricing is discussed per project after a free consultation, including HTML email templates, signatures, Klaviyo flows, campaigns, Shopify and social media work.` },
     { q: "How fast can you deliver?", a: `Most email templates and signatures are delivered in ${stats.turnaround}. Klaviyo flow setups and multi-email projects usually take 3 to 5 days.` },
     { q: "Which service do I need?", a: "If you sell online and use Klaviyo, start with flows, campaigns or custom Klaviyo templates. Those recover abandoned carts, convert subscribers and bring past buyers back. Choose HTML email development or design when you need a coded template or a new layout. If you are not sure, book a free consultation." },
     { q: "Do you work with agencies?", a: "Yes. MailStora builds email templates, signatures and Klaviyo setups for marketing agencies, including under white label with no MailStora branding." },

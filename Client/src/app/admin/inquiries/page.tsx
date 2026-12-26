@@ -24,7 +24,7 @@ export default function InquiriesAdmin() {
     const fetchInquiries = async () => {
         setLoading(true);
         try {
-            const res = await fetch(API_URL, { credentials: 'omit' });
+            const res = await fetch(API_URL, { credentials: 'include' });
             const data = await res.json();
             setInquiries(Array.isArray(data) ? data : []);
         } catch (error) {
@@ -46,7 +46,7 @@ export default function InquiriesAdmin() {
                 return;
             }
             try {
-                const res = await fetch(`${API_URL}/${selectedInquiryId}`, { credentials: 'omit' });
+                const res = await fetch(`${API_URL}/${selectedInquiryId}`, { credentials: 'include' });
                 if (res.ok) {
                     const data = await res.json();
                     setSelectedInquiryDetail(data);
@@ -67,14 +67,15 @@ export default function InquiriesAdmin() {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus }),
-                credentials: 'omit'
+                credentials: 'include'
             });
             if (res.ok) {
                 const updated = await res.json();
                 setSelectedInquiryDetail(updated);
                 setInquiries(inquiries.map(q => q._id === updated._id ? updated : q));
             } else {
-                alert('Failed to update status');
+                const data = await res.json().catch(() => ({}));
+                alert(data.message || data.error || 'Failed to update status');
             }
         } catch (err) {
             console.error(err);
@@ -91,18 +92,19 @@ export default function InquiriesAdmin() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: replyText }),
-                credentials: 'omit'
+                credentials: 'include'
             });
+            const data = await res.json().catch(() => ({}));
             if (res.ok) {
-                const data = await res.json();
                 setSelectedInquiryDetail(data.inquiry);
                 setInquiries(inquiries.map(q => q._id === data.inquiry._id ? data.inquiry : q));
                 setReplyText('');
             } else {
-                alert('Failed to send reply');
+                alert(data.message || data.error || 'Failed to send reply');
             }
         } catch (err) {
             console.error(err);
+            alert('Network error while sending the reply.');
         } finally {
             setReplying(false);
         }

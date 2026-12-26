@@ -2,15 +2,27 @@ const nodemailer = require('nodemailer');
 require('dotenv').config();
 const { buildEmail } = require('./emailTemplate');
 
-const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: process.env.EMAIL_PORT,
-    secure: false, // true for 465, false for 587
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
+function mailSettings() {
+    const port = Number(process.env.EMAIL_PORT || 587);
+    const secure = String(process.env.EMAIL_SECURE || '').toLowerCase() === 'true' || port === 465;
+    return {
+        host: process.env.EMAIL_HOST,
+        port,
+        secure,
+        auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS,
+        },
+    };
+}
+
+function missingMailSettings() {
+    return ['EMAIL_HOST', 'EMAIL_PORT', 'EMAIL_USER', 'EMAIL_PASS'].filter((key) => !String(process.env[key] || '').trim());
+}
+
+function createTransporter() {
+    return nodemailer.createTransport(mailSettings());
+}
 
 /**
  * Send an email.
@@ -28,6 +40,16 @@ const transporter = nodemailer.createTransport({
  *   opts.attachments - Array of nodemailer attachment objects
  */
 const sendEmail = async (to, subject, text, html, opts = {}) => {
+    const missing = missingMailSettings();
+    if (missing.length) {
+        const error = new Error(`Email is not configured. Set ${missing.join(', ')} on the server.`);
+        error.code = 'EMAIL_NOT_CONFIGURED';
+        throw error;
+    }
+    if (!to || !String(to).includes('@')) {
+        throw new Error('A valid recipient email is required.');
+    }
+
     let attachments = [];
     let templateOpts = {};
 
@@ -60,13 +82,15 @@ const sendEmail = async (to, subject, text, html, opts = {}) => {
             attachments
         };
 
-        const info = await transporter.sendMail(mailOptions);
+        const info = await createTransporter().sendMail(mailOptions);
         console.log('Email sent: ' + info.response);
         return info;
     } catch (error) {
         console.error('Email Service Error:', error.message);
-        throw new Error('Failed to send email');
+        const wrapped = new Error(error.code === 'EMAIL_NOT_CONFIGURED' ? error.message : `Failed to send email: ${error.message}`);
+        wrapped.code = error.code;
+        throw wrapped;
     }
 };
 
-module.exports = { sendEmail, buildEmail };
+module.exports = { sendEmail, buildEmail, missingMailSettings, mailSettings };

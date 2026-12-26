@@ -53,7 +53,7 @@ export default async function SiteSchema() {
             description: str("description") || undefined,
             email: str("email") || undefined,
             telephone: str("phone") || undefined,
-            priceRange: str("priceRange") || undefined,
+            priceRange: !str("priceRange") || str("priceRange") === "$$" ? "Custom quote" : str("priceRange"),
             address,
             areaServed: "Worldwide",
             ...(str("email") ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", email: str("email"), availableLanguage: ["English", "Bengali"], areaServed: "Worldwide" } } : {}),

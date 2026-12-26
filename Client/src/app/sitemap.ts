@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
-import { CONCEPT_PROJECTS } from '@/lib/conceptPortfolio';
 import { canonicalPortfolioSlug } from '@/lib/portfolioSlug';
+import { isHiddenConceptItem, PUBLIC_CLIENT_PROJECTS } from '@/lib/publicPortfolio';
 import { hostedSrc } from '@/lib/hostedImages';
 import { siteConfig } from '../utils/siteConfig';
 
@@ -83,18 +83,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const seenPortfolio = new Set<string>();
-  for (const concept of CONCEPT_PROJECTS) {
-    seenPortfolio.add(concept.slug);
-    routes.push({
-      url: `${base}/portfolio/${concept.slug}/`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-      images: [abs(concept.ogImage) as string],
-    });
-  }
+  const portfolioItems = (portfolio?.items && portfolio.items.length ? portfolio.items : PUBLIC_CLIENT_PROJECTS) as { slug: string; clientName?: string; concept?: boolean; tags?: string[]; coverImage?: string; updatedAt?: string }[];
 
-  for (const item of portfolio?.items || []) {
+  for (const item of portfolioItems) {
+    if (isHiddenConceptItem(item)) continue;
     const slug = canonicalPortfolioSlug(item.slug);
     if (seenPortfolio.has(slug)) continue;
     seenPortfolio.add(slug);

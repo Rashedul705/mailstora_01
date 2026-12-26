@@ -2,8 +2,7 @@
 import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
-import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
-import { CLIENT_PROJECTS } from "@/lib/clientPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems } from "@/lib/publicPortfolio";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 
 type Item = {
@@ -113,7 +112,6 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
             }
             return true;
         };
-        const local = (CONCEPT_PROJECTS as Item[]).filter(matches);
         const fetchItems = async () => {
             const q = new URLSearchParams({ page: String(page), limit: String(limit), sort });
             if (activeTab) q.set('type', activeTab);
@@ -121,19 +119,17 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
             if (searchQuery) q.set('q', searchQuery);
             try {
                 const data = await (await fetch(`${API}/api/portfolio?${q}`)).json();
-                const remote = ((data.items || []) as Item[])
-                    .map(asCard)
-                    .filter((item) => !local.some((c) => c.slug === item.slug));
+                const remote = publicPortfolioItems(((data.items || []) as Item[]).map(asCard));
                 const layouts = remote.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
                 const art = remote.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
-                setItems(page === 1 ? [...layouts, ...art, ...local] : remote);
+                setItems(page === 1 ? [...layouts, ...art] : remote);
                 setTotalPages(data.totalPages || 1);
             } catch (err) {
                 console.error(err);
-                const fallback = (CLIENT_PROJECTS as unknown as Item[]).map(asCard).filter(matches);
+                const fallback = publicPortfolioItems((PUBLIC_CLIENT_PROJECTS as unknown as Item[]).map(asCard).filter(matches));
                 const layouts = fallback.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
                 const art = fallback.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
-                setItems(page === 1 ? [...layouts, ...art, ...local] : fallback);
+                setItems(page === 1 ? [...layouts, ...art] : fallback);
             }
         };
         const timer = setTimeout(fetchItems, 250);

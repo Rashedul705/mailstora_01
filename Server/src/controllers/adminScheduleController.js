@@ -1,6 +1,7 @@
 const Booking = require('../models/Booking');
 const ScheduleSettings = require('../models/ScheduleSettings');
 const { sendEmail } = require('../services/email');
+const { escapeHtml, cleanReply } = require('../utils/escapeHtml');
 const moment = require('moment-timezone');
 
 const ET_ZONE = 'America/New_York';
@@ -121,12 +122,22 @@ exports.updateBookingStatus = async (req, res) => {
 exports.sendMessage = async (req, res) => {
     try {
         const { bookingId } = req.params;
-        const { message } = req.body;
-
+        const message = cleanReply(req.body?.message);
         if (!message) return res.status(400).json({ message: 'Message is required' });
 
         const booking = await Booking.findOne({ bookingId });
         if (!booking) return res.status(404).json({ message: 'Booking not found' });
+        if (!booking.client?.email) return res.status(400).json({ message: 'This booking has no client email address.' });
+
+        const content = `
+            <p>Hi <strong>${escapeHtml(booking.client.name)}</strong>,</p>
+            <p>You have a new message from MailStora regarding your consultation:</p>
+            <blockquote style="border-left: 4px solid #f97316; padding-left: 16px; margin-left: 0; font-style: italic; color: #4b5563;">
+                ${escapeHtml(message).split('\n').join('<br/>')}
+            </blockquote>
+            <p>You can reply directly to this email to continue the conversation.</p>
+        `;
+        await sendEmail(booking.client.email, 'New Message regarding your Consultation', message, content, { title: 'New Message from MailStora' });
 
         booking.conversation.push({
             from: 'admin',
@@ -135,18 +146,8 @@ exports.sendMessage = async (req, res) => {
         });
         await booking.save();
 
-        const content = `
-            <p>Hi <strong>${booking.client.name}</strong>,</p>
-            <p>You have a new message from MailStora regarding your consultation:</p>
-            <blockquote style="border-left: 4px solid #f97316; padding-left: 16px; margin-left: 0; font-style: italic; color: #4b5563;">
-                ${message}
-            </blockquote>
-            <p>You can reply directly to this email to continue the conversation.</p>
-        `;
-        await sendEmail(booking.client.email, 'New Message regarding your Consultation', 'New Message', content, { title: 'New Message from MailStora' });
-
         res.json({ message: 'Message sent successfully', conversation: booking.conversation });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(err.code === 'EMAIL_NOT_CONFIGURED' ? 503 : 500).json({ message: err.message, error: err.message });
     }
 };

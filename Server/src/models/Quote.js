@@ -15,7 +15,7 @@ const quoteSchema = new mongoose.Schema({
     attachments: [{ type: String }],
     sourcePage: { type: String, default: '' },
     utm: { type: mongoose.Schema.Types.Mixed, default: {} },
-    status: { type: String, enum: ['new', 'in review', 'quote sent', 'accepted', 'declined', 'closed'], default: 'new' },
+    status: { type: String, enum: ['new', 'in review', 'quote sent', 'replied', 'accepted', 'declined', 'closed'], default: 'new' },
     submittedAt: { type: Date, default: Date.now },
     conversation: [{
         from: { type: String, enum: ['admin', 'client'], required: true },

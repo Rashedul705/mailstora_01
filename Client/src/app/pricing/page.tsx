@@ -49,13 +49,13 @@ const COMPARE = () => [
     { item: "Tested in 50+ email clients", us: "✓", builder: "–", agency: "Varies" },
     { item: "Direct access to the developer", us: "✓", builder: "–", agency: "–" },
     { item: "Typical delivery", us: stats.turnaround, builder: "DIY", agency: "1–3 weeks" },
-    { item: "Starting price per template", us: "$40", builder: "Your time", agency: "$300+" },
+    { item: "Pricing", us: "Custom quote", builder: "Your time", agency: "Quoted" },
 ];
 
 const FAQS = [
-    { q: "How much does a custom HTML email template cost?", a: "A single custom HTML email template from MailStora starts at $40. The Standard Package includes 3 templates and 1 HTML email signature for $149." },
-    { q: "How much does an HTML email signature cost?", a: "A simple HTML email signature starts at $25, and a signature with a promotional banner is $65. Team packages are quoted per project." },
-    { q: "Are there subscriptions or hidden fees?", a: "No. Template and signature prices are one-time fees. You get a fixed quote before any work starts." },
+    { q: "How much does a custom HTML email template cost?", a: "Custom HTML email template pricing is discussed per project. Request a custom quote and you will get a fixed price before work starts." },
+    { q: "How much does an HTML email signature cost?", a: "HTML email signature pricing is discussed per project, including signatures with a promotional banner and team packages." },
+    { q: "Are there subscriptions or hidden fees?", a: "No. Template and signature work is a one-time project fee. You get a fixed quote before any work starts." },
     { q: "How are Klaviyo flows, campaigns, Shopify and social media priced?", a: "These services depend on scope, so they are quoted per project after a quick brief or free consultation. You always get a fixed price before work begins." },
     { q: "Are revisions included in the price?", a: "Yes. Revision rounds are included in every package, and the Standard Package includes 3 rounds." },
     { q: "Do you offer discounts for agencies or bulk orders?", a: "Yes. Multi-template projects, monthly retainers and white-label agency work cost less per email than single orders." },
@@ -72,9 +72,8 @@ export default async function PricingPage() {
         name: "MailStora Pricing",
         url: "https://mailstora.com/pricing/",
         itemListElement: ["template", "signature"].flatMap((k) =>
-            ((pricing?.[k] ?? []) as { name: string; price: string; description?: string }[])
-                .filter((p) => /^\d/.test(p.price))
-                .map((p) => ({ "@type": "Offer", name: p.name, description: p.description, price: p.price, priceCurrency: "USD" }))
+            ((pricing?.[k] ?? []) as { name: string; description?: string }[])
+                .map((p) => ({ "@type": "Offer", name: p.name, description: p.description || "Custom quote — pricing discussed per project", priceCurrency: "USD" }))
         ),
     };
 
@@ -86,13 +85,13 @@ export default async function PricingPage() {
                 <PageDecor />
                 <PageHero
                     eyebrow="Pricing"
-                    title={<>Simple, Transparent <span>Email Development Pricing</span></>}
-                    lead="One-time project pricing for HTML email templates and signatures. Fixed quotes for everything else. No subscriptions and no hidden fees."
+                    title={<>Custom quote, <span>discussed per project</span></>}
+                    lead="Every MailStora project is a custom quote. Pricing for HTML email templates, signatures and Klaviyo work is discussed per project. No subscriptions and no hidden fees."
                     crumbs={[{ label: "Home", url: "/" }, { label: "Pricing", url: "/pricing/" }]}
                 >
                     <ul className="ph-trust">
-                        <li>Templates from $40</li>
-                        <li>Signatures from $25</li>
+                        <li>Custom quote — let's discuss</li>
+                        <li>Pricing discussed per project</li>
                         <li>Delivered in {stats.turnaround}</li>
                         <li>{upwork.rating}/5 from {upwork.reviews} reviews</li>
                     </ul>
@@ -111,7 +110,7 @@ export default async function PricingPage() {
                                 <div><Link href="/quote/" className="pr-cta pr-cta--solid">Get a Free Quote</Link></div>
                             </div>
                         )}
-                        <p className="pr-note">All prices in USD. Need several templates or ongoing work? <Link href="/quote/">Ask about package and retainer discounts</Link>.</p>
+                        <p className="pr-note">Pricing is discussed per project. Need several templates or ongoing work? <Link href="/quote/">Request a custom quote</Link>.</p>
                     </div>
                 </section>
 

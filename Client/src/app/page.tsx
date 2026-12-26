@@ -1,5 +1,4 @@
-import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
-import { CLIENT_PROJECTS } from "@/lib/clientPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems } from "@/lib/publicPortfolio";
 import { OG_IMAGE, withSeo } from "@/lib/seo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -95,10 +94,7 @@ export default async function Home() {
         <HomeServices />
         <HomeProcess />
       <Platforms />
-      <RecentWork items={[
-        ...(Array.isArray(data.portfolio?.items) && data.portfolio.items.length ? data.portfolio.items : CLIENT_PROJECTS).filter((item: { slug?: string }) => !CONCEPT_PROJECTS.some((c) => c.slug === item.slug)),
-        ...CONCEPT_PROJECTS.filter((item) => item.featuredOnLanding),
-      ]} />
+      <RecentWork items={publicPortfolioItems(Array.isArray(data.portfolio?.items) && data.portfolio.items.length ? data.portfolio.items : PUBLIC_CLIENT_PROJECTS)} />
       <MidCTA />
       <HomeReviews reviews={Array.isArray(data.testimonials?.data) ? data.testimonials.data : []} />
       <HomeWhyUs />

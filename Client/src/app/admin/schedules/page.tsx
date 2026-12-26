@@ -203,19 +203,30 @@ export default function AdminSchedulePage() {
     const sendMessage = async () => {
         if (!message.trim() || !selectedBooking) return;
         setSendingMsg(true);
-        await fetch(`${API_BASE}/api/admin/schedule/${selectedBooking.bookingId}/message`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({ message }),
-        });
-        setSendingMsg(false);
-        setMessage('');
-        const res  = await fetch(`${API_BASE}/api/admin/schedule`, { credentials: 'include' });
-        const data = await res.json();
-        const updated = data.upcomingBookings.find((b: any) => b.bookingId === selectedBooking.bookingId);
-        if (updated) setSelectedBooking(updated);
-        setUpcomingBookings(data.upcomingBookings);
+        try {
+            const sendRes = await fetch(`${API_BASE}/api/admin/schedule/${selectedBooking.bookingId}/message`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ message }),
+            });
+            const sendData = await sendRes.json().catch(() => ({}));
+            if (!sendRes.ok) {
+                alert(sendData.message || sendData.error || 'Failed to send message');
+                return;
+            }
+            setMessage('');
+            const res  = await fetch(`${API_BASE}/api/admin/schedule`, { credentials: 'include' });
+            const data = await res.json();
+            const updated = data.upcomingBookings.find((b: any) => b.bookingId === selectedBooking.bookingId);
+            if (updated) setSelectedBooking(updated);
+            setUpcomingBookings(data.upcomingBookings);
+        } catch (err) {
+            console.error(err);
+            alert('Network error while sending the message.');
+        } finally {
+            setSendingMsg(false);
+        }
     };
 
     const filteredBookings = upcomingBookings.filter(b => {

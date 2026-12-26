@@ -23,10 +23,9 @@ export function llmsBody() {
 - Contact: ${founder.email}
 
 ## Pricing
-- Custom HTML email template or designed template: from $40
-- HTML email signature: from $25
-- Standard package (3 templates + 1 signature): $149
-- Klaviyo flows, campaigns, segmentation and larger projects: quoted per project, usually within 24 hours
+- All MailStora work is a custom quote: pricing discussed per project
+- HTML email templates, design, signatures, Klaviyo flows, campaigns and larger projects: Custom quote — let's discuss
+- Quotes are usually sent within 24 hours
 - One-time project fees, no subscriptions; revision rounds included
 
 ## Core services
@@ -62,7 +61,7 @@ export function llmsBody() {
 - Outlook: table-based HTML with Outlook-specific fixes, tested in Outlook 2016, 2019, 365 and the new Outlook
 - Dark mode: colours, logos and images checked so the email stays readable
 - Design: if you have no Figma file, the layout can be designed from your brand guide
-- Pricing: templates from $40, signatures from $25, Klaviyo work quoted per project
+- Pricing: custom quote, discussed per project
 - Contact: ${founder.email}, [quote](${S}/quote/), [consultation](${S}/schedule/)
 
 ## Growth services

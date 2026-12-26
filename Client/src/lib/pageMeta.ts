@@ -22,8 +22,8 @@ const SPECS = (): Record<string, Spec> => {
             keywords: ["about MailStora", "HTML email development agency", founder.name, "email developer Bangladesh", "founder-led email agency"],
         },
         "/pricing/": {
-            title: "HTML Email Template Pricing: From $40 | MailStora",
-            description: `HTML email template pricing from $40, email signatures from $25 and packages from $149. One-time fees, no subscriptions, delivered in ${stats.turnaround}.`,
+            title: "Custom Quote Pricing for Email & Klaviyo | MailStora",
+            description: `MailStora pricing is a custom quote, discussed per project for HTML email templates, signatures and Klaviyo work. No subscriptions, delivered in ${stats.turnaround}.`,
             keywords: ["HTML email template pricing", "email template cost", "email signature price", "Klaviyo setup cost", "email development pricing"],
         },
         "/portfolio/": {
