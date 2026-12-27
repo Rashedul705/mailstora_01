@@ -71,6 +71,12 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
     "social-media-management": <svg {...line}><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" /></svg>,
     "seo-aeo-geo-services": <svg {...line}><circle cx="11" cy="11" r="7" /><path d="M21 21l-5-5M8 11h6M11 8v6" /></svg>,
     "performance-marketing": <svg {...line}><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>,
+    "klaviyo-account-setup": <svg {...line}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>,
+    "klaviyo-account-audit": <svg {...line}><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>,
+    "klaviyo-signup-forms": <svg {...line}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h10M7 13h6" /></svg>,
+    "klaviyo-sms-campaigns": <svg {...line}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>,
+    "email-deliverability": <svg {...line}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>,
+    "email-automations": <svg {...line}><circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M9 6h5a4 4 0 0 1 4 4v5" /></svg>,
     default: <svg {...line}><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z" /></svg>,
 };
 

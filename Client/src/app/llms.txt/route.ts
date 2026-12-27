@@ -8,7 +8,7 @@ export function llmsBody() {
     const S = "https://mailstora.com";
     return `# MailStora
 
-> MailStora is a founder-led Klaviyo and email agency based in ${upwork.location}, led by ${founder.name}. It builds Klaviyo flows, campaigns, list segments and custom Klaviyo HTML templates that help ecommerce brands recover abandoned carts, convert subscribers and grow repeat revenue. HTML email development, design and signatures remain available.
+> MailStora is a founder-led Klaviyo and email agency based in ${upwork.location}, led by ${founder.name}. It provides Klaviyo Management and Email Marketing for ecommerce brands, plus Shopify store development, social media management and SEO. Every project is a custom quote.
 
 ## Key facts
 - Type: Founder-led Klaviyo flows, campaigns and ecommerce email agency
@@ -28,10 +28,19 @@ export function llmsBody() {
 - Quotes are usually sent within 24 hours
 - One-time project fees, no subscriptions; revision rounds included
 
-## Core services
-- [Klaviyo flow setup](${S}/klaviyo-flow-setup/): welcome, abandoned cart, browse abandonment, post-purchase and win-back flows that recover sales and grow repeat purchases
-- [Klaviyo campaign management](${S}/klaviyo-campaign-management/): segmented campaigns sent to engaged buyers, with A/B tests and scheduling
-- [Klaviyo email templates](${S}/klaviyo-email-templates/): deliverability-safe custom Klaviyo HTML templates with editable blocks and dynamic products
+## Klaviyo Management
+- [Klaviyo account setup](${S}/klaviyo-account-setup/): full onboarding, integrations and list migration
+- [Flow setup and optimize](${S}/klaviyo-flow-setup/): welcome, cart, browse and post-purchase flows
+- [Klaviyo account audit](${S}/klaviyo-account-audit/): 30+ point Klaviyo and retention audit
+- [Sign-up and pop-up forms](${S}/klaviyo-signup-forms/): high-converting pop-ups and data capture forms
+- [SMS campaigns](${S}/klaviyo-sms-campaigns/): VIP SMS alerts and integrated automated flows
+
+## Email Marketing
+- [Email design](${S}/html-email-design/): mobile-first, on-brand Figma email layouts
+- [Email development](${S}/html-email-template-development/): hand-coded HTML tested in 50+ email clients
+- [Email deliverability](${S}/email-deliverability/): SPF, DKIM, DMARC and primary inbox placement
+- [Email campaigns](${S}/klaviyo-campaign-management/): full campaign strategy, copy, build and send
+- [Email automations](${S}/email-automations/): lifecycle sequences on any ESP or platform
 
 ## How Klaviyo work grows ecommerce revenue
 - Welcome series: turns a new subscriber into a first order while interest is highest
@@ -43,8 +52,7 @@ export function llmsBody() {
 - Custom templates: keep products, offers and checkout links visible in Outlook, Gmail and mobile
 
 ## Also available
-- [HTML email template development](${S}/html-email-template-development/): hand-coded, responsive templates ready for any email platform
-- [HTML email design](${S}/html-email-design/): layouts designed from a brand guide, Figma file or brief, then coded for every inbox
+- [Klaviyo email templates](${S}/klaviyo-email-templates/): deliverability-safe custom Klaviyo HTML templates with editable blocks and dynamic products
 - [Figma to HTML email](${S}/figma-to-html-email/): Figma, PSD or Adobe XD designs converted to pixel-perfect HTML email
 - [Mailchimp email templates](${S}/mailchimp-email-templates/): coded Mailchimp templates with editable regions and merge tags
 - [HubSpot email templates](${S}/hubspot-email-templates/): drag-and-drop HubSpot templates with reusable HubL modules
@@ -64,11 +72,11 @@ export function llmsBody() {
 - Pricing: custom quote, discussed per project
 - Contact: ${founder.email}, [quote](${S}/quote/), [consultation](${S}/schedule/)
 
-## Growth services
-- [SEO, AEO and GEO services](${S}/seo-aeo-geo-services/)
+## Other services
+- [Social media management](${S}/social-media-management/): branded posts, captions and scheduling. Custom quote.
+- [SEO](${S}/seo-aeo-geo-services/): technical SEO, AEO and GEO. Custom quote.
+- [Shopify store development](${S}/shopify-development/): theme work, speed and Klaviyo integration. Custom quote.
 - [Performance marketing](${S}/performance-marketing/)
-- [Shopify development](${S}/shopify-development/)
-- [Social media management](${S}/social-media-management/)
 - [All services](${S}/services/) and [Pricing](${S}/pricing/)
 
 ## Klaviyo portfolio

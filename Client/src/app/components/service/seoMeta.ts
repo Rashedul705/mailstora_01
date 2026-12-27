@@ -23,6 +23,12 @@ export const SERVICE_KEYWORDS: Record<string, string[]> = {
     "gmail-email-signature": ["Gmail email signature", "HTML signature for Gmail", "Gmail signature design", "Google Workspace email signature", "custom Gmail signature"],
     "outlook-email-signature": ["Outlook email signature", "HTML signature for Outlook", "Outlook signature design", "Microsoft 365 email signature", "custom Outlook signature"],
     "white-label-email-development": ["white-label email development", "white label email templates", "email development for agencies", "outsource email development", "white label Klaviyo services"],
+    "klaviyo-account-setup": ["Klaviyo account setup", "Klaviyo onboarding", "Klaviyo list migration", "Klaviyo Shopify integration"],
+    "klaviyo-account-audit": ["Klaviyo account audit", "Klaviyo audit", "Klaviyo retention audit", "Klaviyo account review"],
+    "klaviyo-signup-forms": ["Klaviyo signup forms", "Klaviyo pop-up forms", "Klaviyo sign-up form", "email capture popup"],
+    "klaviyo-sms-campaigns": ["Klaviyo SMS campaigns", "Klaviyo SMS", "SMS marketing Klaviyo", "VIP SMS alerts"],
+    "email-deliverability": ["email deliverability", "SPF DKIM DMARC", "inbox placement", "email authentication"],
+    "email-automations": ["email automations", "lifecycle email sequences", "email automation setup", "ESP automation"],
 };
 
 /** Complete metadata for a service page: title, description, keywords, canonical, Open Graph and Twitter. */
