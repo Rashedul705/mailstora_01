@@ -1,4 +1,4 @@
-import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems } from "@/lib/publicPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import { OG_IMAGE, withSeo } from "@/lib/seo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -94,7 +94,7 @@ export default async function Home() {
         <HomeServices />
         <HomeProcess />
       <Platforms />
-      <RecentWork items={publicPortfolioItems(Array.isArray(data.portfolio?.items) && data.portfolio.items.length ? data.portfolio.items : PUBLIC_CLIENT_PROJECTS)} />
+      <RecentWork items={publicPortfolioItems(withKlaviyoPortfolio(Array.isArray(data.portfolio?.items) && data.portfolio.items.length ? data.portfolio.items : PUBLIC_CLIENT_PROJECTS))} />
       <MidCTA />
       <HomeReviews reviews={Array.isArray(data.testimonials?.data) ? data.testimonials.data : []} />
       <HomeWhyUs />

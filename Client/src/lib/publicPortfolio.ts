@@ -1,5 +1,6 @@
 import { CONCEPT_PROJECTS } from "@/lib/conceptPortfolio";
 import { CLIENT_PROJECTS, type ClientProject } from "@/lib/clientPortfolio";
+import { KLAVIYO_PROJECTS, withKlaviyoPortfolio } from "@/lib/klaviyoPortfolio";
 
 const CONCEPT_SLUGS = new Set(CONCEPT_PROJECTS.map((p) => p.slug));
 
@@ -23,4 +24,9 @@ export function publicPortfolioItems<T extends PortfolioLike>(items: T[] = []) {
     return items.filter((item) => Boolean(item.slug) && !isHiddenConceptItem(item));
 }
 
-export const PUBLIC_CLIENT_PROJECTS: ClientProject[] = CLIENT_PROJECTS.filter((item) => !isHiddenConceptItem(item));
+export const PUBLIC_CLIENT_PROJECTS: ClientProject[] = [
+    ...(KLAVIYO_PROJECTS as unknown as ClientProject[]),
+    ...CLIENT_PROJECTS.filter((item) => !isHiddenConceptItem(item)),
+];
+
+export { withKlaviyoPortfolio };

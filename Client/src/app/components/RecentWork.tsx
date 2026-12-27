@@ -42,10 +42,10 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
                 <header className="recent-work-header">
                     <p className="recent-work-eyebrow">Client work</p>
                     <h2 id="recent-work-title" className="recent-work-title">
-                        Emails built for <span>real stores and brands</span>
+                        Klaviyo flows and <span>hand-coded emails</span>
                     </h2>
                     <p className="recent-work-subtitle">
-                        Hand-coded campaign, flow and transactional emails for real client projects.
+                        Klaviyo flow and campaign studio builds, plus delivered client email work.
                     </p>
                 </header>
 

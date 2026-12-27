@@ -12,7 +12,8 @@ import MidCTA from "../../components/MidCTA";
 import { itemTopics } from "@/lib/portfolioTopics";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { getClientProject } from "@/lib/clientPortfolio";
-import { PUBLIC_CLIENT_PROJECTS, isHiddenConceptItem, publicPortfolioItems } from "@/lib/publicPortfolio";
+import { getKlaviyoProject } from "@/lib/klaviyoPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, isHiddenConceptItem, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import PreviewTabs from "./PreviewTabs";
 import "./project.css";
@@ -69,12 +70,20 @@ type Item = {
 
 async function getPortfolioItem(slug: string): Promise<Item | null> {
     const lookup = PORTFOLIO_SLUG_ALIASES[slug] || slug;
-    const local = getClientProject(lookup) || getClientProject(slug);
+    const local = (getKlaviyoProject(lookup) || getKlaviyoProject(slug) || getClientProject(lookup) || getClientProject(slug)) as (Item & { desktopImages?: string[]; mobileImages?: string[] }) | undefined;
     if (isHiddenConceptItem({ slug }) || isHiddenConceptItem({ slug: lookup }) || isHiddenConceptItem(local)) return null;
     try {
         const res = await fetch(`${API_BASE}/api/portfolio/${lookup}`, { next: { revalidate: 3600 } });
-        if (!res.ok) return local ? { ...local, desktopImages: [], mobileImages: [] } : null;
+        if (!res.ok) return local ? { ...local, desktopImages: local.desktopImages || [], mobileImages: local.mobileImages || [] } : null;
         const item: Item = await res.json();
+        if (local) {
+            item.desktopImages = item.desktopImages?.length ? item.desktopImages : local.desktopImages;
+            item.mobileImages = item.mobileImages?.length ? item.mobileImages : local.mobileImages;
+            item.liveHtml = item.liveHtml || local.liveHtml;
+            item.fullTemplateFile = item.fullTemplateFile || local.fullTemplateFile;
+            item.angleViews = item.angleViews?.length ? item.angleViews : local.angleViews;
+            item.ogImage = item.ogImage || local.ogImage;
+        }
         item.slug = canonicalPortfolioSlug(item.slug || lookup);
         item.title = portfolioDisplayTitle(item.title);
         if (item.metaTitle) item.metaTitle = portfolioDisplayTitle(item.metaTitle);
@@ -90,7 +99,7 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
         if (isHiddenConceptItem(item)) return null;
         return item;
     } catch {
-        return local && !isHiddenConceptItem(local) ? { ...local, desktopImages: [], mobileImages: [] } : null;
+        return local && !isHiddenConceptItem(local) ? { ...local, desktopImages: local.desktopImages || [], mobileImages: local.mobileImages || [] } : null;
     }
 }
 
@@ -99,7 +108,7 @@ async function getRelatedItems(item: Item): Promise<Item[]> {
     try {
         const res = await fetch(`${API_BASE}/api/portfolio?limit=30`, { next: { revalidate: 3600 } });
         if (!res.ok) return PUBLIC_CLIENT_PROJECTS.filter((c) => c.slug !== item.slug).slice(0, 3);
-        const all: Item[] = publicPortfolioItems((await res.json()).items || []);
+        const all: Item[] = publicPortfolioItems(withKlaviyoPortfolio((await res.json()).items || []));
         const others = all.filter((r) => r._id !== item._id && r.slug !== item.slug).map((r) => ({
             _id: r._id,
             slug: canonicalPortfolioSlug(r.slug),

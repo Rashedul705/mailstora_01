@@ -71,6 +71,12 @@ export function llmsBody() {
 - [Social media management](${S}/social-media-management/)
 - [All services](${S}/services/) and [Pricing](${S}/pricing/)
 
+## Klaviyo portfolio
+- [Klaviyo abandoned cart recovery flow](${S}/portfolio/klaviyo-abandoned-cart-recovery-flow/): checkout trigger, timed emails, placed-order split, and a saved-cart email
+- [Klaviyo welcome series automation](${S}/portfolio/klaviyo-welcome-series-automation/): list trigger, purchase exit, brand story, first-order offer, and product discovery
+- [Klaviyo post-purchase and win-back flow](${S}/portfolio/klaviyo-post-purchase-win-back-flow/): order follow-up, cross-sell after delivery, and lapsed-buyer reactivation
+- [Klaviyo seasonal campaign and segmentation](${S}/portfolio/klaviyo-seasonal-campaign-segmentation/): engaged-segment targeting and a modular campaign template
+
 ## Case studies
 - [All case studies](${S}/case-studies/)
 - [Canadian Choice: campaign email rebuilt for Outlook, 38% open rate](${S}/case-studies/canadian-choice-windows-doors/)

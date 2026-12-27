@@ -11,8 +11,10 @@ export function itemTopics(item: WorkItem): Topic[] {
         const t = TOPICS.find((x) => x.slug === slug);
         if (t && !out.includes(t)) out.push(t);
     };
+    const kind = `${item.type} ${item.title} ${(item.tags || []).join(" ")}`.toLowerCase();
+    if (/abandoned cart|welcome series|post-purchase|win-back|klaviyo flow|klaviyo automation/.test(kind)) add("klaviyo-flow-setup");
+    if (/klaviyo campaign|segmentation|seasonal campaign/.test(kind)) add("klaviyo-campaign-management");
     add(ESP[(item.esp || "").toLowerCase()]);
-    const kind = `${item.type} ${item.title}`.toLowerCase();
     if (kind.includes("signature")) add("html-email-signature-design");
     if (/transactional|order|receipt|onboarding|welcome/.test(kind)) add("transactional-email-templates");
     if (kind.includes("newsletter")) add("newsletter-email-templates");

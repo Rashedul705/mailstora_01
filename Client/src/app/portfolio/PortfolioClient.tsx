@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
-import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems } from "@/lib/publicPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 
 type Item = {
@@ -119,7 +119,7 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
             if (searchQuery) q.set('q', searchQuery);
             try {
                 const data = await (await fetch(`${API}/api/portfolio?${q}`)).json();
-                const remote = publicPortfolioItems(((data.items || []) as Item[]).map(asCard));
+                const remote = publicPortfolioItems((page === 1 && !activeTab && !activeEsp && !searchQuery ? withKlaviyoPortfolio((data.items || []) as Item[]) : (data.items || []) as Item[]).map(asCard));
                 const layouts = remote.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
                 const art = remote.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
                 setItems(page === 1 ? [...layouts, ...art] : remote);

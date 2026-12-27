@@ -52,7 +52,7 @@
 .pj-services a:hover { background: var(--pj-orange); color: #fff; }
 .pj-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
 .pj-gallery a { display: block; border: 1px solid var(--pj-line); border-radius: 12px; overflow: hidden; text-decoration: none; color: var(--pj-muted); }
-.pj-gallery img { width: 100%; height: 240px; object-fit: cover; object-position: top; display: block; }
+.pj-gallery img { width: 100%; height: 280px; object-fit: contain; object-position: top center; background: #f6f4fb; display: block; }
 .pj-gallery span { display: block; padding: 0.5rem 0.75rem; font-size: 0.85rem; }
 .pj-case-banner { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: center; padding: 1.4rem 1.6rem; border-radius: 16px; background: linear-gradient(135deg, #0f172a, #1e3a2f); color: #fff; text-decoration: none; }
 .pj-case-eyebrow { grid-column: 1; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #4ade80; font-weight: 800; }
