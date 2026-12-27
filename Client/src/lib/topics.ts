@@ -23,6 +23,14 @@ export const TOPICS: Topic[] = [
     { slug: "outlook-email-signature", name: "Outlook Email Signature", anchors: ["Outlook signature", "Outlook email signature", "Microsoft 365 signature"] },
     { slug: "white-label-email-development", name: "White-Label Email Development", anchors: ["white-label email development", "white label email development", "white-label", "white label"] },
     { slug: "shopify-development", name: "Shopify Development", anchors: ["Shopify development", "Shopify store"] },
+    { slug: "klaviyo-account-setup", name: "Klaviyo Account Setup", anchors: ["Klaviyo account setup", "Klaviyo onboarding", "list migration"] },
+    { slug: "klaviyo-account-audit", name: "Klaviyo Account Audit", anchors: ["Klaviyo account audit", "Klaviyo audit"] },
+    { slug: "klaviyo-signup-forms", name: "Klaviyo Sign-Up Forms", anchors: ["Klaviyo signup forms", "Klaviyo pop-up", "sign-up forms"] },
+    { slug: "klaviyo-sms-campaigns", name: "Klaviyo SMS Campaigns", anchors: ["Klaviyo SMS", "SMS campaigns"] },
+    { slug: "email-deliverability", name: "Email Deliverability", anchors: ["email deliverability", "SPF DKIM DMARC", "inbox placement"] },
+    { slug: "email-automations", name: "Email Automations", anchors: ["email automations", "lifecycle email"] },
+    { slug: "social-media-management", name: "Social Media Management", anchors: ["social media management"] },
+    { slug: "seo-aeo-geo-services", name: "SEO, AEO and GEO", anchors: ["SEO services", "answer engine optimisation", "generative engine optimisation"] },
 ];
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

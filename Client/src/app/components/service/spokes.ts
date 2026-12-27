@@ -431,7 +431,7 @@ export const SPOKES: Record<string, ServiceData> = {
             { label: "Editing", value: "HubSpot email editor" },
             { label: "Personalisation", value: "Contact and company tokens" },
             { label: "Testing", value: "50+ email clients, light and dark mode" },
-            { label: "Price", value: "Quoted per project" },
+            { label: "Price", value: "Custom quote" },
         ],
         processLabel: "HubSpot Template",
         process: [

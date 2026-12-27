@@ -1,40 +1,24 @@
 // Site navigation shared by the header mega menu and the footer.
+import { PRIMARY_SERVICE_GROUPS } from "@/lib/serviceCatalog";
+
 export type NavLink = { label: string; href: string; desc?: string };
 export type NavGroup = { title: string; links: NavLink[] };
 
 export const SERVICE_GROUPS: NavGroup[] = [
     {
-        title: "Klaviyo",
-        links: [
-            { label: "Klaviyo Flow Setup", href: "/klaviyo-flow-setup/", desc: "Recover carts and grow repeat sales" },
-            { label: "Klaviyo Campaigns & Segments", href: "/klaviyo-campaign-management/", desc: "Targeted sends that drive revenue" },
-            { label: "Klaviyo HTML Templates", href: "/klaviyo-email-templates/", desc: "Custom editable Klaviyo templates" },
-            { label: "Mailchimp Templates", href: "/mailchimp-email-templates/" },
-            { label: "HubSpot Templates", href: "/hubspot-email-templates/" },
-        ],
+        title: "Klaviyo Management",
+        links: PRIMARY_SERVICE_GROUPS[0].links,
     },
     {
-        title: "Email Development",
-        links: [
-            { label: "HTML Email Templates", href: "/html-email-template-development/", desc: "Hand-coded, responsive templates" },
-            { label: "HTML Email Design", href: "/html-email-design/", desc: "Layouts from a brand guide or Figma" },
-            { label: "Figma & PSD to HTML", href: "/figma-to-html-email/", desc: "Designs converted to HTML email" },
-            { label: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", desc: "Tested in 50+ email clients" },
-            { label: "Newsletter Templates", href: "/newsletter-email-templates/" },
-            { label: "Transactional Templates", href: "/transactional-email-templates/" },
-        ],
+        title: "Email Marketing",
+        links: PRIMARY_SERVICE_GROUPS[1].links,
     },
     {
-        title: "Signatures & More",
+        title: "Other Services",
         links: [
+            ...PRIMARY_SERVICE_GROUPS[2].links,
             { label: "HTML Email Signatures", href: "/html-email-signature-design/", desc: "Clickable, on-brand signatures" },
-            { label: "Gmail Signatures", href: "/gmail-email-signature/" },
-            { label: "Outlook Signatures", href: "/outlook-email-signature/" },
-            { label: "White-Label for Agencies", href: "/white-label-email-development/" },
-            { label: "Shopify Development", href: "/shopify-development/" },
-            { label: "Social Media Management", href: "/social-media-management/" },
-            { label: "SEO, AEO & GEO", href: "/seo-aeo-geo-services/" },
-            { label: "Performance Marketing", href: "/performance-marketing/" },
+            { label: "White-Label Email Development", href: "/white-label-email-development/", desc: "Email production under your agency brand" },
         ],
     },
 ];

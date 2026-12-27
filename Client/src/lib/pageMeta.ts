@@ -12,9 +12,9 @@ const SPECS = (): Record<string, Spec> => {
     const { stats, upwork, founder } = siteConfig;
     return {
         "/services/": {
-            title: "Klaviyo Flows, Campaigns & Email Services | MailStora",
-            description: "Klaviyo flows, campaigns, segmentation and custom templates that recover sales and grow repeat revenue, plus HTML email development and design.",
-            keywords: ["Klaviyo services", "Klaviyo flow setup", "Klaviyo campaign management", "Klaviyo email templates", "HTML email development", "HTML email design"],
+            title: "Klaviyo Management & Email Marketing | MailStora",
+            description: "Klaviyo Management and Email Marketing, plus Shopify store development, social media and SEO. Every MailStora service is a custom quote.",
+            keywords: ["Klaviyo management", "email marketing services", "Klaviyo flow setup", "email deliverability", "Shopify store development", "SEO services"],
         },
         "/about/": {
             title: "About MailStora: Founder-Led HTML Email Agency",

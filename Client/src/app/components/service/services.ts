@@ -5,6 +5,7 @@ import { siteConfig } from "../../../utils/siteConfig";
 import { RICH, EXTRA_FAQS } from "./richContent";
 import { SPOKES } from "./spokes";
 import { GROWTH } from "./growth";
+import { EXTRA_SERVICES } from "./extraServices";
 import type { ServiceCard } from "./growthCards";
 
 const { stats, upwork, founder } = siteConfig;
@@ -339,7 +340,7 @@ export const SERVICES: Record<string, ServiceData> = {
             { label: "Delivery time", value: "Typically 3 to 5 days" },
             { label: "Email design", value: "Branded, hand-coded templates" },
             { label: "Store integration", value: "Shopify and WooCommerce" },
-            { label: "Price", value: "Quoted per project" },
+            { label: "Price", value: "Custom quote" },
         ],
         includedTitle: "Flows and Features We Set Up",
         included: [
@@ -406,7 +407,7 @@ export const SERVICES: Record<string, ServiceData> = {
             { label: "Testing", value: "A/B subject lines and 50+ email clients" },
             { label: "Reporting", value: "Opens, clicks and revenue summary" },
             { label: "Engagement", value: "One-off campaigns or monthly packages" },
-            { label: "Price", value: "Quoted per project" },
+            { label: "Price", value: "Custom quote" },
         ],
         includedTitle: "Everything Handled for Each Campaign",
         included: [
@@ -606,7 +607,7 @@ export const SERVICES: Record<string, ServiceData> = {
             { label: "Services", value: "Theme edits, pages, apps, speed" },
             { label: "Email integration", value: "Klaviyo email and SMS" },
             { label: "Focus", value: "Mobile experience and conversion" },
-            { label: "Price", value: "Quoted per project" },
+            { label: "Price", value: "Custom quote" },
             { label: "Timeline", value: "Depends on project scope" },
         ],
         includedTitle: "Shopify Services We Offer",
@@ -639,7 +640,7 @@ export const SERVICES: Record<string, ServiceData> = {
             { q: "Can you customise my existing Shopify theme?", a: "Yes. MailStora customises existing Shopify themes, adds custom sections and improves product and collection pages without rebuilding your store from scratch." },
             { q: "Do you connect Shopify to Klaviyo?", a: "Yes. MailStora connects Shopify to Klaviyo, including sign-up forms, product feeds and tracking, so abandoned cart, browse and post-purchase flows work correctly." },
             { q: "Can you make my Shopify store faster?", a: "Yes. Speed work includes compressing images, removing unused apps and scripts and fixing theme code that slows the store down." },
-            { q: "How much does Shopify development cost?", a: "Shopify work is quoted per project based on scope. Request a free quote with your store link and what you want to change." },
+            { q: "How much does Shopify development cost?", a: "Shopify store development is a custom quote, discussed per project based on scope. Request a free quote with your store link and what you want to change." },
         ],
     },
 
@@ -668,7 +669,7 @@ export const SERVICES: Record<string, ServiceData> = {
             { label: "Planning", value: "Monthly content calendar" },
             { label: "Reporting", value: "Monthly performance summary" },
             { label: "Alignment", value: "Synced with your email campaigns" },
-            { label: "Price", value: "Monthly packages, quoted per brand" },
+            { label: "Price", value: "Custom quote" },
         ],
         includedTitle: "What We Handle Each Month",
         included: [
@@ -700,12 +701,12 @@ export const SERVICES: Record<string, ServiceData> = {
             { q: "Which social media platforms do you manage?", a: "MailStora manages Instagram, Facebook, TikTok, Pinterest and LinkedIn for ecommerce brands, with content planned around your products and campaigns." },
             { q: "What is included each month?", a: "Each month includes a content calendar, branded post and story designs, captions and hashtags, scheduling and a performance report." },
             { q: "Can social media be aligned with my email campaigns?", a: "Yes. Because MailStora also runs email campaigns and Klaviyo flows, your social content can be timed and designed to match every email promotion." },
-            { q: "How much does social media management cost?", a: "Social media management is offered as a monthly package quoted per brand, based on platforms and posting frequency. Request a free quote to get pricing." },
+            { q: "How much does social media management cost?", a: "Social media management is a custom quote, discussed per project based on platforms and posting frequency." },
         ],
     },
 };
 
-Object.assign(SERVICES, SPOKES, GROWTH);
+Object.assign(SERVICES, SPOKES, GROWTH, EXTRA_SERVICES);
 
 // Every page uses the rich layout; pages without their own block take theirs from richContent.ts
 for (const [slug, data] of Object.entries(SERVICES)) {

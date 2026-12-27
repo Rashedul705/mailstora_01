@@ -189,7 +189,7 @@ export const GROWTH: Record<string, ServiceData> = {
             { label: "GEO", value: "ChatGPT, Perplexity, Gemini, Copilot" },
             { label: "Tools", value: "Search Console, GA4, Semrush, Screaming Frog" },
             { label: "Reporting", value: "Monthly, in plain English" },
-            { label: "Price", value: "Custom monthly retainer or one-off audit" },
+            { label: "Price", value: "Custom quote" },
         ],
         includedTitle: "What Our SEO, AEO and GEO Work Includes",
         included: [
@@ -223,7 +223,7 @@ export const GROWTH: Record<string, ServiceData> = {
             { q: "Can you guarantee first place on Google or a ChatGPT mention?", a: "No honest provider can guarantee rankings or AI mentions. We improve the factors you can control and report progress clearly every month." },
             { q: "How long does SEO take to work?", a: "Technical fixes can help within weeks. Competitive rankings usually build over three to six months or more, depending on your site and market." },
             { q: "Do you work on Shopify and WordPress sites?", a: "Yes. We work on Shopify, WordPress, Webflow and custom sites, and can make technical changes directly or brief your developer." },
-            { q: "How much do SEO, AEO and GEO services cost?", a: "Pricing is a custom monthly retainer or a one-off audit, based on site size and goals. Request a free quote to get a price." },
+            { q: "How much do SEO, AEO and GEO services cost?", a: "SEO is a custom quote, discussed per project based on site size and goals. Request a free quote to get a price." },
         ],
     },
     "performance-marketing": {

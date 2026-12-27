@@ -81,18 +81,7 @@ const ABOUT_FAQS = () => [
     { q: "How do I start working with MailStora?", a: "Request a free quote with your design or brief, or book a free consultation. You get a clear price and timeline within 24 hours." },
 ];
 
-// First two links of each menu group: the core services
-const SERVICES = [
-    ...SERVICE_GROUPS.map((g) => ({ title: g.title, links: g.links.slice(0, 3) })),
-    {
-        title: "Growth Marketing",
-        links: [
-            { label: "SEO, AEO & GEO", href: "/seo-aeo-geo-services/" },
-            { label: "Performance Marketing", href: "/performance-marketing/" },
-            { label: "Shopify Development", href: "/shopify-development/" },
-        ],
-    },
-];
+const SERVICES = SERVICE_GROUPS.map((g) => ({ title: g.title, links: g.links }));
 
 const check = (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">

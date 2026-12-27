@@ -15,6 +15,7 @@ import HomeContact from "../components/HomeContact";
 import PageDecor from "../components/PageDecor";
 import FounderBar from "../components/FounderBar";
 import { siteConfig } from "../../utils/siteConfig";
+import { EMAIL_SERVICES, KLAVIYO_SERVICES, OTHER_SERVICES } from "@/lib/serviceCatalog";
 import "./services.css";
 import HomeLink from "../components/HomeLink";
 
@@ -39,77 +40,46 @@ type Cluster = {
 };
 
 const CORE = [
-    { title: "Klaviyo Flows, Campaigns & Automation", text: "Recover abandoned carts, convert subscribers and grow repeat purchases with flows, segments and campaigns.", href: "/klaviyo-flow-setup/", cta: "View Klaviyo services" },
-    { title: "HTML Email Development", text: "Hand-coded, deliverability-safe templates so the offer and checkout link render in every inbox.", href: "/html-email-template-development/", cta: "View development" },
-    { title: "HTML Email Design", text: "Available when you need a layout from a brand guide or Figma file before the email is coded.", href: "/html-email-design/", cta: "View email design" },
+    ...KLAVIYO_SERVICES.map((s) => ({ title: s.label, text: s.desc, href: s.href, cta: "View service", group: "Klaviyo Management" })),
+    ...EMAIL_SERVICES.map((s) => ({ title: s.label, text: s.desc, href: s.href, cta: "View service", group: "Email Marketing" })),
 ];
 
 const CLUSTERS: Cluster[] = [
     {
-        id: "klaviyo-esp",
-        eyebrow: "Klaviyo",
-        title: "Klaviyo Flows, Campaigns and Templates",
-        text: "Klaviyo is the primary MailStora service: automation that recovers lost sales, segmented campaigns, and custom templates that stay editable and deliverable.",
+        id: "klaviyo-management",
+        eyebrow: "Klaviyo Management",
+        title: "Klaviyo Account, Flows, Audit, Forms and SMS",
+        text: "Klaviyo Management covers account setup, flow setup and optimisation, a 30+ point audit, sign-up forms and SMS campaigns.",
         hub: {
-            name: "Klaviyo Flow Setup",
+            name: "Flow Setup & Optimize",
             href: "/klaviyo-flow-setup/",
             price: "Custom quote",
             image: IMG + "service-klaviyo-automation-flows.webp",
             alt: "Klaviyo automation flow diagram",
-            points: ["Abandoned cart and checkout recovery", "Welcome, browse, post-purchase and win-back", "Smart triggers, filters and dynamic products"],
+            points: ["Welcome, cart, browse and post-purchase flows", "Account setup, audit and list migration", "Sign-up forms and SMS campaigns"],
         },
-        spokes: [
-            { name: "Klaviyo Campaigns & Segmentation", href: "/klaviyo-campaign-management/", text: "Targeted campaigns sent to engaged segments so launches and offers reach buyers ready to purchase." },
-            { name: "Custom Klaviyo HTML Templates", href: "/klaviyo-email-templates/", text: "Deliverability-safe templates with editable blocks and dynamic products for campaigns and flows." },
-            { name: "Mailchimp Email Templates", href: "/mailchimp-email-templates/", text: "Coded Mailchimp templates with editable regions and merge tags." },
-            { name: "HubSpot Email Templates", href: "/hubspot-email-templates/", text: "Drag-and-drop HubSpot templates with custom, reusable modules." },
-        ],
+        spokes: KLAVIYO_SERVICES.filter((s) => s.href !== "/klaviyo-flow-setup/").map((s) => ({ name: s.label, href: s.href, text: s.desc })),
     },
     {
-        id: "email-development",
-        eyebrow: "Email Development",
-        title: "HTML Email Template Development",
-        text: "Hand-coded, responsive HTML emails that keep the offer, product and checkout link visible in Gmail, Outlook and mobile apps.",
+        id: "email-marketing",
+        eyebrow: "Email Marketing",
+        title: "Email Design, Development, Deliverability, Campaigns and Automations",
+        text: "Email Marketing covers mobile-first design, hand-coded HTML, inbox placement, campaign sends and lifecycle automations.",
         hub: {
-            name: "Custom HTML Email Templates",
+            name: "Email Development",
             href: "/html-email-template-development/",
             price: "Custom quote",
             image: IMG + "service-html-email-templates.webp",
             alt: "Custom HTML email template on laptop and phone",
-            points: ["Table-based, hand-coded HTML", "Tested in 50+ email clients", "Editable blocks for your ESP"],
+            points: ["Mobile-first Figma email layouts", "Hand-coded HTML tested in 50+ clients", "SPF, DKIM, DMARC and campaign sends"],
         },
-        spokes: [
-            { name: "HTML Email Design", href: "/html-email-design/", text: "Need the layout designed first? Start from a brand guide or brief." },
-            { name: "Figma & PSD to HTML Email", href: "/figma-to-html-email/", text: "Figma, Photoshop, XD and Illustrator designs coded into pixel-perfect HTML email." },
-            { name: "Transactional Email Templates", href: "/transactional-email-templates/", text: "Order, shipping, password and account emails that are clear and on-brand." },
-            { name: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", text: "Broken emails tested in 50+ clients and repaired for Outlook and dark mode." },
-        ],
-    },
-    {
-        id: "email-design",
-        eyebrow: "Email Design",
-        title: "HTML Email Design",
-        text: "Available when a store needs a layout designed from a brand guide, Figma file or brief, then coded for the inbox.",
-        hub: {
-            name: "HTML Email Design",
-            href: "/html-email-design/",
-            price: "Custom quote",
-            image: IMG + "service-html-email-templates.webp",
-            alt: "Custom HTML email design on laptop and phone",
-            points: ["Design from a brand guide or brief", "Figma, PSD and XD files welcome", "Mobile, Outlook and dark mode planned in"],
-        },
-        spokes: [
-            { name: "Figma & PSD to HTML Email", href: "/figma-to-html-email/", text: "Figma, Photoshop, XD and Illustrator designs coded into pixel-perfect HTML email." },
-            { name: "HTML Email Template Development", href: "/html-email-template-development/", text: "Hand-coded, reusable templates ready for Klaviyo, Mailchimp, HubSpot and more." },
-            { name: "Newsletter Email Templates", href: "/newsletter-email-templates/", text: "Reusable, modular newsletter templates your team can fill in every week." },
-            { name: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", text: "Broken emails tested in 50+ clients and repaired for Outlook and dark mode." },
-        ],
+        spokes: EMAIL_SERVICES.filter((s) => s.href !== "/html-email-template-development/").map((s) => ({ name: s.label, href: s.href, text: s.desc })),
     },
     {
         id: "email-signatures",
-        eyebrow: "Email Signatures",
-        title: "HTML Email Signature Design",
-        text: "Clickable, on-brand signatures for individuals and whole teams, built for every email client.",
+        eyebrow: "Also available",
+        title: "Templates, Signatures and Supporting Email Work",
+        text: "Existing MailStora pages for Klaviyo templates, Figma conversion, Outlook fixes and signatures remain available.",
         hub: {
             name: "HTML Email Signatures",
             href: "/html-email-signature-design/",
@@ -119,6 +89,8 @@ const CLUSTERS: Cluster[] = [
             points: ["Clickable links and social icons", "Retina-sharp logos and photos", "Company-wide rollout support"],
         },
         spokes: [
+            { name: "Klaviyo HTML Templates", href: "/klaviyo-email-templates/", text: "Custom editable Klaviyo templates for campaigns and flows." },
+            { name: "Figma & PSD to HTML Email", href: "/figma-to-html-email/", text: "Figma, Photoshop, XD and Illustrator designs coded into HTML email." },
             { name: "Gmail Email Signatures", href: "/gmail-email-signature/", text: "HTML signatures for Gmail and Google Workspace, with install guide." },
             { name: "Outlook Email Signatures", href: "/outlook-email-signature/", text: "Signatures for new and classic Outlook, Microsoft 365 and Outlook mobile." },
         ],
@@ -126,16 +98,16 @@ const CLUSTERS: Cluster[] = [
 ];
 
 const MORE: Spoke[] = [
+    ...OTHER_SERVICES.map((s) => ({ name: s.label, href: s.href, text: `${s.desc}. Custom quote.` })),
     { name: "White-Label Email Development", href: "/white-label-email-development/", text: "HTML email production for agencies, delivered under your brand." },
-    { name: "Shopify Store Development", href: "/shopify-development/", text: "Theme customisation, speed work and Klaviyo integration for Shopify stores." },
-    { name: "Social Media Management", href: "/social-media-management/", text: "Branded posts, captions and scheduling aligned with your email campaigns." },
-    { name: "SEO, AEO and GEO", href: "/seo-aeo-geo-services/", text: "Technical and on-page SEO plus answer engine and AI search optimisation." },
     { name: "Performance Marketing", href: "/performance-marketing/", text: "Meta, TikTok, Google and ChatGPT ads with tracking and email follow-up." },
+    { name: "Mailchimp Email Templates", href: "/mailchimp-email-templates/", text: "Coded Mailchimp templates with editable regions and merge tags." },
+    { name: "HubSpot Email Templates", href: "/hubspot-email-templates/", text: "Drag-and-drop HubSpot templates with custom, reusable modules." },
 ];
 
 const FAQS = () => [
-    { q: "What services does MailStora offer?", a: "MailStora's primary service is Klaviyo: flow setup, campaigns, list segmentation and custom Klaviyo HTML templates that help ecommerce brands recover sales and grow repeat revenue. HTML email development, email design, Figma to HTML, Outlook fixes, signatures and white-label work are also available." },
-    { q: "How much do MailStora services cost?", a: `Every MailStora service is a custom quote. Pricing is discussed per project after a free consultation, including HTML email templates, signatures, Klaviyo flows, campaigns, Shopify and social media work.` },
+    { q: "What services does MailStora offer?", a: "MailStora offers Klaviyo Management (account setup, flow setup and optimisation, account audit, sign-up forms and SMS campaigns) and Email Marketing (email design, development, deliverability, campaigns and automations). Other services include Shopify store development, social media management and SEO." },
+    { q: "How much do MailStora services cost?", a: `Every MailStora service is a custom quote. Pricing is discussed per project after a free consultation, including Klaviyo, email marketing, Shopify, social media and SEO work.` },
     { q: "How fast can you deliver?", a: `Most email templates and signatures are delivered in ${stats.turnaround}. Klaviyo flow setups and multi-email projects usually take 3 to 5 days.` },
     { q: "Which service do I need?", a: "If you sell online and use Klaviyo, start with flows, campaigns or custom Klaviyo templates. Those recover abandoned carts, convert subscribers and bring past buyers back. Choose HTML email development or design when you need a coded template or a new layout. If you are not sure, book a free consultation." },
     { q: "Do you work with agencies?", a: "Yes. MailStora builds email templates, signatures and Klaviyo setups for marketing agencies, including under white label with no MailStora branding." },
@@ -219,11 +191,11 @@ export default async function ServicesPage() {
                         <div className="sv-hero-inner">
                             <p className="sv-hero-eyebrow">MailStora Services</p>
                             <h1 id="sv-title">
-                                Klaviyo Flows, Campaigns <span>and Ecommerce Email Revenue</span>
+                                Klaviyo Management <span>and Email Marketing Services</span>
                             </h1>
                             <p className="sv-hero-lead">
-                                Klaviyo automation, segmented campaigns and custom templates that recover abandoned carts, convert subscribers
-                                and grow repeat purchases. HTML email development and design stay available when you need them.
+                                Ten core services across Klaviyo Management and Email Marketing, plus Shopify store development,
+                                social media management and SEO. Every project is a custom quote.
                             </p>
                             <div className="sv-hero-actions">
                                 <Link href="/quote/" className="home-btn-primary">Get a Free Quote {arrow}</Link>
@@ -240,7 +212,7 @@ export default async function ServicesPage() {
                             {CLUSTERS.map((c) => (
                                 <a key={c.id} href={`#${c.id}`}>{c.eyebrow}</a>
                             ))}
-                            <a href="#more-services">More Services</a>
+                            <a href="#more-services">Other Services</a>
                         </nav>
                     </div>
                 </section>
@@ -251,14 +223,14 @@ export default async function ServicesPage() {
                     <div className="container">
                         <header className="sv-cluster-head">
                             <p className="home-eyebrow">Core services</p>
-                            <h2 id="sv-core-title" className="hs-title hs-title--left">Klaviyo first, <span>then email development and design</span></h2>
-                            <p className="hs-subtitle hs-subtitle--left">Klaviyo flows, campaigns and templates lead the work. HTML email development and design support that revenue system.</p>
+                            <h2 id="sv-core-title" className="hs-title hs-title--left">Klaviyo Management <span>and Email Marketing</span></h2>
+                            <p className="hs-subtitle hs-subtitle--left">Five Klaviyo services and five email marketing services, each with a dedicated page and a custom quote.</p>
                         </header>
-                        <ul className="sv-core-grid">
+                        <ul className="sv-core-grid sv-core-grid--ten">
                             {CORE.map((item) => (
-                                <li key={item.title}>
+                                <li key={item.href}>
                                     <Link href={item.href} className="sv-core-card">
-                                        <p className="sv-hub-tag">{item.title.startsWith("Klaviyo") ? "Primary service" : "Also available"}</p>
+                                        <p className="sv-hub-tag">{item.group}</p>
                                         <h3>{item.title}</h3>
                                         <p>{item.text}</p>
                                         <span className="sv-spoke-more">{item.cta} {arrow}</span>
@@ -271,7 +243,7 @@ export default async function ServicesPage() {
 
                 {/* ── Clusters ── */}
                 {CLUSTERS.map((c, ci) => (
-                    <section key={c.id} id={c.id} className={`sv-cluster${ci % 2 ? " sv-cluster--alt" : ""}${c.id === "klaviyo-esp" ? " sv-cluster--klaviyo" : ""}`} aria-labelledby={`${c.id}-title`}>
+                    <section key={c.id} id={c.id} className={`sv-cluster${ci % 2 ? " sv-cluster--alt" : ""}${c.id === "klaviyo-management" ? " sv-cluster--klaviyo" : ""}`} aria-labelledby={`${c.id}-title`}>
                         <div className="container">
                             <header className="sv-cluster-head">
                                 <p className="home-eyebrow">{c.eyebrow}</p>
@@ -317,8 +289,8 @@ export default async function ServicesPage() {
                 <section id="more-services" className="sv-more" aria-labelledby="sv-more-title">
                     <div className="container">
                         <header className="hs-header">
-                            <p className="home-eyebrow">More Services</p>
-                            <h2 id="sv-more-title" className="hs-title">For Agencies and <span>Ecommerce Brands</span></h2>
+                            <p className="home-eyebrow">Other Services</p>
+                            <h2 id="sv-more-title" className="hs-title">Shopify, Social Media, <span>SEO and More</span></h2>
                         </header>
                         <ul className="sv-more-grid">
                             {MORE.map((s) => (
