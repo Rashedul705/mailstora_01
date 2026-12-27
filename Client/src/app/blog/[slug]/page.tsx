@@ -14,20 +14,20 @@ import { autoLink, topicsIn } from "@/lib/topics";
 import { SOCIALS } from "../../components/Footer";
 import "./post.css";
 import HomeLink from "../../components/HomeLink";
+import { fetchAllBlogPosts, fetchBlogPost } from "@/lib/blogPosts";
+import { AEO_GUIDE_SLUGS } from "@/lib/aeoGuides";
 
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/blog?limit=200`, { next: { revalidate: 3600 } });
-        const posts: { slug?: string }[] = res.ok ? (await res.json()).posts || [] : [];
-        return posts.filter((p) => p.slug).map((p) => ({ slug: p.slug as string }));
+        const posts = await fetchAllBlogPosts();
+        return posts.filter((p) => p.slug).map((p) => ({ slug: p.slug }));
     } catch {
         return [];
     }
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 const IMG = "/images/media/cropped/";
 
 type Post = {
@@ -47,22 +47,16 @@ type Post = {
 };
 
 async function getPost(slug: string): Promise<Post | null> {
-    try {
-        const res = await fetch(`${API_BASE}/api/blog/${slug}`, { next: { revalidate: 3600 } });
-        return res.ok ? res.json() : null;
-    } catch {
-        return null;
-    }
+    const post = await fetchBlogPost(slug);
+    return post?.content ? (post as Post) : null;
 }
 
 // Related posts: shared tags count most, then same category, then newest
 async function getRelated(post: Post): Promise<Post[]> {
     try {
-        const res = await fetch(`${API_BASE}/api/blog?limit=50`, { next: { revalidate: 3600 } });
-        if (!res.ok) return [];
-        const data = await res.json();
+        const posts = await fetchAllBlogPosts();
         const tags = new Set((post.tags || []).map((t) => t.toLowerCase()));
-        return (data.posts as Post[])
+        return (posts as Post[])
             .filter((p) => p.slug !== post.slug)
             .map((p) => ({ p, score: (p.tags || []).filter((t) => tags.has(t.toLowerCase())).length * 2 + (p.category === post.category ? 1 : 0) }))
             .sort((a, b) => b.score - a.score)
@@ -131,6 +125,12 @@ const SIDEBAR_SERVICES = [
     { label: "Email Campaigns", href: "/klaviyo-campaign-management/", img: IMG + "service-klaviyo-mailchimp-campaigns.webp" },
     { label: "HTML Email Signatures", href: "/html-email-signature-design/", img: IMG + "service-html-email-signatures.webp" },
     { label: "Email Testing & Outlook Fixes", href: "/outlook-email-rendering-fix/", img: IMG + "service-email-testing-outlook-fixes.webp" },
+    { label: "Klaviyo Account Setup", href: "/klaviyo-account-setup/", img: IMG + "service-klaviyo-automation-flows.webp" },
+    { label: "Klaviyo Account Audit", href: "/klaviyo-account-audit/", img: IMG + "service-klaviyo-automation-flows.webp" },
+    { label: "Sign-Up Forms", href: "/klaviyo-signup-forms/", img: IMG + "service-klaviyo-automation-flows.webp" },
+    { label: "SMS Campaigns", href: "/klaviyo-sms-campaigns/", img: IMG + "service-klaviyo-mailchimp-campaigns.webp" },
+    { label: "Email Deliverability", href: "/email-deliverability/", img: IMG + "service-email-testing-outlook-fixes.webp" },
+    { label: "Email Automations", href: "/email-automations/", img: IMG + "service-klaviyo-automation-flows.webp" },
 ];
 
 const arrow = (
@@ -171,7 +171,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
+        "@type": AEO_GUIDE_SLUGS.includes(post.slug) ? ["Article", "BlogPosting"] : "BlogPosting",
         headline: post.title,
         description: post.metaDescription || post.excerpt,
         image: post.coverImage ? (post.coverImage.startsWith("/") ? `https://mailstora.com${post.coverImage}` : post.coverImage) : undefined,
@@ -272,6 +272,10 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
                         {post.excerpt && <p className="bp-lead">{post.excerpt}</p>}
                         <div className="bp-content" dangerouslySetInnerHTML={{ __html: html }} />
                         <HomeLink inline path={`/blog/${slug}/`} />
+
+                        <nav className="bp-topics" aria-label="Related MailStora services">
+                            <p><strong>Related services:</strong> <Link href="/klaviyo-account-setup/">Klaviyo account setup</Link>, <Link href="/klaviyo-account-audit/">Klaviyo account audit</Link>, <Link href="/klaviyo-signup-forms/">sign-up forms</Link>, <Link href="/klaviyo-sms-campaigns/">SMS campaigns</Link>, <Link href="/email-deliverability/">email deliverability</Link> and <Link href="/email-automations/">email automations</Link>.</p>
+                        </nav>
 
                         {topics.length > 0 && (
                             <nav className="bp-topics" aria-label="Services covered in this article">

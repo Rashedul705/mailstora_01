@@ -3,13 +3,14 @@ import { canonicalPortfolioSlug } from '@/lib/portfolioSlug';
 import { isHiddenConceptItem, PUBLIC_CLIENT_PROJECTS, withKlaviyoPortfolio } from '@/lib/publicPortfolio';
 import { hostedSrc } from '@/lib/hostedImages';
 import { siteConfig } from '../utils/siteConfig';
+import { fetchAllBlogPosts } from '@/lib/blogPosts';
 
 // Refresh the sitemap at most every hour
 export const revalidate = 3600;
 
 // Date the static pages last changed. Update it (or set SITE_UPDATED) when you edit page content,
 // so search engines see an honest "last modified" instead of "changed on every visit".
-const SITE_UPDATED = new Date(process.env.SITE_UPDATED || '2026-09-27');
+const SITE_UPDATED = new Date(process.env.SITE_UPDATED || '2026-12-27');
 
 const IMG = '/images/media/cropped/';
 type Entry = MetadataRoute.Sitemap[number];
@@ -81,10 +82,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   };
 
-  const [portfolio, cases, blog, hiddenRaw] = await Promise.all([
+  const [portfolio, cases, blogPosts, hiddenRaw] = await Promise.all([
     getJSON('/api/portfolio?limit=200'),
     getJSON('/api/case-studies'),
-    getJSON('/api/blog?limit=200'),
+    fetchAllBlogPosts(),
     getJSON('/api/seo/noindex'),
   ]);
 
@@ -120,7 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  for (const post of blog?.posts || []) {
+  for (const post of blogPosts) {
     routes.push({
       url: `${base}/blog/${post.slug}/`,
       lastModified: new Date(post.updatedAt || post.publishedAt || SITE_UPDATED),
@@ -129,6 +130,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(post.coverImage ? { images: [abs(post.coverImage) as string] } : {}),
     });
   }
+
+  routes.push(page('/rss.xml', 0.4, 'weekly'));
+  routes.push(page('/llms-full.txt', 0.4, 'weekly'));
 
   // Leave out pages set to noindex in Admin › SEO
   const hidden: string[] = Array.isArray(hiddenRaw) ? hiddenRaw : [];

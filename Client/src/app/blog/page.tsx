@@ -9,6 +9,7 @@ import PageDecor from '../components/PageDecor';
 import MidCTA from '../components/MidCTA';
 import HomeContact from '../components/HomeContact';
 import HomeLink from "../components/HomeLink";
+import { fetchAllBlogPosts } from "@/lib/blogPosts";
 
 const baseMetadata = (): Metadata => pageMeta("/blog/");
 
@@ -17,24 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 async function getBlogData() {
-    const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
-    
-    try {
-        const [postsRes, popularRes] = await Promise.all([
-            fetch(`${API_BASE}/api/blog?page=1`, { next: { revalidate: 3600 } }).catch(() => null),
-            fetch(`${API_BASE}/api/blog?sort=popular`, { next: { revalidate: 3600 } }).catch(() => null)
-        ]);
-
-        return {
-            postsData: postsRes && postsRes.ok ? await postsRes.json() : { posts: [], total: 0, totalPages: 1 },
-            popularData: popularRes && popularRes.ok ? await popularRes.json() : { posts: [] }
-        };
-    } catch (e) {
-        return {
-            postsData: { posts: [], total: 0, totalPages: 1 },
-            popularData: { posts: [] }
-        };
-    }
+    const posts = await fetchAllBlogPosts();
+    const popular = [...posts].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 4);
+    return {
+        postsData: { posts, total: posts.length, totalPages: 1 },
+        popularData: { posts: popular },
+    };
 }
 
 export default async function BlogHome() {
@@ -49,7 +38,7 @@ export default async function BlogHome() {
         url: "https://mailstora.com/blog/",
         inLanguage: "en",
         publisher: { "@id": "https://mailstora.com/#mailstora" },
-        blogPost: posts.slice(0, 20).map((p) => ({
+        blogPost: posts.map((p) => ({
             "@type": "BlogPosting",
             headline: p.title,
             url: `https://mailstora.com/blog/${p.slug}/`,
@@ -63,12 +52,20 @@ export default async function BlogHome() {
             <Navbar />
             <main id="main-content" className="main">
             <PageDecor />
-            <BlogClient 
-                initialPosts={postsData.posts} 
-                initialTotal={postsData.total} 
-                initialTotalPages={postsData.totalPages} 
-                initialPopular={popularData.posts.slice(0, 4)} 
+            <BlogClient
+                initialPosts={postsData.posts}
+                initialTotal={postsData.total}
+                initialTotalPages={1}
+                initialPopular={popularData.posts.slice(0, 4)}
             />
+            <nav className="container" aria-label="All blog guides" style={{ padding: "0 0 2rem" }}>
+                <h2>All guides</h2>
+                <ul>
+                    {posts.map((p) => (
+                        <li key={p.slug}><a href={`/blog/${p.slug}/`}>{p.title}</a></li>
+                    ))}
+                </ul>
+            </nav>
             <HomeLink path="/blog/" />
             <MidCTA
                 eyebrow="Need help with your emails?"

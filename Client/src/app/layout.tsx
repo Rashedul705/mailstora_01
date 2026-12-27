@@ -75,6 +75,7 @@ export default async function RootLayout({
       <head>
         <SiteSchema />
         <link rel="describedby" href="https://mailstora.com/llms.txt" />
+        <link rel="alternate" type="application/rss+xml" title="MailStora Blog RSS" href="https://mailstora.com/rss.xml" />
       </head>
       <body className={inter.variable} suppressHydrationWarning>
         <a className="skip-link" href="#main-content">Skip to content</a>

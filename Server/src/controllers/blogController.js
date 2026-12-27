@@ -3,8 +3,9 @@ const Subscriber = require('../models/Subscriber');
 
 exports.getPublishedPosts = async (req, res) => {
   try {
-    const { category, tag, page = 1, sort = 'latest', q } = req.query;
-    const limit = 9;
+    const { category, tag, page = 1, sort = 'latest', q, limit: rawLimit } = req.query;
+    const parsedLimit = parseInt(rawLimit, 10);
+    const limit = Number.isFinite(parsedLimit) ? Math.min(Math.max(parsedLimit, 1), 200) : 9;
     const skip = (parseInt(page) - 1) * limit;
 
     let query = { status: 'published' };

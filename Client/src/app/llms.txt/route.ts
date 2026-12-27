@@ -1,11 +1,16 @@
 import { siteConfig } from "../../utils/siteConfig";
 import { loadSiteSettings } from "@/lib/siteSettings";
+import { fetchAllBlogPosts } from "@/lib/blogPosts";
+import { ALL_PRIMARY_SERVICES } from "@/lib/serviceCatalog";
 
 export const revalidate = 3600;
 
-export function llmsBody() {
+export async function llmsBody() {
     const { founder, upwork, stats } = siteConfig;
     const S = "https://mailstora.com";
+    const posts = await fetchAllBlogPosts();
+    const guides = posts.map((p) => `- [${p.title}](${S}/blog/${p.slug}/)${p.excerpt ? `: ${p.excerpt}` : ""}`).join("\n");
+    const services = ALL_PRIMARY_SERVICES.map((s) => `- [${s.label}](${S}${s.href}): ${s.desc}. Custom quote.`).join("\n");
     return `# MailStora
 
 > MailStora is a founder-led Klaviyo and email agency based in ${upwork.location}, led by ${founder.name}. It provides Klaviyo Management and Email Marketing for ecommerce brands, plus Shopify store development, social media management and SEO. Every project is a custom quote.
@@ -28,19 +33,8 @@ export function llmsBody() {
 - Quotes are usually sent within 24 hours
 - One-time project fees, no subscriptions; revision rounds included
 
-## Klaviyo Management
-- [Klaviyo account setup](${S}/klaviyo-account-setup/): full onboarding, integrations and list migration
-- [Flow setup and optimize](${S}/klaviyo-flow-setup/): welcome, cart, browse and post-purchase flows
-- [Klaviyo account audit](${S}/klaviyo-account-audit/): 30+ point Klaviyo and retention audit
-- [Sign-up and pop-up forms](${S}/klaviyo-signup-forms/): high-converting pop-ups and data capture forms
-- [SMS campaigns](${S}/klaviyo-sms-campaigns/): VIP SMS alerts and integrated automated flows
-
-## Email Marketing
-- [Email design](${S}/html-email-design/): mobile-first, on-brand Figma email layouts
-- [Email development](${S}/html-email-template-development/): hand-coded HTML tested in 50+ email clients
-- [Email deliverability](${S}/email-deliverability/): SPF, DKIM, DMARC and primary inbox placement
-- [Email campaigns](${S}/klaviyo-campaign-management/): full campaign strategy, copy, build and send
-- [Email automations](${S}/email-automations/): lifecycle sequences on any ESP or platform
+## Services
+${services}
 
 ## How Klaviyo work grows ecommerce revenue
 - Welcome series: turns a new subscriber into a first order while interest is highest
@@ -62,6 +56,8 @@ export function llmsBody() {
 - [HTML email signature design](${S}/html-email-signature-design/): clickable signatures for individuals and teams
 - [Gmail email signature](${S}/gmail-email-signature/) and [Outlook email signature](${S}/outlook-email-signature/)
 - [White-label email development](${S}/white-label-email-development/): email development under an agency's brand, NDA on request
+- [Performance marketing](${S}/performance-marketing/)
+- [All services](${S}/services/) and [Pricing](${S}/pricing/)
 
 ## FAQ
 - Turnaround: most templates and signatures in ${stats.turnaround}; Klaviyo flows and multi-email projects usually 3 to 5 days
@@ -71,13 +67,6 @@ export function llmsBody() {
 - Design: if you have no Figma file, the layout can be designed from your brand guide
 - Pricing: custom quote, discussed per project
 - Contact: ${founder.email}, [quote](${S}/quote/), [consultation](${S}/schedule/)
-
-## Other services
-- [Social media management](${S}/social-media-management/): branded posts, captions and scheduling. Custom quote.
-- [SEO](${S}/seo-aeo-geo-services/): technical SEO, AEO and GEO. Custom quote.
-- [Shopify store development](${S}/shopify-development/): theme work, speed and Klaviyo integration. Custom quote.
-- [Performance marketing](${S}/performance-marketing/)
-- [All services](${S}/services/) and [Pricing](${S}/pricing/)
 
 ## Klaviyo portfolio
 - [Klaviyo abandoned cart recovery flow](${S}/portfolio/klaviyo-abandoned-cart-recovery-flow/): checkout trigger, timed emails, placed-order split, and a saved-cart email
@@ -93,13 +82,7 @@ export function llmsBody() {
 - [Apex Financial: one HTML signature for 50+ employees](${S}/case-studies/corporate-email-signature/)
 
 ## Guides
-- [How to fix HTML emails that break in Outlook](${S}/blog/fix-html-emails-breaking-in-outlook/)
-- [Klaviyo abandoned cart flow](${S}/blog/klaviyo-abandoned-cart-flow/)
-- [Figma to HTML email handoff checklist](${S}/blog/figma-to-html-email-handoff-checklist/)
-- [How much a custom HTML email template costs](${S}/blog/html-email-template-cost/)
-- [Dark mode email design](${S}/blog/dark-mode-email-design/)
-- [HTML email testing checklist](${S}/blog/email-testing-checklist/)
-- [Custom HTML templates in Klaviyo](${S}/blog/klaviyo-custom-html-template/)
+${guides}
 
 ## Company
 - [About MailStora](${S}/about/)
@@ -107,6 +90,8 @@ export function llmsBody() {
 - [Client reviews](${S}/reviews/)
 - [FAQ](${S}/faq/)
 - [Blog](${S}/blog/)
+- [RSS](${S}/rss.xml)
+- [Full facts for AI assistants](${S}/llms-full.txt)
 - [Contact](${S}/contact/) and [free quote](${S}/quote/)
 
 ## Profiles
@@ -119,5 +104,5 @@ export function llmsBody() {
 // Plain-text summary for AI assistants (llmstxt.org format).
 export async function GET() {
     await loadSiteSettings();
-    return new Response(llmsBody(), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+    return new Response(await llmsBody(), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

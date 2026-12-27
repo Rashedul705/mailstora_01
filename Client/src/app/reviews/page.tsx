@@ -61,19 +61,23 @@ export default async function ReviewsPage() {
         .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
     const [featured, ...rest] = reviews;
 
+    // SiteSchema already publishes one Organization aggregateRating for #mailstora.
+    // Repeating that rating here made Google see two aggregate ratings on the same reviewed item.
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": ["Organization", "ProfessionalService"],
-        "@id": "https://mailstora.com/#mailstora",
-        name: "MailStora",
-        url: "https://mailstora.com/",
-        aggregateRating: { "@type": "AggregateRating", ratingValue: upwork.rating, reviewCount: REVIEW_COUNT, bestRating: "5" },
-        review: reviews.slice(0, 10).map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.name },
-            reviewRating: { "@type": "Rating", ratingValue: r.rating ?? 5, bestRating: 5 },
-            reviewBody: r.text,
-            ...(r.createdAt ? { datePublished: r.createdAt.slice(0, 10) } : {}),
+        "@type": "ItemList",
+        name: "MailStora client reviews",
+        itemListElement: reviews.slice(0, 10).map((r, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+                "@type": "Review",
+                itemReviewed: { "@id": "https://mailstora.com/#mailstora" },
+                author: { "@type": "Person", name: r.name },
+                reviewRating: { "@type": "Rating", ratingValue: r.rating ?? 5, bestRating: 5 },
+                reviewBody: r.text,
+                ...(r.createdAt ? { datePublished: r.createdAt.slice(0, 10) } : {}),
+            },
         })),
     };
 

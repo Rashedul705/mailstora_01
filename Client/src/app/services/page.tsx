@@ -224,7 +224,7 @@ export default async function ServicesPage() {
                         <header className="sv-cluster-head">
                             <p className="home-eyebrow">Core services</p>
                             <h2 id="sv-core-title" className="hs-title hs-title--left">Klaviyo Management <span>and Email Marketing</span></h2>
-                            <p className="hs-subtitle hs-subtitle--left">Five Klaviyo services and five email marketing services, each with a dedicated page and a custom quote.</p>
+                            <p className="hs-subtitle hs-subtitle--left">Five Klaviyo services and five email marketing services, each with a dedicated page and a custom quote. New accounts usually start with <a href="/klaviyo-account-setup/">Klaviyo account setup</a> and a <a href="/klaviyo-account-audit/">Klaviyo account audit</a>. List growth uses <a href="/klaviyo-signup-forms/">sign-up forms</a> and <a href="/klaviyo-sms-campaigns/">SMS campaigns</a>. Inbox placement is covered by <a href="/email-deliverability/">email deliverability</a>, and lifecycle work outside a single campaign sits under <a href="/email-automations/">email automations</a>.</p>
                         </header>
                         <ul className="sv-core-grid sv-core-grid--ten">
                             {CORE.map((item) => (

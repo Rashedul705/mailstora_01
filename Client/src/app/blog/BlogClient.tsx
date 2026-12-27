@@ -21,26 +21,17 @@ export default function BlogClient({ initialPosts, initialTotal, initialTotalPag
             setIsFirstRender(false);
             return;
         }
-        const fetchPosts = async () => {
-            try {
-                const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
-                let url = `${API_BASE}/api/blog?page=${page}`;
-                if (activeCategory && activeCategory !== "All Posts") url += `&category=${encodeURIComponent(activeCategory)}`;
-                if (searchQuery) url += `&q=${encodeURIComponent(searchQuery)}`;
-                
-                const res = await fetch(url);
-                if (res.ok) {
-                    const data = await res.json();
-                    setPosts(data.posts);
-                    setTotal(data.total);
-                    setTotalPages(data.totalPages);
-                }
-            } catch (error) {
-                console.error('Failed to fetch posts', error);
-            }
-        };
-        fetchPosts();
-    }, [page, activeCategory, searchQuery]);
+        const query = searchQuery.trim().toLowerCase();
+        const filtered = (initialPosts || []).filter((post: { title?: string; excerpt?: string; category?: string; tags?: string[] }) => {
+            const categoryOk = !activeCategory || activeCategory === "All Posts" || post.category === activeCategory;
+            const haystack = `${post.title || ""} ${post.excerpt || ""} ${(post.tags || []).join(" ")}`.toLowerCase();
+            return categoryOk && (!query || haystack.includes(query));
+        });
+        setPosts(filtered);
+        setTotal(filtered.length);
+        setTotalPages(1);
+        setPage(1);
+    }, [page, activeCategory, searchQuery, initialPosts]);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
