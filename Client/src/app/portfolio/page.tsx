@@ -14,7 +14,7 @@ import PortfolioClient from "./PortfolioClient";
 import { getCaseStudies } from "../case-studies/data";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { mergeConceptFirst } from "@/lib/conceptPortfolio";
-import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems } from "@/lib/publicPortfolio";
+import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
@@ -72,10 +72,10 @@ function present(p: ProjectLink): ProjectLink {
 
 export default async function PortfolioPage() {
     const data = await getPortfolioData();
-    const featured = publicPortfolioItems((Array.isArray(data.featured) ? data.featured : []).map(present));
-    const apiAll = publicPortfolioItems((data.all.length ? data.all : PUBLIC_CLIENT_PROJECTS).map(present));
+    const featured = publicPortfolioItems(withKlaviyoPortfolio((Array.isArray(data.featured) ? data.featured : []).map(present)));
+    const apiAll = publicPortfolioItems(withKlaviyoPortfolio((data.all.length ? data.all : PUBLIC_CLIENT_PROJECTS).map(present)));
     const all = mergeConceptFirst(apiAll);
-    const sourceItems = publicPortfolioItems((data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : PUBLIC_CLIENT_PROJECTS).map(present));
+    const sourceItems = publicPortfolioItems(withKlaviyoPortfolio((data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : PUBLIC_CLIENT_PROJECTS).map(present)));
     const itemsData = { ...data.itemsData, items: mergeConceptFirst(sourceItems) };
     const stats = {
         ...data.stats,

@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { canonicalPortfolioSlug } from '@/lib/portfolioSlug';
-import { isHiddenConceptItem, PUBLIC_CLIENT_PROJECTS } from '@/lib/publicPortfolio';
+import { isHiddenConceptItem, PUBLIC_CLIENT_PROJECTS, withKlaviyoPortfolio } from '@/lib/publicPortfolio';
 import { hostedSrc } from '@/lib/hostedImages';
 import { siteConfig } from '../utils/siteConfig';
 
@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const seenPortfolio = new Set<string>();
-  const portfolioItems = (portfolio?.items && portfolio.items.length ? portfolio.items : PUBLIC_CLIENT_PROJECTS) as { slug: string; clientName?: string; concept?: boolean; tags?: string[]; coverImage?: string; updatedAt?: string }[];
+  const portfolioItems = withKlaviyoPortfolio(portfolio?.items && portfolio.items.length ? portfolio.items : PUBLIC_CLIENT_PROJECTS) as { slug: string; clientName?: string; concept?: boolean; tags?: string[]; coverImage?: string; updatedAt?: string }[];
 
   for (const item of portfolioItems) {
     if (isHiddenConceptItem(item)) continue;

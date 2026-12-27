@@ -7,7 +7,7 @@ import Breadcrumb from "../Breadcrumb";
 import { SERVICE_KEYWORDS } from "./seoMeta";
 import { postsForTopic } from "@/lib/topics";
 import { workForTopic, type WorkItem } from "@/lib/portfolioTopics";
-import { publicPortfolioItems } from "@/lib/publicPortfolio";
+import { publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import RecentWork from "../RecentWork";
 import HomeReviews from "../HomeReviews";
 import PricingOverview from "../PricingOverview";
@@ -137,7 +137,7 @@ export default async function ServicePage({ slug }: { slug: string }) {
     };
 
     const related = s.related.map((r) => ({ slug: r, ...SERVICES[r] })).filter((r) => r.name);
-    const recentItems = publicPortfolioItems((Array.isArray(portfolio?.items) ? portfolio.items : []) as (WorkItem & { _id?: string; coverImage?: string })[]).map((item) => ({
+    const recentItems = publicPortfolioItems(withKlaviyoPortfolio((Array.isArray(portfolio?.items) ? portfolio.items : []) as (WorkItem & { _id?: string; coverImage?: string })[])).map((item) => ({
         ...item,
         coverImage: hostedSrc(item.coverImage) || item.coverImage,
     }));
