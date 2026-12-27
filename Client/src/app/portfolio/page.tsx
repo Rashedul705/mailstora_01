@@ -22,7 +22,18 @@ import HomeLink from "../components/HomeLink";
 const baseMetadata = (): Metadata => pageMeta("/portfolio/");
 
 export async function generateMetadata(): Promise<Metadata> {
-    return withSeo(baseMetadata());
+    const meta = await withSeo(baseMetadata());
+    // Admin SEO still stores the old template-only title; keep the public portfolio title aligned with Klaviyo work.
+    return {
+        ...meta,
+        title: "Klaviyo Flows, Campaigns & Email Portfolio | MailStora",
+        description: "MailStora portfolio of Klaviyo flows, campaigns, automation and HTML email work for ecommerce brands, tested in Gmail, Outlook and Apple Mail.",
+        openGraph: {
+            ...(meta.openGraph || {}),
+            title: "Klaviyo Flows, Campaigns & Email Portfolio | MailStora",
+            description: "MailStora portfolio of Klaviyo flows, campaigns, automation and HTML email work for ecommerce brands, tested in Gmail, Outlook and Apple Mail.",
+        },
+    };
 }
 
 type ProjectLink = { slug: string; title: string; type?: string; esp?: string; clientName?: string; industry?: string; coverImage?: string; shortDescription?: string; results?: { customMetric?: string; openRate?: string; clickRate?: string; deliveryTime?: string }; caseStudy?: { enabled?: boolean; headline?: string; summary?: string; results?: string } };
@@ -95,8 +106,8 @@ export default async function PortfolioPage() {
                 <PageDecor />
                 <PageHero
                     eyebrow="Our Portfolio"
-                    title={<>Client emails and <span>Klaviyo work</span></>}
-                    lead="Hand-coded campaign, flow and transactional emails for real brands. Every piece is built to render in Gmail, Outlook and Apple Mail."
+                    title={<>Klaviyo flows, campaigns and <span>HTML email work</span></>}
+                    lead="Klaviyo flows, campaigns, automation and hand-coded HTML emails for ecommerce brands. Every piece is built to render in Gmail, Outlook and Apple Mail."
                     crumbs={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }]}
                 >
                     <ul className="ph-trust">

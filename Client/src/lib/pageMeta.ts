@@ -27,9 +27,9 @@ const SPECS = (): Record<string, Spec> => {
             keywords: ["HTML email template pricing", "email template cost", "email signature price", "Klaviyo setup cost", "email development pricing"],
         },
         "/portfolio/": {
-            title: "HTML Email Template Portfolio & Examples | MailStora",
-            description: "HTML email template portfolio: newsletters, ecommerce, transactional emails and signatures built for Klaviyo, Mailchimp and HubSpot. Tested in 50+ inboxes.",
-            keywords: ["HTML email template portfolio", "email template examples", "Klaviyo email examples", "email signature examples", "newsletter template examples"],
+            title: "Klaviyo Flows, Campaigns & Email Portfolio | MailStora",
+            description: "MailStora portfolio of Klaviyo flows, campaigns, automation and HTML email work for ecommerce brands, tested in Gmail, Outlook and Apple Mail.",
+            keywords: ["Klaviyo portfolio", "Klaviyo flow examples", "Klaviyo campaign examples", "HTML email portfolio", "email automation examples"],
         },
         "/blog/": {
             title: "HTML Email & Klaviyo Blog: Guides and Tips | MailStora",

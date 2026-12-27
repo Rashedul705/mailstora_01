@@ -28,6 +28,17 @@ This project is structured as a Monorepo with a **Next.js Client** and an **Expr
 3. Add the following **Environment Variable** in Netlify's Site Settings:
    - `NEXT_PUBLIC_API_URL`: The URL of your deployed backend (e.g., `https://mailstora-server.onrender.com`)
 
+## IndexNow after a deploy
+Bing and other IndexNow partners can be told about new or updated URLs after a deploy:
+
+1. Confirm the key file is live at `https://mailstora.com/0595cdf30114699ca8b6e3fc3a09ac6c.txt`.
+2. From the `Client` folder, ping the changed URLs:
+   `node scripts/indexnow-ping.mjs https://mailstora.com/blog/klaviyo-flows-shopify-ecommerce-setup/`
+3. Or ping every URL in the live sitemap:
+   `node scripts/indexnow-ping.mjs --sitemap`
+
+Google does not use IndexNow. Submit important URLs in Google Search Console.
+
 ## 3. Connecting the Two
 - Make sure `FRONTEND_URL` on the backend matches your Netlify domain.
 - Make sure `NEXT_PUBLIC_API_URL` on the frontend matches your Render domain.

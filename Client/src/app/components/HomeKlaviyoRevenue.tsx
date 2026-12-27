@@ -45,6 +45,9 @@ export default function HomeKlaviyoRevenue() {
                     </h2>
                     <p className="hs-subtitle">
                         MailStora builds the Klaviyo system behind those moments: flows, segments, campaigns and templates, set up in your account and tested so the emails still work in Outlook.
+                        Start with <a href="/klaviyo-account-setup/">Klaviyo account setup</a>, review the account with a <a href="/klaviyo-account-audit/">Klaviyo audit</a>,
+                        capture subscribers with <a href="/klaviyo-signup-forms/">sign-up forms</a>, and add <a href="/klaviyo-sms-campaigns/">SMS campaigns</a> where a short reminder fits.
+                        Inbox placement depends on <a href="/email-deliverability/">email deliverability</a>, and lifecycle sequences can also be built as <a href="/email-automations/">email automations</a>.
                     </p>
                 </header>
                 <ul className="home-klaviyo-grid">

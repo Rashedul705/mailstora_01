@@ -1,0 +1,66 @@
+import { AEO_GUIDES, aeoGuideBySlug, type AeoGuide } from "./aeoGuides";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
+
+export type BlogPost = {
+    _id?: string;
+    title: string;
+    slug: string;
+    excerpt?: string;
+    content?: string;
+    coverImage?: string;
+    category?: string;
+    tags?: string[];
+    author?: { name?: string };
+    publishedAt?: string;
+    updatedAt?: string;
+    metaTitle?: string;
+    metaDescription?: string;
+    readingTime?: number;
+    views?: number;
+};
+
+function asPost(guide: AeoGuide): BlogPost {
+    return { ...guide };
+}
+
+function mergeGuides(posts: BlogPost[]): BlogPost[] {
+    const seen = new Set(posts.map((p) => p.slug));
+    const extra = AEO_GUIDES.filter((g) => !seen.has(g.slug)).map(asPost);
+    return [...extra, ...posts].sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
+}
+
+async function getJSON(path: string) {
+    try {
+        const res = await fetch(`${API_BASE}${path}`, { next: { revalidate: 3600 } });
+        return res.ok ? await res.json() : null;
+    } catch {
+        return null;
+    }
+}
+
+/** Every published post, paging through the API so older guides are not dropped. */
+export async function fetchAllBlogPosts(): Promise<BlogPost[]> {
+    const first = await getJSON("/api/blog?page=1&limit=100");
+    const posts: BlogPost[] = Array.isArray(first?.posts) ? first.posts : [];
+    const totalPages = Math.max(1, Number(first?.totalPages) || 1);
+    for (let page = 2; page <= totalPages && page <= 20; page++) {
+        const next = await getJSON(`/api/blog?page=${page}&limit=100`);
+        if (Array.isArray(next?.posts)) posts.push(...next.posts);
+    }
+    const unique = new Map<string, BlogPost>();
+    for (const post of posts) {
+        if (post?.slug && !unique.has(post.slug)) unique.set(post.slug, post);
+    }
+    return mergeGuides([...unique.values()]);
+}
+
+export async function fetchBlogPost(slug: string): Promise<BlogPost | null> {
+    const live = await getJSON(`/api/blog/${slug}`);
+    if (live?.slug) return live as BlogPost;
+    return aeoGuideBySlug(slug);
+}
+
+export function escapeXml(value: string) {
+    return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
