@@ -118,7 +118,7 @@ export default async function ReviewsPage() {
                                 <ul className="rv-score-stats">
                                     <li><strong>{upwork.jobSuccess}</strong><span>Job Success</span></li>
                                     <li><strong>{upwork.badge}</strong><span>Upwork badge</span></li>
-                                    <li><strong>{upwork.totalJobs}</strong><span>Jobs completed</span></li>
+                                    <li><strong>{upwork.totalJobs}</strong><span>Upwork projects</span></li>
                                     <li><strong>{stats.upworkHours}</strong><span>Hours worked</span></li>
                                 </ul>
                             </div>

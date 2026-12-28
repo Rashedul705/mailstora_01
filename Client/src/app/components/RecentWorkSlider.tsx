@@ -54,7 +54,7 @@ export default function RecentWorkSlider({ items }: { items: WorkItem[] }) {
                                     width={item.imageWidth || 600}
                                     height={item.imageHeight || 800}
                                     sizes="(max-width: 640px) 70vw, (max-width: 1024px) 33vw, 270px"
-                                    className="recent-work-img"
+                                    className={`recent-work-img${item.coverImage.includes("/flow.webp") ? " recent-work-img--flow" : ""}`}
                                 />
                                 <span className="recent-work-view" aria-hidden="true">View Project</span>
                             </span>

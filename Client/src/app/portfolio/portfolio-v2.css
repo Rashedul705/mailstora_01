@@ -46,7 +46,9 @@
 .pf-badge-concept { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2; padding: 0.28rem 0.6rem; border-radius: 999px; background: #fff; color: #0f172a; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
 .pf-card-media:has(.pf-badge-concept) .pf-card-type { left: auto; right: 12px; }
 .pf-card-media img { width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 4s ease-in-out; }
+.pf-card-media img.pf-card-flow { height: 100%; min-height: 0; object-fit: contain; object-position: center top; background: #f7f5ff; padding: 2.4rem 0.6rem 0.6rem; }
 .pf-card:hover .pf-card-media img { transform: translateY(calc(-100% + 300px)); }
+.pf-card:hover .pf-card-media img.pf-card-flow { transform: none; }
 .pf-card-type { position: absolute; top: 12px; left: 12px; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; }
 .pf-card-result { position: absolute; bottom: 12px; left: 12px; padding: 0.35rem 0.75rem; border-radius: 999px; background: #16a34a; color: #fff; font-size: 0.8rem; font-weight: 800; box-shadow: 0 8px 18px -8px rgba(22, 163, 74, 0.7); }
 .pf-card-body { padding: 1.1rem 1.25rem 1.3rem; }
@@ -68,6 +70,15 @@
 .pf-section-head a { color: #f97316; font-weight: 700; text-decoration: none; white-space: nowrap; }
 
 /* Case studies strip */
+.pf-order-note { margin: 0; color: #6b7280; font-size: 0.92rem; }
+.pf-case-showcase { margin-top: 2.5rem; }
+.pf-case-showcase h2 { margin-bottom: 1rem; font-size: 1.4rem; }
+.pf-case-showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.pf-case-card { padding: 1.25rem 1.3rem; border: 1px solid #efe4d8; border-radius: 16px; background: #fff; }
+.pf-case-card-kicker { margin: 0 0 0.35rem; color: #c2410c; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pf-case-card h3 { margin: 0 0 0.7rem; font-size: 1.05rem; line-height: 1.35; }
+.pf-case-card p { margin: 0 0 0.55rem; color: #4b5563; line-height: 1.5; }
+.pf-case-card a { font-weight: 700; color: #0f172a; }
 .pf-cases { padding: 3.5rem 0; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%); }
 .pf-cases-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 .pf-cases-grid a { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: 1.4rem; border-radius: 18px; background: #fff; border: 1px solid #fde2cc; text-decoration: none; color: #0f172a; transition: transform 0.2s, box-shadow 0.2s; }
@@ -98,7 +109,7 @@
     .pf-toolbar { flex-direction: column; align-items: stretch; }
     .pf-tools, .pf-search { width: 100%; }
     .pf-search input { width: 100%; }
-    .pf-grid, .pf-cases-grid { grid-template-columns: 1fr; }
+    .pf-grid, .pf-cases-grid, .pf-case-showcase-grid { grid-template-columns: 1fr; }
     .pf-section-head { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
