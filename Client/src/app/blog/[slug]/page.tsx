@@ -14,8 +14,8 @@ import { autoLink, topicsIn } from "@/lib/topics";
 import { SOCIALS } from "../../components/Footer";
 import "./post.css";
 import HomeLink from "../../components/HomeLink";
-import { fetchAllBlogPosts, fetchBlogPost } from "@/lib/blogPosts";
-import { AEO_GUIDE_SLUGS } from "@/lib/aeoGuides";
+import { fetchAllBlogPosts, fetchBlogPost, LOCAL_GUIDE_SLUGS } from "@/lib/blogPosts";
+import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
 
@@ -101,7 +101,7 @@ function withToc(html: string) {
 async function baseGenerateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = await getPost(slug);
-    if (!post) return { title: "Post Not Found | MailStora" };
+    if (!post) notFound();
     // Own SEO fields first, then the blog template from Admin › SEO › General
     const tpl = await templateMeta("blog", { title: post.title, category: post.category, excerpt: post.excerpt, year: post.publishedAt?.slice(0, 4) });
     const title = post.metaTitle || tpl.title;
@@ -143,19 +143,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
     const { slug } = await params;
     const post = await getPost(slug);
 
-    if (!post) {
-        return (
-            <>
-                <Navbar />
-                <main id="main-content" className="main bp-missing">
-                    <h1>Post not found</h1>
-                    <p>This article may have moved or been unpublished.</p>
-                    <Link href="/blog/" className="home-btn-primary">Back to the blog</Link>
-                </main>
-                <Footer />
-            </>
-        );
-    }
+    if (!post) notFound();
 
     const related = await getRelated(post);
     const toc0 = withToc(post.content);
@@ -171,7 +159,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": AEO_GUIDE_SLUGS.includes(post.slug) ? ["Article", "BlogPosting"] : "BlogPosting",
+        "@type": LOCAL_GUIDE_SLUGS.includes(post.slug) ? ["Article", "BlogPosting"] : "BlogPosting",
         headline: post.title,
         description: post.metaDescription || post.excerpt,
         image: post.coverImage ? (post.coverImage.startsWith("/") ? `https://mailstora.com${post.coverImage}` : post.coverImage) : undefined,
@@ -192,6 +180,15 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
     const faqLd = faqs.length
         ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
         : null;
+    const crumbLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://mailstora.com/" },
+            { "@type": "ListItem", position: 2, name: "Blog", item: "https://mailstora.com/blog/" },
+            { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+    };
     // Sidebar: services this article covers first, then the core services
     const covered = topics.map((t) => t.slug);
     const sidebar = [...SIDEBAR_SERVICES.filter((s) => covered.includes(s.href.slice(1, -1))), ...SIDEBAR_SERVICES.filter((s) => !covered.includes(s.href.slice(1, -1)))];
@@ -201,6 +198,7 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd).replace(/</g, "\\u003c") }} />
             <Navbar />
             <main id="main-content" className="main bp">
                 {/* ── Header: title and meta on the left, featured image on the right ── */}
@@ -381,5 +379,15 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
-    return withSeo(await baseGenerateMetadata({ params }), `/blog/${slug}/`);
+    const meta = await withSeo(await baseGenerateMetadata({ params }), `/blog/${slug}/`);
+    const post = await getPost(slug);
+    if (!post) return meta;
+    const title = post.metaTitle || meta.title;
+    const description = post.metaDescription || meta.description;
+    return {
+        ...meta,
+        title,
+        description,
+        openGraph: { ...(meta.openGraph || {}), title: title as string, description: description as string },
+    };
 }

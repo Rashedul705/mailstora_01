@@ -28,6 +28,7 @@ export const RESOURCE_LINKS: NavLink[] = [
     { label: "Contact", href: "/contact/", desc: "Get in touch with the team" },
     { label: "Case Studies", href: "/case-studies/", desc: "Real projects and their results" },
     { label: "Blog", href: "/blog/", desc: "HTML email tips and guides" },
+    { label: "Free Tools", href: "/tools/", desc: "Email size checker and Klaviyo ROI calculator" },
     { label: "FAQs", href: "/faq/", desc: "Answers to common questions" },
 ]
 
@@ -40,5 +41,6 @@ export const COMPANY_LINKS: NavLink[] = [
     { label: "Client Reviews", href: "/reviews/" },
     { label: "White-Label for Agencies", href: "/white-label-email-development/" },
     { label: "Blog", href: "/blog/" },
+    { label: "Free Tools", href: "/tools/" },
     { label: "FAQ", href: "/faq/" },
 ];

@@ -405,6 +405,42 @@ export default async function ServicePage({ slug }: { slug: string }) {
                     </section>
                 )}
 
+                {(slug === "klaviyo-flow-setup" || slug === "klaviyo-account-audit" || slug === "html-email-template-development" || slug === "html-email-design" || slug === "figma-to-html-email" || slug === "outlook-email-rendering-fix") && (
+                    <section className="svc-section" aria-labelledby="svc-tools-title">
+                        <div className="container">
+                            <header className="hs-header">
+                                <p className="home-eyebrow">Related resources</p>
+                                <h2 id="svc-tools-title" className="hs-title">Guides and <span>free tools</span></h2>
+                            </header>
+                            <ul style={{ listStyle: "none", padding: 0, margin: "0 auto", maxWidth: 900, display: "grid", gap: "0.75rem" }}>
+                                {slug === "klaviyo-flow-setup" && (
+                                    <>
+                                        <li><Link href="/tools/klaviyo-roi-calculator/">Klaviyo email revenue and flow ROI calculator</Link></li>
+                                        <li><Link href="/blog/klaviyo-browse-abandonment-flow/">Klaviyo browse abandonment flow setup</Link></li>
+                                        <li><Link href="/blog/klaviyo-flow-not-sending/">Klaviyo flow not sending: 9 causes and fixes</Link></li>
+                                    </>
+                                )}
+                                {slug === "klaviyo-account-audit" && (
+                                    <li><Link href="/tools/klaviyo-roi-calculator/">Klaviyo email revenue and flow ROI calculator</Link></li>
+                                )}
+                                {(slug === "html-email-template-development" || slug === "html-email-design" || slug === "figma-to-html-email") && (
+                                    <>
+                                        <li><Link href="/blog/how-to-write-an-html-email-from-scratch-the-right-way-/">How to write an HTML email from scratch</Link></li>
+                                        <li><Link href="/tools/email-size-checker/">Gmail clipping and HTML email size checker</Link></li>
+                                    </>
+                                )}
+                                {slug === "outlook-email-rendering-fix" && (
+                                    <>
+                                        <li><Link href="/blog/how-to-write-an-html-email-from-scratch-the-right-way-/">How to write an HTML email from scratch</Link></li>
+                                        <li><Link href="/blog/why-email-looks-broken-in-outlook/">Why Outlook breaks email layouts</Link></li>
+                                        <li><Link href="/blog/fix-html-emails-breaking-in-outlook/">How to fix HTML emails that break in Outlook</Link></li>
+                                    </>
+                                )}
+                            </ul>
+                        </div>
+                    </section>
+                )}
+
                 {/* ── Related services (internal links back into the service network) ── */}
                 <section className="svc-section svc-related" aria-labelledby="svc-rel-title">
                     <div className="container">

@@ -216,7 +216,7 @@ const POSTS = [
 <li>Generic emails without the actual products.</li>
 <li>Templates that break in Outlook or on mobile. Read our guide on <a href="/blog/fix-html-emails-breaking-in-outlook/">fixing emails that break in Outlook</a>.</li>
 </ul>
-<p>Want to see a flow redesign in action? Read how we helped TechFlow <a href="/case-studies/saas-onboarding-sequence/">raise onboarding completion by 121% with a redesigned Klaviyo flow</a>, or browse our <a href="/portfolio/abandoned-cart-recovery-email/">abandoned cart email design</a>.</p>
+<p>Want to see a flow redesign in action? Read how we helped TechFlow <a href="/case-studies/saas-onboarding-sequence/">raise onboarding completion by 121% with a redesigned Klaviyo flow</a>, or browse our <a href="/portfolio/klaviyo-abandoned-cart-recovery-flow/">abandoned cart email design</a>.</p>
 
 <h2>Frequently Asked Questions</h2>
 <h3>What trigger should I use for an abandoned cart flow in Klaviyo?</h3>

@@ -3,6 +3,7 @@ import path from "path";
 import Link from "next/link";
 import { hostedMedia } from "@/lib/hostedImages";
 import { orderPortfolioShowcase, showcaseGroup } from "@/lib/portfolioShowcase";
+import { canonicalPortfolioSlug } from "@/lib/portfolioSlug";
 import RecentWorkSlider from "./RecentWorkSlider";
 
 type PortfolioItem = {
@@ -29,7 +30,7 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
     const shown = orderPortfolioShowcase(items
         .map((i) => {
             const media = hostedMedia(i.coverImage);
-            return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width || 800, imageHeight: media.height || 1000 };
+            return { ...i, slug: canonicalPortfolioSlug(i.slug), coverImage: media.src || i.coverImage, imageWidth: media.width || 800, imageHeight: media.height || 1000 };
         })
         .sort((a, b) => Number(Boolean(a.concept)) - Number(Boolean(b.concept))))
         .filter((i) => hasImage(i.coverImage));

@@ -45,10 +45,19 @@ export default async function BlogHome() {
             ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
         })),
     };
+    const crumbLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://mailstora.com/" },
+            { "@type": "ListItem", position: 2, name: "Blog", item: "https://mailstora.com/blog/" },
+        ],
+    };
 
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd).replace(/</g, "\\u003c") }} />
             <Navbar />
             <main id="main-content" className="main">
             <PageDecor />

@@ -1,0 +1,80 @@
+.tools-page { background: #f6f7f9; }
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    padding: 0 0 3rem;
+}
+.tools-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 1.4rem 1.35rem 1.5rem;
+    text-decoration: none;
+    color: #0b1b2b;
+    box-shadow: 0 10px 24px -20px rgba(15, 23, 42, 0.45);
+}
+.tools-card:hover { border-color: #c7d2fe; }
+.tools-card p { color: #5b6474; margin: 0.55rem 0 0; }
+.tools-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c2410c;
+}
+.tool-shell { padding: 0 0 3rem; }
+.tool-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 1.35rem;
+    margin-bottom: 1.25rem;
+}
+.tool-panel h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+.tool-label { display: block; font-weight: 700; margin: 0.85rem 0 0.35rem; }
+.tool-input, .tool-textarea, .tool-file {
+    width: 100%;
+    border: 1px solid #dbe1ea;
+    border-radius: 12px;
+    padding: 0.75rem 0.85rem;
+    font: inherit;
+    background: #fff;
+}
+.tool-textarea { min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.tool-gauge {
+    height: 14px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+    margin: 0.75rem 0 0.4rem;
+}
+.tool-gauge > span { display: block; height: 100%; }
+.tool-status { font-weight: 800; }
+.tool-status.safe { color: #15803d; }
+.tool-status.warn { color: #c2410c; }
+.tool-status.clip { color: #b91c1c; }
+.tool-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.tool-stat {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 0.85rem;
+}
+.tool-stat strong { display: block; font-size: 1.15rem; }
+.tool-flags { margin: 0.75rem 0 0; padding-left: 1.1rem; }
+.tool-split { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+.tool-split th, .tool-split td { border: 1px solid #e5e7eb; padding: 0.6rem 0.7rem; text-align: left; }
+.tool-split th { background: #0b1b2b; color: #fff; }
+.tool-note { color: #5b6474; font-size: 0.92rem; }
+.tool-range { width: 100%; }
+@media (max-width: 700px) {
+    .tool-panel { padding: 1rem; }
+}

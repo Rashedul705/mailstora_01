@@ -535,7 +535,7 @@ export const SPOKES: Record<string, ServiceData> = {
         serviceType: "Newsletter email template development",
         summary: "Modular newsletter templates your team can fill in every week.",
         metaTitle: "Custom Newsletter Email Templates | MailStora",
-        metaDescription: `Custom newsletter email templates with modular article, product and event blocks your team can reuse every issue. Responsive, tested in 50+ inboxes, custom quote.`,
+        metaDescription: "Custom newsletter email templates with modular article, product and event blocks your team can reuse every issue. Tested in 50+ inboxes. Custom quote.",
         eyebrow: "Newsletter Email Templates",
         h1Lead: "Custom Newsletter Email Templates",
         h1Accent: "Built for Every Issue",

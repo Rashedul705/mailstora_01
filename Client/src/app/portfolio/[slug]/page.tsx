@@ -15,6 +15,7 @@ import { getClientProject } from "@/lib/clientPortfolio";
 import { getKlaviyoProject } from "@/lib/klaviyoPortfolio";
 import { PUBLIC_CLIENT_PROJECTS, isHiddenConceptItem, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import { PORTFOLIO_SLUG_ALIASES, canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
+import { applyPortfolioSeo, PORTFOLIO_SEO } from "@/lib/portfolioSeo";
 import PreviewTabs from "./PreviewTabs";
 import "./project.css";
 import HomeLink from "../../components/HomeLink";
@@ -74,7 +75,7 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
     if (isHiddenConceptItem({ slug }) || isHiddenConceptItem({ slug: lookup }) || isHiddenConceptItem(local)) return null;
     try {
         const res = await fetch(`${API_BASE}/api/portfolio/${lookup}`, { next: { revalidate: 3600 } });
-        if (!res.ok) return local ? { ...local, desktopImages: local.desktopImages || [], mobileImages: local.mobileImages || [] } : null;
+        if (!res.ok) return local ? applyPortfolioSeo({ ...local, desktopImages: local.desktopImages || [], mobileImages: local.mobileImages || [] }) : null;
         const item: Item = await res.json();
         if (local) {
             item.desktopImages = item.desktopImages?.length ? item.desktopImages : local.desktopImages;
@@ -97,9 +98,9 @@ async function getPortfolioItem(slug: string): Promise<Item | null> {
         if (item.whatWasIncluded) item.whatWasIncluded = rewriteHostedText(item.whatWasIncluded);
         if (item.results?.customMetric) item.results.customMetric = rewriteHostedText(item.results.customMetric);
         if (isHiddenConceptItem(item)) return null;
-        return item;
+        return applyPortfolioSeo(item);
     } catch {
-        return local && !isHiddenConceptItem(local) ? { ...local, desktopImages: local.desktopImages || [], mobileImages: local.mobileImages || [] } : null;
+        return local && !isHiddenConceptItem(local) ? applyPortfolioSeo({ ...local, desktopImages: local.desktopImages || [], mobileImages: local.mobileImages || [] }) : null;
     }
 }
 
@@ -132,9 +133,10 @@ async function baseGenerateMetadata({ params }: { params: Promise<{ slug: string
 
     // Own SEO fields first, then a long enough short description, then the portfolio template
     const tpl = await templateMeta("portfolio", { title: item.title, client: item.clientName, platform: item.esp && item.esp !== "Other" ? item.esp : "HTML", excerpt: item.shortDescription, year: item.year });
-    const title = portfolioDisplayTitle(item.metaTitle || tpl.title);
+    const seo = PORTFOLIO_SEO[canonicalPortfolioSlug(slug)] || PORTFOLIO_SEO[item.slug] || {};
+    const title = seo.metaTitle || portfolioDisplayTitle(item.metaTitle || tpl.title);
     const short = item.shortDescription || "";
-    const description = item.metaDescription || (short.length >= 70 ? short : tpl.description);
+    const description = seo.metaDescription || item.metaDescription || (short.length >= 70 ? short : tpl.description);
     const url = `${SITE}/portfolio/${canonicalPortfolioSlug(slug)}/`;
     const images = item.ogImage
         ? [{ url: item.ogImage, width: 1200, height: 630, alt: item.title }]
@@ -293,7 +295,11 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
                         {item.fullDescription && (
                             <div className="pj2-block">
                                 <h2>The Project</h2>
-                                {lines(item.fullDescription).map((p, i) => <p key={i}>{p}</p>)}
+                                {/<[a-z][\s\S]*>/i.test(item.fullDescription) ? (
+                                    <div dangerouslySetInnerHTML={{ __html: item.fullDescription }} />
+                                ) : (
+                                    lines(item.fullDescription).map((p, i) => <p key={i}>{p}</p>)
+                                )}
                                 <HomeLink inline path={`/portfolio/${canonicalPortfolioSlug(slug)}/`} />
                             </div>
                         )}
@@ -390,5 +396,18 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
-    return withSeo(await baseGenerateMetadata({ params }), `/portfolio/${slug}/`);
+    const canonical = canonicalPortfolioSlug(slug);
+    const meta = await withSeo(await baseGenerateMetadata({ params }), `/portfolio/${canonical}/`);
+    const seo = PORTFOLIO_SEO[canonical];
+    if (!seo?.metaTitle && !seo?.metaDescription) return meta;
+    return {
+        ...meta,
+        ...(seo.metaTitle ? { title: seo.metaTitle } : {}),
+        ...(seo.metaDescription ? { description: seo.metaDescription } : {}),
+        openGraph: {
+            ...(meta.openGraph || {}),
+            ...(seo.metaTitle ? { title: seo.metaTitle } : {}),
+            ...(seo.metaDescription ? { description: seo.metaDescription } : {}),
+        },
+    };
 }
