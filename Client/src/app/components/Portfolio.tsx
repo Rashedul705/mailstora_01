@@ -152,8 +152,8 @@ export default function Portfolio({ data }: { data?: any }) {
                 <div className="portfolio-action-bottom text-center">
                     <p className="cta-text">Want to see more? I've built {siteConfig.stats.templatesBuilt} templates across every industry and ESP.</p>
                     <div className="cta-buttons">
-                        <Link href="/portfolio" className="btn-navy">View Full Portfolio →</Link>
-                        <Link href="/quote" className="btn-orange">Get a Free Quote</Link>
+                        <Link href="/portfolio/" className="btn-navy">View Full Portfolio →</Link>
+                        <Link href="/quote/" className="btn-orange">Get a Free Quote</Link>
                     </div>
                 </div>
             </div>

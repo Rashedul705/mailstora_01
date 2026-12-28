@@ -62,6 +62,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Company and collections
     page('/portfolio/', 0.8, 'weekly'),
     page('/blog/', 0.7, 'weekly'),
+    page('/tools/', 0.7, 'monthly'),
+    page('/tools/email-size-checker/', 0.75, 'monthly'),
+    page('/tools/klaviyo-roi-calculator/', 0.75, 'monthly'),
     page('/pricing/', 0.8),
     page('/about/', 0.7),
     page('/reviews/', 0.7),

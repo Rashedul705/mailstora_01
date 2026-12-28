@@ -1,4 +1,6 @@
 import { AEO_GUIDES, aeoGuideBySlug, type AeoGuide } from "./aeoGuides";
+import { BOFU_GUIDES } from "./bofuGuides";
+import { isPublicBlogSlug, prepareBlogPost } from "./blogSeo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
@@ -20,14 +22,19 @@ export type BlogPost = {
     views?: number;
 };
 
+const LOCAL_GUIDES: AeoGuide[] = [...AEO_GUIDES, ...BOFU_GUIDES];
+
 function asPost(guide: AeoGuide): BlogPost {
     return { ...guide };
 }
 
 function mergeGuides(posts: BlogPost[]): BlogPost[] {
     const seen = new Set(posts.map((p) => p.slug));
-    const extra = AEO_GUIDES.filter((g) => !seen.has(g.slug)).map(asPost);
-    return [...extra, ...posts].sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
+    const extra = LOCAL_GUIDES.filter((g) => !seen.has(g.slug)).map(asPost);
+    return [...extra, ...posts]
+        .filter((p) => isPublicBlogSlug(p.slug))
+        .map((p) => prepareBlogPost(p))
+        .sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
 }
 
 async function getJSON(path: string) {
@@ -56,11 +63,15 @@ export async function fetchAllBlogPosts(): Promise<BlogPost[]> {
 }
 
 export async function fetchBlogPost(slug: string): Promise<BlogPost | null> {
+    if (!isPublicBlogSlug(slug)) return null;
     const live = await getJSON(`/api/blog/${slug}`);
-    if (live?.slug) return live as BlogPost;
-    return aeoGuideBySlug(slug);
+    if (live?.slug) return prepareBlogPost(live as BlogPost);
+    const local = aeoGuideBySlug(slug) || BOFU_GUIDES.find((g) => g.slug === slug) || null;
+    return local ? prepareBlogPost(asPost(local)) : null;
 }
 
 export function escapeXml(value: string) {
     return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
+
+export const LOCAL_GUIDE_SLUGS = LOCAL_GUIDES.map((g) => g.slug);

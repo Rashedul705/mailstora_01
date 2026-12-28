@@ -8,7 +8,9 @@ const SLUG = "newsletter-email-templates";
 const baseMetadata: Metadata = serviceMetadata(SLUG);
 
 export async function generateMetadata(): Promise<Metadata> {
-    return withSeo(baseMetadata);
+    const meta = await withSeo(baseMetadata);
+    const description = "Custom newsletter email templates with modular article, product and event blocks your team can reuse every issue. Tested in 50+ inboxes. Custom quote.";
+    return { ...meta, description, openGraph: { ...(meta.openGraph || {}), description } };
 }
 
 export default function Page() {

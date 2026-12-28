@@ -109,7 +109,7 @@ export default async function PortfolioPage() {
                 <PageDecor />
                 <PageHero
                     eyebrow="Our Portfolio"
-                    title={<>HTML email templates, <span>then Klaviyo projects</span></>}
+                    title="HTML Email Template & Klaviyo Flow Portfolio"
                     lead="Real HTML email templates first, then Klaviyo flows, campaigns and segmentation, then client case studies. Concept designs stay private."
                     crumbs={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }]}
                 >

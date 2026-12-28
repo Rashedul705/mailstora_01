@@ -270,7 +270,7 @@ ${FAQ([
 <p>Some editors lock widths in pixels or produce nested tables that do not stack. Pasting designs from Canva or a Word document as one large image also breaks on mobile. A hand-coded, mobile-first template avoids these problems. Our <a href="/html-email-template-development/">responsive HTML email templates</a> are tested on iPhone, Android and tablets, as well as desktop Outlook.</p>
 
 <h2>Test on Real Devices</h2>
-<p>Preview on at least one iPhone (Apple Mail and Gmail app) and one Android phone. Also check <a href="/blog/dark-mode-email-design/">dark mode</a>, since most phones use it. The full list is in our <a href="/blog/email-testing-checklist/">email testing checklist</a>. For an example, see the <a href="/portfolio/fashion-new-collection-launch-email/">fashion launch email</a> in our portfolio, which stacks cleanly on every screen.</p>
+<p>Preview on at least one iPhone (Apple Mail and Gmail app) and one Android phone. Also check <a href="/blog/dark-mode-email-design/">dark mode</a>, since most phones use it. The full list is in our <a href="/blog/email-testing-checklist/">email testing checklist</a>. For an example, see the <a href="/portfolio/e-commerce-seasonal-promo/">fashion launch email</a> in our portfolio, which stacks cleanly on every screen.</p>
 
 ${FAQ([
     ['Why does my email look tiny on my phone?', 'The email probably has a fixed width and no viewport meta tag, so the phone shrinks the whole desktop layout to fit.'],
@@ -424,7 +424,7 @@ ${FAQ([
 <li>A small upsell or "complete the look" block, kept below the order details.</li>
 <li>A dark mode friendly logo. See our <a href="/blog/dark-mode-email-design/">dark mode guide</a>.</li>
 </ul>
-<p>Shopify notifications are coded like other HTML emails, so Outlook and mobile rules apply. Use our <a href="/blog/email-testing-checklist/">testing checklist</a>. For a finished example, see our <a href="/portfolio/order-confirmation-transactional-email/">order confirmation email design</a>. Our <a href="/transactional-email-templates/">transactional email templates</a> service redesigns the full set, and our <a href="/shopify-development/">Shopify development</a> team can handle the rest of the store.</p>
+<p>Shopify notifications are coded like other HTML emails, so Outlook and mobile rules apply. Use our <a href="/blog/email-testing-checklist/">testing checklist</a>. For a finished example, see our <a href="/portfolio/equipple-transactional-notification-email/">order confirmation email design</a>. Our <a href="/transactional-email-templates/">transactional email templates</a> service redesigns the full set, and our <a href="/shopify-development/">Shopify development</a> team can handle the rest of the store.</p>
 
 ${FAQ([
     ['Can I edit Shopify order confirmation emails?', 'Yes. Go to Settings, Notifications, open the notification and click Edit code. You can change the HTML and CSS freely.'],

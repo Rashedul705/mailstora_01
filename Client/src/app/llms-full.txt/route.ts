@@ -71,6 +71,11 @@ Email ${founder.email}, use https://mailstora.com/quote/, or book https://mailst
 ## Guides
 ${guides}
 
+## Free tools
+- Tools index: https://mailstora.com/tools/
+- Gmail clipping and HTML email size checker: https://mailstora.com/tools/email-size-checker/
+- Klaviyo email revenue and flow ROI calculator: https://mailstora.com/tools/klaviyo-roi-calculator/
+
 ## More
 - Short summary: https://mailstora.com/llms.txt
 - RSS: https://mailstora.com/rss.xml

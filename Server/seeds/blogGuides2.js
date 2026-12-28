@@ -129,7 +129,7 @@ const POSTS = [
 <li>Test every email in Gmail, Outlook and on mobile. See our <a href="/blog/email-testing-checklist/">email testing checklist</a>.</li>
 <li>After the welcome series, a strong <a href="/blog/klaviyo-abandoned-cart-flow/">abandoned cart flow</a> catches shoppers who start checkout but do not finish.</li>
 </ul>
-<p>For a real example of what a redesigned flow can do, read how TechFlow <a href="/case-studies/saas-onboarding-sequence/">raised onboarding completion by 121%</a>, or see our <a href="/portfolio/saas-welcome-onboarding-email/">welcome email design</a>.</p>
+<p>For a real example of what a redesigned flow can do, read how TechFlow <a href="/case-studies/saas-onboarding-sequence/">raised onboarding completion by 121%</a>, or see our <a href="/portfolio/klaviyo-welcome-series-automation/">welcome email design</a>.</p>
 
 <h2>Frequently Asked Questions</h2>
 <h3>How many emails should a Klaviyo welcome series have?</h3>
@@ -195,7 +195,7 @@ const POSTS = [
 
 <h2>Test Before Every Send</h2>
 <p>Dark mode is where emails most often surprise people. Preview every email in dark mode in Gmail, Outlook and Apple Mail, on desktop and mobile. It is part of our <a href="/blog/email-testing-checklist/">25-point email testing checklist</a>, and dark mode repairs are included in our <a href="/outlook-email-rendering-fix/">Outlook and email rendering fix service</a>. Outlook has its own quirks too; see <a href="/blog/fix-html-emails-breaking-in-outlook/">how to fix emails that break in Outlook</a>.</p>
-<p>For an example, our <a href="/portfolio/black-friday-sale-email/">Black Friday email</a> uses locked dark mode colours so the design stays on-brand in every client. Every <a href="/html-email-template-development/">custom HTML email template</a> we build is checked in light and dark mode before delivery.</p>
+<p>For an example, our <a href="/portfolio/e-commerce-seasonal-promo/">Black Friday email</a> uses locked dark mode colours so the design stays on-brand in every client. Every <a href="/html-email-template-development/">custom HTML email template</a> we build is checked in light and dark mode before delivery.</p>
 
 <h2>Why Your Logo Disappears in Dark Mode</h2>
 <p>This is the most common dark mode complaint. A black or dark-coloured logo saved as a transparent PNG sits on a white background in light mode. When the client turns that background dark, the logo blends in and seems to vanish. Three fixes work well:</p>

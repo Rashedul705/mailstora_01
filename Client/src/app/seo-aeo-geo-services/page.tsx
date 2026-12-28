@@ -8,7 +8,9 @@ const SLUG = "seo-aeo-geo-services";
 const baseMetadata: Metadata = serviceMetadata(SLUG);
 
 export async function generateMetadata(): Promise<Metadata> {
-    return withSeo(baseMetadata);
+    const meta = await withSeo(baseMetadata);
+    const description = "SEO, AEO and GEO services for brands: technical, on-page, local and ecommerce SEO, plus answer engine and AI search optimisation. Custom quote.";
+    return { ...meta, description, openGraph: { ...(meta.openGraph || {}), description } };
 }
 
 export default function Page() {

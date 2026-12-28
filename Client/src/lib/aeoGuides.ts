@@ -200,7 +200,7 @@ export const AEO_GUIDES: AeoGuide[] = [
         status: "published",
         publishedAt: PUBLISHED,
         updatedAt: PUBLISHED,
-        metaTitle: "Email Deliverability: SPF, DKIM, DMARC for Klaviyo | MailStora",
+        metaTitle: "Klaviyo SPF, DKIM & DMARC Deliverability Guide | MailStora",
         metaDescription: "Set up SPF, DKIM and DMARC for Klaviyo and check primary inbox placement. What each record does, how to verify it, and which sending habits still matter.",
         readingTime: 9,
         content: `

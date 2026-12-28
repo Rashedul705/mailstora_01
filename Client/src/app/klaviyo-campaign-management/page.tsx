@@ -8,7 +8,9 @@ const SLUG = "klaviyo-campaign-management";
 const baseMetadata: Metadata = serviceMetadata(SLUG);
 
 export async function generateMetadata(): Promise<Metadata> {
-    return withSeo(baseMetadata);
+    const meta = await withSeo(baseMetadata);
+    const description = "Klaviyo campaign management for stores: segmented sends, engaged audiences, subject-line tests, QA and reporting that protect deliverability.";
+    return { ...meta, description, openGraph: { ...(meta.openGraph || {}), description } };
 }
 
 export default function Page() {

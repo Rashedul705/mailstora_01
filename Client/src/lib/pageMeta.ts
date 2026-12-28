@@ -76,6 +76,21 @@ const SPECS = (): Record<string, Spec> => {
             description: "Terms for MailStora's HTML email development services: quotes, payment, delivery, revisions, file ownership, platform access, warranties and cancellations.",
             keywords: ["MailStora terms and conditions"],
         },
+        "/tools/": {
+            title: "Free Email & Klaviyo Tools | MailStora",
+            description: "Free MailStora tools: a Gmail HTML email size checker and a Klaviyo email revenue calculator. Client-side, no account required.",
+            keywords: ["email size checker", "Gmail clipping tool", "Klaviyo ROI calculator", "email revenue calculator"],
+        },
+        "/tools/email-size-checker/": {
+            title: "Gmail Clipping & HTML Email Size Checker | MailStora",
+            description: "Paste HTML or upload a file to measure UTF-8 size against Gmail's 102 KB clipping limit, with a Safe, Warning or Clipped gauge and bloat flags.",
+            keywords: ["Gmail clipping checker", "HTML email size", "102 KB email limit", "email HTML size checker"],
+        },
+        "/tools/klaviyo-roi-calculator/": {
+            title: "Klaviyo Email Revenue & Flow ROI Calculator | MailStora",
+            description: "Estimate Klaviyo email revenue opportunity from store revenue, list size, AOV and current email share, split across flows and campaigns. Free tool.",
+            keywords: ["Klaviyo ROI calculator", "email revenue calculator", "Klaviyo flow revenue", "Shopify email revenue"],
+        },
     };
 };
 
