@@ -163,6 +163,13 @@
     transition: transform 0.5s ease;
 }
 
+.recent-work-img--flow {
+    object-fit: contain;
+    object-position: center top;
+    background: #f7f5ff;
+    padding: 0.4rem;
+}
+
 .recent-work-view {
     position: absolute;
     inset: auto 0.6rem 0.6rem;

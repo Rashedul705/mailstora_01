@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import Link from "next/link";
 import { hostedMedia } from "@/lib/hostedImages";
+import { orderPortfolioShowcase, showcaseGroup } from "@/lib/portfolioShowcase";
 import RecentWorkSlider from "./RecentWorkSlider";
 
 type PortfolioItem = {
@@ -25,16 +26,20 @@ function hasImage(src?: string) {
 }
 
 export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) {
-    const shown = items
+    const shown = orderPortfolioShowcase(items
         .map((i) => {
             const media = hostedMedia(i.coverImage);
             return { ...i, coverImage: media.src || i.coverImage, imageWidth: media.width || 800, imageHeight: media.height || 1000 };
         })
-        .filter((i) => hasImage(i.coverImage))
-        .sort((a, b) => Number(Boolean(a.concept)) - Number(Boolean(b.concept)) || Number(b.featuredOnLanding) - Number(a.featuredOnLanding) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-        .slice(0, 8);
+        .sort((a, b) => Number(Boolean(a.concept)) - Number(Boolean(b.concept))))
+        .filter((i) => hasImage(i.coverImage));
+    const ordered = shown;
+    const templates = ordered.filter((item) => showcaseGroup(item) === "template").slice(0, 4);
+    const klaviyo = ordered.filter((item) => showcaseGroup(item) === "klaviyo").slice(0, 3);
+    const cases = ordered.filter((item) => showcaseGroup(item) === "case").slice(0, 1);
+    const picked = [...templates, ...klaviyo, ...cases].slice(0, 8);
 
-    if (shown.length === 0) return null;
+    if (picked.length === 0) return null;
 
     return (
         <section className="recent-work" aria-labelledby="recent-work-title">
@@ -42,14 +47,14 @@ export default function RecentWork({ items = [] }: { items?: PortfolioItem[] }) 
                 <header className="recent-work-header">
                     <p className="recent-work-eyebrow">Client work</p>
                     <h2 id="recent-work-title" className="recent-work-title">
-                        Klaviyo flows and <span>hand-coded emails</span>
+                        Email templates, <span>then Klaviyo projects</span>
                     </h2>
                     <p className="recent-work-subtitle">
-                        Klaviyo flow and campaign studio builds, plus delivered client email work.
+                        Hand-coded HTML email templates first, then Klaviyo flows and campaigns, then client case studies.
                     </p>
                 </header>
 
-                <RecentWorkSlider items={shown.map((item) => ({
+                <RecentWorkSlider items={picked.map((item) => ({
                     _id: item._id || item.slug,
                     title: item.title,
                     slug: item.slug,

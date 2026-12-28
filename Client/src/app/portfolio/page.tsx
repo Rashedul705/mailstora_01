@@ -15,6 +15,7 @@ import { getCaseStudies } from "../case-studies/data";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
 import { mergeConceptFirst } from "@/lib/conceptPortfolio";
 import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
+import { orderPortfolioShowcase, showcaseCounts } from "@/lib/portfolioShowcase";
 import { canonicalPortfolioSlug, portfolioDisplayTitle } from "@/lib/portfolioSlug";
 import { siteConfig } from "../../utils/siteConfig";
 import HomeLink from "../components/HomeLink";
@@ -85,18 +86,20 @@ export default async function PortfolioPage() {
     const data = await getPortfolioData();
     const featured = publicPortfolioItems(withKlaviyoPortfolio((Array.isArray(data.featured) ? data.featured : []).map(present)));
     const apiAll = publicPortfolioItems(withKlaviyoPortfolio((data.all.length ? data.all : PUBLIC_CLIENT_PROJECTS).map(present)));
-    const all = mergeConceptFirst(apiAll);
-    const sourceItems = publicPortfolioItems(withKlaviyoPortfolio((data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : PUBLIC_CLIENT_PROJECTS).map(present)));
-    const itemsData = { ...data.itemsData, items: mergeConceptFirst(sourceItems) };
+    const all = orderPortfolioShowcase(mergeConceptFirst(apiAll));
+    const sourceItems = orderPortfolioShowcase(publicPortfolioItems(withKlaviyoPortfolio((data.itemsData.items && data.itemsData.items.length ? data.itemsData.items : PUBLIC_CLIENT_PROJECTS).map(present))));
+    const itemsData = { ...data.itemsData, items: sourceItems, totalPages: 1 };
+    const counts = showcaseCounts(all);
     const stats = {
         ...data.stats,
-        total: data.all.length ? Number(data.stats.total || all.length) : all.length,
-        emailTemplates: data.all.length
-            ? Number(data.stats.emailTemplates || 0)
-            : all.filter((c) => c.type === "Email Template").length,
+        total: counts.total,
+        emailTemplates: counts.emailTemplates,
+        klaviyo: counts.klaviyo,
+        caseStudies: counts.caseStudies,
     };
     const allCases = await getCaseStudies();
     const cases = allCases.slice(0, 4);
+    const featuredTemplate = all.find((item) => item.type === "Email Template") || featured[0];
     const caseSlugs = Object.fromEntries(allCases.filter((c) => c.portfolioSlug).map((c) => [c.portfolioSlug as string, c.slug]));
 
     return (
@@ -106,8 +109,8 @@ export default async function PortfolioPage() {
                 <PageDecor />
                 <PageHero
                     eyebrow="Our Portfolio"
-                    title={<>Klaviyo flows, campaigns and <span>HTML email work</span></>}
-                    lead="Klaviyo flows, campaigns, automation and hand-coded HTML emails for ecommerce brands. Every piece is built to render in Gmail, Outlook and Apple Mail."
+                    title={<>HTML email templates, <span>then Klaviyo projects</span></>}
+                    lead="Real HTML email templates first, then Klaviyo flows, campaigns and segmentation, then client case studies. Concept designs stay private."
                     crumbs={[{ label: "Home", url: "/" }, { label: "Portfolio", url: "/portfolio/" }]}
                 >
                     <ul className="ph-trust">
@@ -118,12 +121,20 @@ export default async function PortfolioPage() {
                 </PageHero>
 
                 <PortfolioClient
-                    initialItems={itemsData.items}
+                    initialItems={all}
                     initialStats={stats}
-                    initialFeatured={featured}
-                    initialTotalPages={itemsData.totalPages}
+                    initialFeatured={featuredTemplate ? [featuredTemplate] : featured}
+                    initialTotalPages={1}
                     allItems={all}
                     caseSlugs={caseSlugs}
+                    caseStudies={cases.map((c) => ({
+                        slug: c.slug,
+                        title: c.caseStudy.headline || c.title,
+                        clientName: c.clientName,
+                        challenge: c.caseStudy.challenge || "",
+                        solution: c.caseStudy.solution || c.caseStudy.approach || "",
+                        result: (c.caseStudy.results || "").split("\n")[0] || "",
+                    }))}
                 />
 
                 {/* ── Case studies ── */}

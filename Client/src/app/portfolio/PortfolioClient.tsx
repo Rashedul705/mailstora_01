@@ -1,9 +1,9 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
-import { PUBLIC_CLIENT_PROJECTS, publicPortfolioItems, withKlaviyoPortfolio } from "@/lib/publicPortfolio";
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
+import { orderPortfolioShowcase, showcaseGroup } from "@/lib/portfolioShowcase";
 
 type Item = {
     _id?: string;
@@ -21,8 +21,6 @@ type Item = {
     results?: { openRate?: string; clickRate?: string; deliveryTime?: string; customMetric?: string };
     caseStudy?: { enabled?: boolean };
 };
-
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
 
 /** The strongest real result on a project, for the card badge (never invented) */
 const headline = (i: Item) => {
@@ -58,7 +56,7 @@ function ProjectCard({ item, caseSlug }: { item: Item; caseSlug?: string }) {
             <Link href={`/portfolio/${item.slug}/`} className="pf-card-link" aria-label={`View ${item.title}`}>
                 <div className="pf-card-media">
                     {item.coverImage && (
-                        <Image src={item.coverImage} alt={`${item.title} email template`} width={800} height={1000} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" />
+                        <Image src={item.coverImage} alt={`${item.title} email template`} width={800} height={1000} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" className={item.coverImage.includes("/flow.webp") ? "pf-card-flow" : undefined} />
                     )}
                     {item.concept && <span className="pf-badge-concept">Studio concept</span>}
                     <span className="pf-card-type">{item.type || 'Email Template'}</span>
@@ -75,73 +73,48 @@ function ProjectCard({ item, caseSlug }: { item: Item; caseSlug?: string }) {
     );
 }
 
-export default function PortfolioClient({ initialItems, initialStats, initialFeatured, initialTotalPages, allItems = [], caseSlugs = {} }: {
+type CaseCard = { slug: string; title: string; clientName?: string; challenge: string; solution: string; result: string };
+
+export default function PortfolioClient({ initialItems, initialStats, initialFeatured, initialTotalPages, allItems = [], caseSlugs = {}, caseStudies = [] }: {
     caseSlugs?: Record<string, string>; // portfolio slug -> case study slug
     initialItems: Item[];
-    initialStats: { total: number; emailTemplates: number; emailSignatures: number; caseStudies: number };
+    initialStats: { total: number; emailTemplates: number; emailSignatures?: number; klaviyo?: number; caseStudies: number };
     initialFeatured: Item[];
     initialTotalPages: number;
     allItems?: Item[];
+    caseStudies?: CaseCard[];
 }) {
-    const [items, setItems] = useState<Item[]>(initialItems || []);
     const featured = (initialFeatured || [])[0];
-    const stats = initialStats || { total: 0, emailTemplates: 0, emailSignatures: 0, caseStudies: 0 };
-    const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(initialTotalPages || 1);
+    const stats = initialStats || { total: 0, emailTemplates: 0, emailSignatures: 0, klaviyo: 0, caseStudies: 0 };
     const [activeTab, setActiveTab] = useState('');
     const [activeEsp, setActiveEsp] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
-    const [sort, setSort] = useState('latest');
-    const [isFirstRender, setIsFirstRender] = useState(true);
-    const limit = 9;
+    void initialTotalPages;
 
     // Only show platform filters that have projects
     const esps = [...new Set(allItems.map((i) => i.esp).filter((e): e is string => !!e && e !== 'Other'))].sort();
-
-    useEffect(() => {
-        if (isFirstRender) {
-            setIsFirstRender(false);
-            return;
+    const source = orderPortfolioShowcase((allItems.length ? allItems : initialItems).map(asCard));
+    const items = source.filter((item) => {
+        const group = showcaseGroup(item);
+        if (activeTab === "Email Template" && group !== "template") return false;
+        if (activeTab === "Klaviyo" && group !== "klaviyo") return false;
+        if (activeTab === "Case Study" && group !== "case") return false;
+        if (activeEsp && item.esp !== activeEsp) return false;
+        if (searchQuery) {
+            const hay = `${item.title} ${item.clientName || ""} ${item.industry || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
+            if (!hay.includes(searchQuery.toLowerCase())) return false;
         }
-        const matches = (item: Item) => {
-            if (activeTab && item.type !== activeTab) return false;
-            if (activeEsp && item.esp !== activeEsp) return false;
-            if (searchQuery) {
-                const hay = `${item.title} ${item.clientName || ""} ${item.industry || ""} ${(item.tags || []).join(" ")}`.toLowerCase();
-                if (!hay.includes(searchQuery.toLowerCase())) return false;
-            }
-            return true;
-        };
-        const fetchItems = async () => {
-            const q = new URLSearchParams({ page: String(page), limit: String(limit), sort });
-            if (activeTab) q.set('type', activeTab);
-            if (activeEsp) q.set('esp', activeEsp);
-            if (searchQuery) q.set('q', searchQuery);
-            try {
-                const data = await (await fetch(`${API}/api/portfolio?${q}`)).json();
-                const remote = publicPortfolioItems((page === 1 && !activeTab && !activeEsp && !searchQuery ? withKlaviyoPortfolio((data.items || []) as Item[]) : (data.items || []) as Item[]).map(asCard));
-                const layouts = remote.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
-                const art = remote.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
-                setItems(page === 1 ? [...layouts, ...art] : remote);
-                setTotalPages(data.totalPages || 1);
-            } catch (err) {
-                console.error(err);
-                const fallback = publicPortfolioItems((PUBLIC_CLIENT_PROJECTS as unknown as Item[]).map(asCard).filter(matches));
-                const layouts = fallback.filter((item) => !String(item.coverImage || "").includes("/images/media/cropped/service-"));
-                const art = fallback.filter((item) => String(item.coverImage || "").includes("/images/media/cropped/service-"));
-                setItems(page === 1 ? [...layouts, ...art] : fallback);
-            }
-        };
-        const timer = setTimeout(fetchItems, 250);
-        return () => clearTimeout(timer);
-    }, [page, activeTab, activeEsp, sort, searchQuery, isFirstRender]);
+        return true;
+    });
+    const showCases = (!activeTab || activeTab === "Case Study") && !activeEsp && caseStudies.length > 0;
 
     const tabs: [string, string, number][] = [
         ['', 'All Work', stats.total],
         ['Email Template', 'Email Templates', stats.emailTemplates],
-        ['Email Signature', 'Email Signatures', stats.emailSignatures],
+        ['Klaviyo', 'Klaviyo Projects', stats.klaviyo || 0],
+        ['Case Study', 'Case Studies', stats.caseStudies || caseStudies.length],
     ];
-    const showFeatured = page === 1 && !activeTab && !activeEsp && !searchQuery && featured;
+    const showFeatured = !activeTab && !activeEsp && !searchQuery && featured;
 
     return (
         <section className="pf-main">
@@ -150,7 +123,7 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
                 <div className="pf-toolbar">
                     <div className="pf-tabs" role="tablist">
                         {tabs.filter(([, , n], i) => i === 0 || n > 0).map(([value, label, count]) => (
-                            <button key={label} role="tab" aria-selected={activeTab === value} className={`pf-tab ${activeTab === value ? 'is-active' : ''}`} onClick={() => { setActiveTab(value); setPage(1); }}>
+                            <button key={label} role="tab" aria-selected={activeTab === value} className={`pf-tab ${activeTab === value ? 'is-active' : ''}`} onClick={() => { setActiveTab(value); }}>
                                 {label} <span>{count}</span>
                             </button>
                         ))}
@@ -158,19 +131,16 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
                     <div className="pf-tools">
                         <label className="pf-search">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-                            <input type="search" placeholder="Search projects" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }} aria-label="Search projects" />
+                            <input type="search" placeholder="Search projects" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); }} aria-label="Search projects" />
                         </label>
-                        <select className="pf-sort" value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }} aria-label="Sort projects">
-                            <option value="latest">Latest</option>
-                            <option value="popular">Most viewed</option>
-                        </select>
+                        <p className="pf-order-note">Email templates, then Klaviyo projects, then case studies</p>
                     </div>
                 </div>
                 {esps.length > 1 && (
                     <div className="pf-esps" aria-label="Filter by platform">
-                        <button className={`pf-esp ${activeEsp === '' ? 'is-active' : ''}`} onClick={() => { setActiveEsp(''); setPage(1); }}>All platforms</button>
+                        <button className={`pf-esp ${activeEsp === '' ? 'is-active' : ''}`} onClick={() => { setActiveEsp(''); }}>All platforms</button>
                         {esps.map((esp) => (
-                            <button key={esp} className={`pf-esp ${activeEsp === esp ? 'is-active' : ''}`} onClick={() => { setActiveEsp(esp); setPage(1); }}>{esp}</button>
+                            <button key={esp} className={`pf-esp ${activeEsp === esp ? 'is-active' : ''}`} onClick={() => { setActiveEsp(esp); }}>{esp}</button>
                         ))}
                     </div>
                 )}
@@ -205,7 +175,7 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
                 {items.length === 0 ? (
                     <div className="pf-empty">
                         <p>No projects match these filters.</p>
-                        <button className="pf-btn-ghost" onClick={() => { setActiveTab(''); setActiveEsp(''); setSearchQuery(''); setPage(1); }}>Clear filters</button>
+                        <button className="pf-btn-ghost" onClick={() => { setActiveTab(''); setActiveEsp(''); setSearchQuery(''); }}>Clear filters</button>
                     </div>
                 ) : (
                     <div className="pf-grid">
@@ -213,14 +183,22 @@ export default function PortfolioClient({ initialItems, initialStats, initialFea
                     </div>
                 )}
 
-                {totalPages > 1 && (
-                    <nav className="pf-pagination" aria-label="Portfolio pages">
-                        <button disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>← Prev</button>
-                        {Array.from({ length: totalPages }, (_, i) => (
-                            <button key={i} className={page === i + 1 ? 'is-active' : ''} aria-current={page === i + 1 ? 'page' : undefined} onClick={() => setPage(i + 1)}>{i + 1}</button>
-                        ))}
-                        <button disabled={page === totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>Next →</button>
-                    </nav>
+                {showCases && (
+                    <section className="pf-case-showcase" aria-labelledby="pf-case-showcase-title">
+                        <h2 id="pf-case-showcase-title">Case Studies</h2>
+                        <div className="pf-case-showcase-grid">
+                            {caseStudies.map((study) => (
+                                <article key={study.slug} className="pf-case-card">
+                                    <p className="pf-case-card-kicker">{study.clientName || "Client case study"}</p>
+                                    <h3>{study.title}</h3>
+                                    <p><strong>Challenge.</strong> {study.challenge}</p>
+                                    <p><strong>Strategy.</strong> {study.solution}</p>
+                                    {study.result && <p><strong>Outcome.</strong> {study.result.replace("|", " · ")}</p>}
+                                    <Link href={`/case-studies/${study.slug}/`}>Read the case study →</Link>
+                                </article>
+                            ))}
+                        </div>
+                    </section>
                 )}
             </div>
         </section>

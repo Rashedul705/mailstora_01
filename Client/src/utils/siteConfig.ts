@@ -25,13 +25,13 @@ export const siteConfig = {
     rating: "4.8",
     reviews: REVIEW_COUNT,
     feedbackCount: REVIEW_COUNT, // kept equal to reviews so the two numbers cannot drift
-    totalJobs: 199,
+    totalJobs: "200+",
     totalHours: "16K",
     location: "Rajshahi, Bangladesh",
   },
   stats: {
     yearsExperience: "13+",
-    templatesBuilt: "400+",
+    templatesBuilt: "1,000+",
     clientsServed: "200+",
     upworkHours: "16,000+",
     turnaround: "24–48h",

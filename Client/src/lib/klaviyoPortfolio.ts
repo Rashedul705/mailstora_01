@@ -128,5 +128,5 @@ export function getKlaviyoProject(slug: string) {
 export function withKlaviyoPortfolio<T extends { slug?: string }>(items: T[] = []) {
     const seen = new Set(items.map((item) => item.slug).filter(Boolean));
     const extra = KLAVIYO_PROJECTS.filter((item) => !seen.has(item.slug));
-    return [...(extra as unknown as T[]), ...items];
+    return [...items, ...(extra as unknown as T[])];
 }

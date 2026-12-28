@@ -20,6 +20,9 @@ export async function loadSiteSettings(): Promise<Record<string, unknown>> {
         // One public review count. Admin may still store a second "feedback" figure; the site shows REVIEW_COUNT.
         siteConfig.upwork.reviews = REVIEW_COUNT;
         siteConfig.upwork.feedbackCount = REVIEW_COUNT;
+        // Public figures requested by the owner. Admin leftovers must not restore 199 or 400+.
+        siteConfig.upwork.totalJobs = "200+";
+        siteConfig.stats.templatesBuilt = "1,000+";
         return data;
     } catch {
         return {};

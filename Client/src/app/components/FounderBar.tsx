@@ -44,7 +44,7 @@ const STATS = (): { value: string; label: string; icon: ReactNode }[] => [
     },
     {
         value: String(upwork.totalJobs),
-        label: "Upwork Jobs",
+        label: "Upwork Projects",
         icon: (
             <svg {...statIcon}>
                 <rect x="3" y="7" width="18" height="13" rx="2" />
@@ -194,7 +194,7 @@ export default function FounderBar() {
                             </p>
                             <p>
                                 <strong>{upwork.badge}</strong> on Upwork with a <strong>{upwork.jobSuccess} Job Success Score</strong>,{" "}
-                                <strong>{upwork.totalJobs} completed Upwork jobs</strong> and <strong>{stats.upworkHours} hours</strong>{" "}
+                                <strong>{upwork.totalJobs} completed Upwork projects</strong> and <strong>{stats.upworkHours} hours</strong>{" "}
                                 rated {upwork.rating}/5 across {upwork.reviews} reviews, Rashedul personally oversees
                                 every project, from Figma or PSD conversion to Klaviyo, Mailchimp and HubSpot setup, so every email meets
                                 the same senior standard.

@@ -18,6 +18,15 @@ function Icon({ path, color, size = 26 }: { path: string; color: string; size?: 
 
 const LOGOS = [
     {
+        name: "Klaviyo",
+        mark: (
+            <span className="logo-strip-mark logo-strip-mark--klaviyo">
+                klaviyo
+                <span className="logo-strip-flag" />
+            </span>
+        ),
+    },
+    {
         name: "Shopify",
         mark: (
             <span className="logo-strip-mark logo-strip-mark--shopify">
@@ -33,15 +42,6 @@ const LOGOS = [
                 HubSp
                 <Icon path={ICONS.hubspot} color="#FF7A59" size={22} />
                 t
-            </span>
-        ),
-    },
-    {
-        name: "Klaviyo",
-        mark: (
-            <span className="logo-strip-mark logo-strip-mark--klaviyo">
-                klaviyo
-                <span className="logo-strip-flag" />
             </span>
         ),
     },
@@ -95,13 +95,29 @@ const FALLBACK_CLIENTS: ClientLogo[] = [
 const CLIENT_SIZE: Record<string, { w: number; h: number }> = {
     "/images/clients/canadian-choice.png": { w: 302, h: 78 },
     "/images/clients/equipple.png": { w: 923, h: 213 },
+    "/images/portfolio/hosted/b1db1a032cf8.png": { w: 302, h: 78 },
+    "/images/portfolio/hosted/1a461a0a0e47.png": { w: 923, h: 213 },
 };
+
+function uniqueClients(list: ClientLogo[]) {
+    const seen = new Set<string>();
+    const unique: ClientLogo[] = [];
+    for (const client of list) {
+        const key = client.name.trim().toLowerCase();
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        unique.push(client);
+    }
+    return unique;
+}
 
 export default function LogoStrip({ clients = [] }: { clients?: ClientLogo[] }) {
     const source = clients.filter((c) => c.active !== false && c.name).length ? clients : FALLBACK_CLIENTS;
-    const clientItems = source
-        .filter((c) => c.active !== false && c.name)
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const clientItems = uniqueClients(
+        source
+            .filter((c) => c.active !== false && c.name)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || Number(Boolean(b.logoUrl)) - Number(Boolean(a.logoUrl)))
+    );
 
     return (
         <section className="logo-strip" aria-label="Platforms and clients">
@@ -109,9 +125,9 @@ export default function LogoStrip({ clients = [] }: { clients?: ClientLogo[] }) 
                 <h2 id="logo-strip-platforms" className="logo-strip-title">
                     Platforms we build for
                 </h2>
-                <ul className="logo-strip-row">
+                <ul className="logo-strip-row logo-strip-row--platforms">
                     {LOGOS.map((item) => (
-                        <li key={item.name} className="logo-strip-item">
+                        <li key={item.name} className={`logo-strip-item${item.name === "Klaviyo" ? " logo-strip-item--primary" : ""}`}>
                             {item.mark}
                             <span className="sr-only">{item.name}</span>
                         </li>
@@ -121,13 +137,13 @@ export default function LogoStrip({ clients = [] }: { clients?: ClientLogo[] }) 
                 <h2 id="logo-strip-title" className="logo-strip-title logo-strip-title--clients">
                     Trusted by {siteConfig.stats.clientsServed} Brands &amp; Agencies Worldwide
                 </h2>
-                <ul className="logo-strip-row">
+                <ul className="logo-strip-row logo-strip-row--clients">
                     {clientItems.map((c) => {
                         const media = hostedMedia(c.logoUrl);
                         const src = c.logoUrl?.startsWith("/images/clients/") ? c.logoUrl : media.src;
                         const size = (src && CLIENT_SIZE[src]) || (media.width ? { w: media.width, h: media.height || media.width } : undefined);
                         return (
-                            <li key={c._id || c.name} className="logo-strip-item">
+                            <li key={c.name.trim().toLowerCase()} className="logo-strip-item">
                                 {src ? (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
