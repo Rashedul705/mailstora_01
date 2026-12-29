@@ -365,7 +365,7 @@ export default async function SinglePortfolioPage({ params }: { params: Promise<
                                     <li key={rel.slug}>
                                         <Link href={`/portfolio/${rel.slug}/`}>
                                             <div className="pj-related-img">
-                                                {rel.coverImage && <Image src={rel.coverImage} alt={rel.title} fill sizes="(max-width: 768px) 90vw, 360px" />}
+                                                {rel.coverImage && <Image src={rel.coverImage} alt={rel.title} width={720} height={440} sizes="(max-width: 768px) 90vw, 360px" />}
                                             </div>
                                             <div className="pj-related-body">
                                                 <span>{[rel.type, rel.esp].filter(Boolean).join(" · ")}</span>
