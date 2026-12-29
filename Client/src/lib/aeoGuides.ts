@@ -81,6 +81,7 @@ export const AEO_GUIDES: AeoGuide[] = [
 <li>Later: a related product or replenishment reminder if the catalogue supports it.</li>
 </ol>
 <p>If you also send SMS, keep texts for moments where a short reminder is enough, and collect SMS consent separately. See <a href="/klaviyo-sms-campaigns/">SMS campaigns</a>.</p>
+<p>After those four flows are stable, add a lapsed-customer path: <a href="/blog/klaviyo-win-back-flow/">Klaviyo win-back flow</a>. Campaign audiences should follow <a href="/blog/klaviyo-segmentation-for-shopify/">Klaviyo segmentation for Shopify</a>.</p>
 
 <h2>Which filters and checks matter before a flow goes live?</h2>
 <p>Every revenue flow should stop when the person buys, skip unsubscribed profiles, and use emails that have been tested. Preview the flow with a real Shopify event, not only a manual preview.</p>
@@ -156,7 +157,7 @@ export const AEO_GUIDES: AeoGuide[] = [
 
 <h2>How should campaigns and segments be reviewed?</h2>
 <ol start="20">
-<li>Campaigns are not sent to the entire list by default.</li>
+<li>Campaigns are not sent to the entire list by default. Segment rules are in <a href="/blog/klaviyo-segmentation-for-shopify/">Klaviyo segmentation for Shopify</a>.</li>
 <li>An engaged segment exists, based on recent opens, clicks or purchases.</li>
 <li>Unengaged profiles are excluded or suppressed.</li>
 <li>Recent campaigns have a clear audience, offer and send time.</li>

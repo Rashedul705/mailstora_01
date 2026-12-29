@@ -57,6 +57,7 @@ export const BOFU_GUIDES: AeoGuide[] = [
 <h2>Should a store buy a retainer or a project?</h2>
 <p>Buy a project when the account needs a defined repair: setup, audit, flow build or template rebuild. Buy a retainer when someone must own the calendar every week. Many brands start with an audit, then a flow project, then a retainer once the foundations are live.</p>
 <p>Estimate the revenue side with the free <a href="/tools/klaviyo-roi-calculator/">Klaviyo email revenue and flow ROI calculator</a>. It uses store inputs and benchmark splits. It does not quote MailStora fees.</p>
+<p>A one-time build is a different quote from a retainer. See <a href="/blog/klaviyo-flow-setup-cost/">Klaviyo flow setup cost</a> for the factors that change a project quote.</p>
 
 <h2>How does MailStora price Klaviyo management?</h2>
 <p>MailStora prices Klaviyo management as a custom quote after reviewing the store, list, current flows and campaign cadence. There is no public package price on this site. Related work includes <a href="/klaviyo-campaign-management/">campaign management</a>, <a href="/klaviyo-flow-setup/">flow setup</a> and <a href="/klaviyo-account-setup/">account setup</a>.</p>
@@ -129,7 +130,7 @@ export const BOFU_GUIDES: AeoGuide[] = [
 <li>Ask whether the quoted fee includes revisions, SMS and pop-ups.</li>
 <li>Confirm you remain the account owner.</li>
 </ol>
-<p>For cost context, read <a href="/blog/klaviyo-management-cost/">how much Klaviyo management costs</a>. For platform choice, read <a href="/blog/klaviyo-vs-omnisend-for-shopify/">Klaviyo vs Omnisend for Shopify</a>.</p>
+<p>For cost context, read <a href="/blog/klaviyo-management-cost/">how much Klaviyo management costs</a>. For platform choice, read <a href="/blog/klaviyo-vs-omnisend-for-shopify/">Klaviyo vs Omnisend for Shopify</a>. For a hiring checklist, read <a href="/blog/how-to-hire-a-klaviyo-expert/">how to hire a Klaviyo expert</a>.</p>
 
 <h2>Where MailStora fits</h2>
 <p>MailStora builds Klaviyo flows, campaigns, forms, audits and custom templates for ecommerce brands, with Shopify as the most common store connection. Work is founder-led. Every project is a custom quote. See <a href="/klaviyo-campaign-management/">campaign management</a>, <a href="/klaviyo-account-audit/">account audit</a> and <a href="/portfolio/">the portfolio</a>.</p>
@@ -169,7 +170,7 @@ export const BOFU_GUIDES: AeoGuide[] = [
         readingTime: 11,
         content: `
 <p><strong>Short answer:</strong> choose Klaviyo when the Shopify store needs deeper customer data, tighter segments and more flexible flows. Choose Omnisend when the team wants a simpler email and SMS tool and the automation needs are standard. Both can send welcome, cart and campaign email. The difference shows up as the catalogue, list and reporting needs grow. MailStora works in both platforms. Project pricing is a custom quote.</p>
-<p>This comparison is about fit for a Shopify brand. It is not a claim that one tool wins every store. For a related platform comparison, see <a href="/blog/klaviyo-vs-mailchimp-for-shopify/">Klaviyo vs Mailchimp for Shopify</a>.</p>
+<p>This comparison is about fit for a Shopify brand. It is not a claim that one tool wins every store. For a related platform comparison, see <a href="/blog/klaviyo-vs-mailchimp-for-shopify/">Klaviyo vs Mailchimp for Shopify</a> and <a href="/blog/klaviyo-vs-shopify-email/">Klaviyo vs Shopify Email</a>.</p>
 
 <h2>How do Klaviyo and Omnisend compare for Shopify?</h2>
 <table>
@@ -403,7 +404,7 @@ export const BOFU_GUIDES: AeoGuide[] = [
 <li>One line of reassurance: shipping, returns or sizing, if that is a common objection</li>
 <li>A layout that still works when images are blocked</li>
 </ul>
-<p>For cart emails, which are a different job, see <a href="/blog/klaviyo-abandoned-cart-flow/">Klaviyo abandoned cart flow</a>. For the full set of Shopify flows, see <a href="/blog/klaviyo-flows-shopify-ecommerce-setup/">Klaviyo flows for Shopify</a>. A public cart example is the <a href="/portfolio/klaviyo-abandoned-cart-recovery-flow/">abandoned cart recovery flow</a>.</p>
+<p>For cart emails, which are a different job, see <a href="/blog/klaviyo-abandoned-cart-flow/">Klaviyo abandoned cart flow</a>. For the full set of Shopify flows, see <a href="/blog/klaviyo-flows-shopify-ecommerce-setup/">Klaviyo flows for Shopify</a>. After post-purchase, lapsed buyers belong in a <a href="/blog/klaviyo-win-back-flow/">win-back flow</a>. A public cart example is the <a href="/portfolio/klaviyo-abandoned-cart-recovery-flow/">abandoned cart recovery flow</a>.</p>
 
 <h2>Browse abandonment checklist</h2>
 <ul>
