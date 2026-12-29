@@ -1,5 +1,6 @@
 import { AEO_GUIDES, aeoGuideBySlug, type AeoGuide } from "./aeoGuides";
 import { BOFU_GUIDES } from "./bofuGuides";
+import { BUYER_GUIDES, buyerGuideBySlug } from "./buyerGuides";
 import { isPublicBlogSlug, prepareBlogPost } from "./blogSeo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
@@ -22,7 +23,7 @@ export type BlogPost = {
     views?: number;
 };
 
-const LOCAL_GUIDES: AeoGuide[] = [...AEO_GUIDES, ...BOFU_GUIDES];
+const LOCAL_GUIDES: AeoGuide[] = [...AEO_GUIDES, ...BOFU_GUIDES, ...BUYER_GUIDES];
 
 function asPost(guide: AeoGuide): BlogPost {
     return { ...guide };
@@ -66,7 +67,7 @@ export async function fetchBlogPost(slug: string): Promise<BlogPost | null> {
     if (!isPublicBlogSlug(slug)) return null;
     const live = await getJSON(`/api/blog/${slug}`);
     if (live?.slug) return prepareBlogPost(live as BlogPost);
-    const local = aeoGuideBySlug(slug) || BOFU_GUIDES.find((g) => g.slug === slug) || null;
+    const local = aeoGuideBySlug(slug) || BOFU_GUIDES.find((g) => g.slug === slug) || buyerGuideBySlug(slug) || null;
     return local ? prepareBlogPost(asPost(local)) : null;
 }
 
