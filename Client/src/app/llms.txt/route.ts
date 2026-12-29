@@ -77,6 +77,8 @@ ${services}
 ## Case studies
 - [All case studies](${S}/case-studies/)
 - [Canadian Choice: campaign email rebuilt for Outlook, 38% open rate](${S}/case-studies/canadian-choice-windows-doors/)
+- [Equipple: transactional notification email with merge tags and Outlook-safe HTML](${S}/case-studies/equipple-transactional-notification-email/)
+- [Passport Legacy: sales email rebuilt as branded HTML for Outlook, Gmail and mobile](${S}/case-studies/investment-programs-passport-legacy/)
 - [TechFlow: onboarding completion up 121% with a Klaviyo flow](${S}/case-studies/saas-onboarding-sequence/)
 - [Urban Vogue: Klaviyo product grid, $6.3k campaign revenue](${S}/case-studies/e-commerce-seasonal-promo/)
 - [Apex Financial: one HTML signature for 50+ employees](${S}/case-studies/corporate-email-signature/)

@@ -67,7 +67,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "Article",
+                "@type": ["Article"],
+                genre: "Case study",
                 "@id": `${url}#article`,
                 headline: h,
                 description: cs.summary || c.shortDescription,
@@ -95,8 +96,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     const facts = [["Client", c.clientName], ["Industry", c.industry], ["Platform", c.esp !== "Other" ? c.esp : ""], ["Project", c.type], ["Duration", cs.duration], ["Year", c.year]].filter(([, v]) => v) as [string, string][];
     const moreCases = others.map((o) => ({ o, r: parseResults(o.caseStudy.results)[0] }));
     const chapters = [
-        cs.challenge && { n: "01", title: "The Challenge", tone: "red", body: lines(cs.challenge) },
-        cs.solution && { n: "02", title: "The Solution", tone: "green", body: lines(cs.solution) },
+        cs.overview && { n: "01", title: "Client Overview", tone: "green", body: lines(cs.overview) },
+        cs.challenge && { n: cs.overview ? "02" : "01", title: "The Challenge", tone: "red", body: lines(cs.challenge) },
+        cs.solution && { n: cs.overview ? "03" : "02", title: "The Solution", tone: "green", body: lines(cs.solution) },
     ].filter(Boolean) as { n: string; title: string; tone: string; body: string[] }[];
 
     return (
@@ -159,7 +161,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
                         {steps.length > 0 && (
                             <div className="csd-block">
-                                <h2><span className="csd-num-inline">03</span>How We Did It</h2>
+                                <h2><span className="csd-num-inline">{cs.overview ? "04" : "03"}</span>How We Did It</h2>
                                 <ol className="csd-timeline">
                                     {steps.map((s, i) => (
                                         <li key={s}>
@@ -173,7 +175,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
                         {included.length > 0 && (
                             <div className="csd-block">
-                                <h2><span className="csd-num-inline">04</span>What Was Delivered</h2>
+                                <h2><span className="csd-num-inline">{cs.overview ? "05" : "04"}</span>What Was Delivered</h2>
                                 <ul className="csd-delivered">
                                     {included.map((s) => (
                                         <li key={s}>
@@ -203,8 +205,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                             </figure>
                         )}
 
+                        {c.relatedLinks && c.relatedLinks.length > 0 && (
+                            <div className="csd-block">
+                                <h2>Related services and guides</h2>
+                                <ul className="csd-delivered">
+                                    {c.relatedLinks.map((link) => (
+                                        <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+
                         <HomeLink inline path={`/case-studies/${slug}/`} />
-                        <Link href={`/portfolio/${c.slug}/`} className="csd-design-link">
+                        <Link href={`/portfolio/${c.portfolioSlug || c.slug}/`} className="csd-design-link">
                             <span>See the full email design</span>
                             <span aria-hidden="true">→</span>
                         </Link>

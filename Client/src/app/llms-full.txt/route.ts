@@ -62,6 +62,12 @@ No. Public portfolio pages show client work and the published Klaviyo flow and c
 ### How can someone contact MailStora?
 Email ${founder.email}, use https://mailstora.com/quote/, or book https://mailstora.com/schedule/.
 
+## Case studies
+- Canadian Choice Windows and Doors: https://mailstora.com/case-studies/canadian-choice-windows-doors/
+- Equipple transactional notification email: https://mailstora.com/case-studies/equipple-transactional-notification-email/
+- Passport Legacy investment programs email: https://mailstora.com/case-studies/investment-programs-passport-legacy/
+- All case studies: https://mailstora.com/case-studies/
+
 ## Klaviyo portfolio
 - Abandoned cart recovery flow: https://mailstora.com/portfolio/klaviyo-abandoned-cart-recovery-flow/
 - Welcome series automation: https://mailstora.com/portfolio/klaviyo-welcome-series-automation/
