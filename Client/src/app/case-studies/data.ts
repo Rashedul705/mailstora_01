@@ -1,4 +1,5 @@
 import { hostedSrc, rewriteHostedText } from "@/lib/hostedImages";
+import { LOCAL_CASE_STUDIES } from "@/lib/localCaseStudies";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
@@ -20,12 +21,14 @@ export type CaseStudyItem = {
     updatedAt?: string;
     createdAt?: string;
     portfolioSlug?: string;
+    relatedLinks?: { href: string; label: string }[];
     caseStudy: {
         enabled: boolean;
         headline?: string;
         seoTitle?: string;
         seoDescription?: string;
         summary?: string;
+        overview?: string;
         challenge?: string;
         solution?: string;
         approach?: string;
@@ -46,17 +49,26 @@ const toItem = (d: CaseStudyDoc): CaseStudyItem => ({
     updatedAt: d.updatedAt, createdAt: d.createdAt, portfolioSlug: d.portfolioSlug,
     caseStudy: {
         enabled: true, headline: d.headline, seoTitle: d.seoTitle, seoDescription: d.seoDescription, summary: d.summary ? rewriteHostedText(d.summary) : d.summary,
-        challenge: d.challenge, solution: d.solution, approach: d.approach, results: d.results ? rewriteHostedText(d.results) : d.results, duration: d.duration,
+        overview: d.overview, challenge: d.challenge, solution: d.solution, approach: d.approach, results: d.results ? rewriteHostedText(d.results) : d.results, duration: d.duration,
         testimonialQuote: d.testimonialQuote, testimonialAuthor: d.testimonialAuthor, testimonialRole: d.testimonialRole,
     },
 });
 
+function mergeLocalCaseStudies(apiItems: CaseStudyItem[]): CaseStudyItem[] {
+    const bySlug = new Map(apiItems.map((item) => [item.slug, item]));
+    for (const local of LOCAL_CASE_STUDIES) bySlug.set(local.slug, local);
+    const localFirst = LOCAL_CASE_STUDIES.map((item) => bySlug.get(item.slug)!);
+    const rest = apiItems.filter((item) => !LOCAL_CASE_STUDIES.some((local) => local.slug === item.slug));
+    return [...localFirst, ...rest];
+}
+
 export async function getCaseStudies(): Promise<CaseStudyItem[]> {
     try {
         const res = await fetch(`${API}/api/case-studies`, { next: { revalidate: 3600 } });
-        return res.ok ? ((await res.json()) as CaseStudyDoc[]).map(toItem) : [];
+        const apiItems = res.ok ? ((await res.json()) as CaseStudyDoc[]).map(toItem) : [];
+        return mergeLocalCaseStudies(apiItems);
     } catch {
-        return [];
+        return mergeLocalCaseStudies([]);
     }
 }
 

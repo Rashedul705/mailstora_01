@@ -1,9 +1,11 @@
 import { fetchAllBlogPosts, escapeXml } from "@/lib/blogPosts";
+import { getCaseStudies, headlineOf } from "@/app/case-studies/data";
 
 export const revalidate = 3600;
 
 export async function GET() {
     const posts = await fetchAllBlogPosts();
+    const studies = await getCaseStudies();
     const toolItems = [
         { title: "Free Email and Klaviyo Tools", path: "/tools/", description: "MailStora free tools index: Gmail HTML email size checker and Klaviyo email revenue calculator." },
         { title: "Gmail Clipping and HTML Email Size Checker", path: "/tools/email-size-checker/", description: "Paste HTML or upload a file to measure size against Gmail's 102 KB clipping limit." },
@@ -20,8 +22,20 @@ export async function GET() {
     </item>`;
         })
         .join("\n");
-    const items = `${toolItems}
-${posts
+    const caseItems = studies
+        .map((study) => {
+            const url = `https://mailstora.com/case-studies/${study.slug}/`;
+            const date = new Date(study.updatedAt || study.createdAt || "2026-12-29T12:00:00.000Z").toUTCString();
+            return `    <item>
+      <title>${escapeXml(headlineOf(study))}</title>
+      <link>${url}</link>
+      <guid>${url}</guid>
+      <pubDate>${date}</pubDate>
+      <description>${escapeXml(study.caseStudy.summary || study.title)}</description>
+    </item>`;
+        })
+        .join("\n");
+    const postItems = posts
         .map((post) => {
             const url = `https://mailstora.com/blog/${post.slug}/`;
             const date = new Date(post.publishedAt || post.updatedAt || Date.now()).toUTCString();
@@ -33,7 +47,10 @@ ${posts
       <description>${escapeXml(post.excerpt || post.title)}</description>
     </item>`;
         })
-        .join("\n")}`;
+        .join("\n");
+    const items = `${toolItems}
+${caseItems}
+${postItems}`;
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">

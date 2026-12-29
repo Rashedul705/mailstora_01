@@ -98,7 +98,7 @@ export default async function PortfolioPage() {
         caseStudies: counts.caseStudies,
     };
     const allCases = await getCaseStudies();
-    const cases = allCases.slice(0, 4);
+    const cases = allCases;
     const featuredTemplate = all.find((item) => item.type === "Email Template") || featured[0];
     const caseSlugs = Object.fromEntries(allCases.filter((c) => c.portfolioSlug).map((c) => [c.portfolioSlug as string, c.slug]));
 

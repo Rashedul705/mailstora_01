@@ -4,6 +4,7 @@ import { isHiddenConceptItem, PUBLIC_CLIENT_PROJECTS, withKlaviyoPortfolio } fro
 import { hostedSrc } from '@/lib/hostedImages';
 import { siteConfig } from '../utils/siteConfig';
 import { fetchAllBlogPosts } from '@/lib/blogPosts';
+import { getCaseStudies } from './case-studies/data';
 
 // Refresh the sitemap at most every hour
 export const revalidate = 3600;
@@ -87,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [portfolio, cases, blogPosts, hiddenRaw] = await Promise.all([
     getJSON('/api/portfolio?limit=200'),
-    getJSON('/api/case-studies'),
+    getCaseStudies(),
     fetchAllBlogPosts(),
     getJSON('/api/seo/noindex'),
   ]);
@@ -119,7 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: new Date(c.updatedAt || SITE_UPDATED),
         changeFrequency: 'yearly',
         priority: 0.7,
-        ...(c.coverImage ? { images: [abs(c.coverImage) as string] } : {}),
+        ...(c.coverImage ? { images: [abs(hostedSrc(c.coverImage) || c.coverImage) as string] } : {}),
       });
     }
   }
