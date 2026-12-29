@@ -56,7 +56,7 @@ function ProjectCard({ item, caseSlug }: { item: Item; caseSlug?: string }) {
             <Link href={`/portfolio/${item.slug}/`} className="pf-card-link" aria-label={`View ${item.title}`}>
                 <div className="pf-card-media">
                     {item.coverImage && (
-                        <Image src={item.coverImage} alt={`${item.title} email template`} width={800} height={1000} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" className={item.coverImage.includes("/flow.webp") ? "pf-card-flow" : undefined} />
+                        <Image src={item.coverImage} alt={item.title} width={800} height={1000} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" />
                     )}
                     {item.concept && <span className="pf-badge-concept">Studio concept</span>}
                     <span className="pf-card-type">{item.type || 'Email Template'}</span>

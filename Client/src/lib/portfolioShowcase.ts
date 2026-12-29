@@ -12,10 +12,10 @@ export type ShowcaseGroup = "template" | "klaviyo" | "case" | "other";
 
 const COVER_OVERRIDES: Record<string, string> = {
     "e-commerce-seasonal-promo": "/images/media/cropped/fashion-ecommerce-email-template.webp",
-    "klaviyo-abandoned-cart-recovery-flow": "/portfolio/klaviyo/abandoned-cart-recovery-flow/flow.webp",
-    "klaviyo-welcome-series-automation": "/portfolio/klaviyo/welcome-series-automation/flow.webp",
-    "klaviyo-post-purchase-win-back-flow": "/portfolio/klaviyo/post-purchase-win-back-flow/flow.webp",
-    "klaviyo-seasonal-campaign-segmentation": "/portfolio/klaviyo/seasonal-campaign-segmentation/flow.webp",
+    "klaviyo-abandoned-cart-recovery-flow": "/portfolio/klaviyo/abandoned-cart-recovery-flow/desktop.webp",
+    "klaviyo-welcome-series-automation": "/portfolio/klaviyo/welcome-series-automation/desktop.webp",
+    "klaviyo-post-purchase-win-back-flow": "/portfolio/klaviyo/post-purchase-win-back-flow/desktop.webp",
+    "klaviyo-seasonal-campaign-segmentation": "/portfolio/klaviyo/seasonal-campaign-segmentation/desktop.webp",
 };
 
 export function showcaseGroup(item: ShowcaseItem): ShowcaseGroup {
