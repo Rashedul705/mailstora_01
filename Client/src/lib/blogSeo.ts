@@ -1,10 +1,12 @@
 import { rewriteInternalLinks } from "./internalLinks";
+import { hostedSrc, rewriteHostedText } from "./hostedImages";
 
 type OverlayPost = {
     slug: string;
     title: string;
     excerpt?: string;
     content?: string;
+    coverImage?: string;
     metaTitle?: string;
     metaDescription?: string;
     readingTime?: number;
@@ -26,6 +28,18 @@ export const BLOG_META_OVERRIDES: Record<string, { title?: string; metaTitle?: s
     "fix-html-emails-breaking-in-outlook": {
         title: "How to Fix HTML Emails That Break in Outlook (2026 Guide)",
         metaTitle: "Fix HTML Emails Breaking in Outlook (2026) | MailStora",
+    },
+    "hubspot-custom-coded-email-template": {
+        metaTitle: "HubSpot Email Templates: Custom Coded Guide | MailStora",
+        metaDescription: "HubSpot email templates with custom coded modules and HubL. Tested in Outlook and Gmail so marketers can edit content without breaking the layout.",
+    },
+    "klaviyo-sending-domain-warm-up": {
+        metaTitle: "Klaviyo Sending Domain: Warm-Up Guide | MailStora",
+        metaDescription: "Warm up a new Klaviyo branded sending domain over 4 to 6 weeks: start with engaged subscribers, grow volume slowly, and watch bounce and spam rates.",
+    },
+    "hire-email-developer-vs-agency": {
+        metaTitle: "Hire an Email Developer: Freelance or Agency | MailStora",
+        metaDescription: "Hire an email developer as a freelancer or agency. Compare cost, speed, Outlook testing and risk for Mailchimp, Klaviyo and custom HTML email work.",
     },
 };
 
@@ -97,15 +111,17 @@ export function prepareBlogPost<T extends OverlayPost>(post: T): T {
     const faq = FAQ_BLOCKS[post.slug];
     if (faq && !hasFaq(content)) content = `${content}\n${faq}`;
     const readingTime = post.readingTime && post.readingTime > 1 ? post.readingTime : Math.max(1, Math.round(wordCount(content) / 220));
+    const excerpt = overlay.excerpt || post.excerpt;
     return {
         ...post,
         ...overlay,
-        content,
+        content: rewriteHostedText(content),
         readingTime,
         title: overlay.title || post.title,
         metaTitle: overlay.metaTitle || post.metaTitle,
         metaDescription: overlay.metaDescription || post.metaDescription,
-        excerpt: overlay.excerpt || post.excerpt,
+        excerpt: excerpt ? rewriteHostedText(excerpt) : excerpt,
+        coverImage: post.coverImage ? hostedSrc(post.coverImage) || post.coverImage : post.coverImage,
     };
 }
 

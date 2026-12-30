@@ -405,7 +405,7 @@ export default async function ServicePage({ slug }: { slug: string }) {
                     </section>
                 )}
 
-                {(slug === "klaviyo-flow-setup" || slug === "klaviyo-account-audit" || slug === "html-email-template-development" || slug === "html-email-design" || slug === "figma-to-html-email" || slug === "outlook-email-rendering-fix") && (
+                {(slug === "klaviyo-flow-setup" || slug === "klaviyo-account-audit" || slug === "klaviyo-campaign-management" || slug === "klaviyo-account-setup" || slug === "shopify-development" || slug === "transactional-email-templates" || slug === "html-email-template-development" || slug === "html-email-design" || slug === "figma-to-html-email" || slug === "outlook-email-rendering-fix") && (
                     <section className="svc-section" aria-labelledby="svc-tools-title">
                         <div className="container">
                             <header className="hs-header">
@@ -418,15 +418,29 @@ export default async function ServicePage({ slug }: { slug: string }) {
                                         <li><Link href="/tools/klaviyo-roi-calculator/">Klaviyo email revenue and flow ROI calculator</Link></li>
                                         <li><Link href="/blog/klaviyo-browse-abandonment-flow/">Klaviyo browse abandonment flow setup</Link></li>
                                         <li><Link href="/blog/klaviyo-flow-not-sending/">Klaviyo flow not sending: 9 causes and fixes</Link></li>
+                                        <li><Link href="/blog/klaviyo-flow-setup-cost/">What drives Klaviyo flow setup cost</Link></li>
+                                        <li><Link href="/blog/klaviyo-win-back-flow/">Klaviyo win-back flow for Shopify</Link></li>
                                     </>
                                 )}
                                 {slug === "klaviyo-account-audit" && (
-                                    <li><Link href="/tools/klaviyo-roi-calculator/">Klaviyo email revenue and flow ROI calculator</Link></li>
+                                    <>
+                                        <li><Link href="/tools/klaviyo-roi-calculator/">Klaviyo email revenue and flow ROI calculator</Link></li>
+                                        <li><Link href="/blog/how-to-hire-a-klaviyo-expert/">How to hire a Klaviyo expert</Link></li>
+                                    </>
+                                )}
+                                {slug === "klaviyo-campaign-management" && (
+                                    <li><Link href="/blog/klaviyo-segmentation-for-shopify/">Klaviyo segmentation for Shopify</Link></li>
+                                )}
+                                {(slug === "klaviyo-account-setup" || slug === "shopify-development") && (
+                                    <li><Link href="/blog/klaviyo-vs-shopify-email/">Klaviyo vs Shopify Email</Link></li>
                                 )}
                                 {(slug === "html-email-template-development" || slug === "html-email-design" || slug === "figma-to-html-email") && (
                                     <>
                                         <li><Link href="/blog/how-to-write-an-html-email-from-scratch-the-right-way-/">How to write an HTML email from scratch</Link></li>
                                         <li><Link href="/tools/email-size-checker/">Gmail clipping and HTML email size checker</Link></li>
+                                        {slug === "html-email-design" && (
+                                            <li><Link href="/case-studies/investment-programs-passport-legacy/">Passport Legacy sales email case study</Link></li>
+                                        )}
                                     </>
                                 )}
                                 {slug === "outlook-email-rendering-fix" && (
@@ -434,7 +448,11 @@ export default async function ServicePage({ slug }: { slug: string }) {
                                         <li><Link href="/blog/how-to-write-an-html-email-from-scratch-the-right-way-/">How to write an HTML email from scratch</Link></li>
                                         <li><Link href="/blog/why-email-looks-broken-in-outlook/">Why Outlook breaks email layouts</Link></li>
                                         <li><Link href="/blog/fix-html-emails-breaking-in-outlook/">How to fix HTML emails that break in Outlook</Link></li>
+                                        <li><Link href="/case-studies/canadian-choice-windows-doors/">Canadian Choice campaign rebuilt for Outlook</Link></li>
                                     </>
+                                )}
+                                {slug === "transactional-email-templates" && (
+                                    <li><Link href="/case-studies/equipple-transactional-notification-email/">Equipple transactional notification email case study</Link></li>
                                 )}
                             </ul>
                         </div>
