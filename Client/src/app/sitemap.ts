@@ -131,7 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.updatedAt || post.publishedAt || SITE_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.7,
-      ...(post.coverImage ? { images: [abs(post.coverImage) as string] } : {}),
+      ...(post.coverImage ? { images: [abs(hostedSrc(post.coverImage) || post.coverImage) as string] } : {}),
     });
   }
 

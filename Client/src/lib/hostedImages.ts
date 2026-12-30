@@ -21,8 +21,10 @@ const HOSTED: Record<string, { w: number; h: number }> = {
     "b42d8ad4fadd.png": { w: 600, h: 1249 },
     "bdd1c4de9b79.png": { w: 350, h: 98 },
     "cf5ee0d10dde.png": { w: 1200, h: 584 },
+    "e460bb46abd9.png": { w: 1294, h: 674 },
     "efccc46f73e5.png": { w: 1200, h: 660 },
     "f6f715ee6bbe.png": { w: 720, h: 7584 },
+    "fa4abaa9b223.png": { w: 1966, h: 1258 },
 };
 
 export type HostedMedia = { src: string; width?: number; height?: number };

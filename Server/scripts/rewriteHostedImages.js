@@ -18,8 +18,8 @@ const KNOWN = new Set([
     '266be2be8bb2.png', '3f3d52bd7ad0.png', '4c4926408f03.png', '525dd88c7bde.png',
     '5312e73ad12d.png', '5cb5770eae9e.png', '5fa80f379083.png', '86f2a3c4faa5.png',
     '9ae4d7aa00b2.png', '9d78ad0059b7.png', 'aa450a35d879.png', 'b1db1a032cf8.png',
-    'b42d8ad4fadd.png', 'bdd1c4de9b79.png', 'cf5ee0d10dde.png', 'efccc46f73e5.png',
-    'f6f715ee6bbe.png',
+    'b42d8ad4fadd.png', 'bdd1c4de9b79.png', 'cf5ee0d10dde.png', 'e460bb46abd9.png',
+    'efccc46f73e5.png', 'f6f715ee6bbe.png', 'fa4abaa9b223.png',
 ]);
 
 const unknown = new Set();

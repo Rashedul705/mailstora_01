@@ -411,7 +411,7 @@ export const SPOKES: Record<string, ServiceData> = {
         serviceType: "HubSpot email template development",
         summary: "HubSpot drag-and-drop templates with custom, reusable modules.",
         metaTitle: "Custom HubSpot Email Templates & Modules | MailStora",
-        metaDescription: "HubSpot email templates with drag-and-drop areas and reusable HubL modules, so marketers edit freely without breaking the design. Tested in 50+ inboxes.",
+        metaDescription: "Custom HubSpot email templates and HubL modules that marketers can edit, tested across inboxes and matched to your brand. Request a custom quote.",
         eyebrow: "HubSpot Email Templates",
         h1Lead: "Custom HubSpot Email Templates",
         h1Accent: "Built With Reusable Modules",
