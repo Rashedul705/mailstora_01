@@ -26,6 +26,8 @@ In the application settings, navigate to **Environment Variables** and add all t
 - `NEXT_PUBLIC_API_URL`: The URL where your Coolify Express server will be accessible (e.g., `https://mailstora-api.yourdomain.com`).
   - **⚠️ IMPORTANT:** Next.js bakes `NEXT_PUBLIC_` variables at build-time. In Coolify's environment variable settings, make sure to check the **"Build Variable"** (or **"Show on Build"**) option for `NEXT_PUBLIC_API_URL` so that it is injected during the Docker build stage.
 - `IMGBB_API_KEY`: API Key for ImgBB.
+- `REVALIDATE_SECRET`: optional shared secret used by the API to refresh the Next.js blog cache after a post is saved. Set the same value on Client and Server.
+- `INDEXNOW_KEY`: optional. Defaults to the key already hosted at the site root.
 - `EMAIL_USER`: Gmail/SMTP user email.
 - `EMAIL_PASS`: Gmail/SMTP App password.
 - `EMAIL_HOST`: `smtp.gmail.com`

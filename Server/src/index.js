@@ -34,6 +34,8 @@ const app = express();
 app.set('trust proxy', 1);
 const setupReminders = require('./jobs/reminders');
 setupReminders();
+const { setupScheduledPosts } = require('./jobs/publishScheduledPosts');
+setupScheduledPosts();
 
 // View Engine
 app.set('view engine', 'ejs');

@@ -11,6 +11,8 @@ import HomeContact from '../components/HomeContact';
 import HomeLink from "../components/HomeLink";
 import { fetchAllBlogPosts } from "@/lib/blogPosts";
 
+export const revalidate = 3600;
+
 const baseMetadata = (): Metadata => pageMeta("/blog/");
 
 export async function generateMetadata(): Promise<Metadata> {

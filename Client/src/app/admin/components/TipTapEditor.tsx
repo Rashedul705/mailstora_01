@@ -73,10 +73,30 @@ export default function TipTapEditor({ content, onChange, onWordCountChange, onC
     };
 
     const addImage = () => {
-        const url = window.prompt('Image URL');
-        if (url) {
-            editor.chain().focus().setImage({ src: url }).run();
-        }
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = async () => {
+            const file = input.files?.[0];
+            if (!file) return;
+            const formData = new FormData();
+            formData.append('image', file);
+            try {
+                const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001';
+                const res = await fetch(`${API_BASE}/api/admin/blog/upload-image`, {
+                    method: 'POST',
+                    body: formData,
+                    credentials: 'include',
+                });
+                if (!res.ok) throw new Error('upload failed');
+                const data = await res.json();
+                if (data.url) editor.chain().focus().setImage({ src: data.url }).run();
+            } catch {
+                const url = window.prompt('Upload failed. Paste an image URL instead:');
+                if (url) editor.chain().focus().setImage({ src: url }).run();
+            }
+        };
+        input.click();
     };
 
     return (

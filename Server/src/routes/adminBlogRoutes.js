@@ -22,6 +22,10 @@ router.post('/', adminBlogController.createPost);
 // @desc    Upload image to ImgBB
 router.post('/upload-image', upload.single('image'), adminBlogController.uploadImage);
 
+// @route   POST /api/admin/blog/import-guides
+// @desc    Insert built-in SEO guides that are not already in the database
+router.post('/import-guides', adminBlogController.importBuiltinGuides);
+
 // @route   GET /api/admin/blog/:id
 // @desc    Get post for editing
 router.get('/:id', adminBlogController.getPostForEditing);

@@ -1,5 +1,10 @@
 const mongoose = require('mongoose');
 
+const faqItemSchema = new mongoose.Schema({
+  question: { type: String, trim: true, default: '' },
+  answer: { type: String, trim: true, default: '' },
+}, { _id: false });
+
 const postSchema = new mongoose.Schema({
   title: {
     type: String,
@@ -59,6 +64,24 @@ const postSchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  canonical: {
+    type: String,
+    default: '',
+    trim: true,
+  },
+  ogImage: {
+    type: String,
+    default: '',
+  },
+  faqItems: {
+    type: [faqItemSchema],
+    default: [],
+  },
+  relatedSlugs: [{
+    type: String,
+    trim: true,
+    lowercase: true,
+  }],
   readingTime: {
     type: Number,
     default: 1,

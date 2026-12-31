@@ -14,7 +14,8 @@ import { autoLink, topicsIn } from "@/lib/topics";
 import { SOCIALS } from "../../components/Footer";
 import "./post.css";
 import HomeLink from "../../components/HomeLink";
-import { fetchAllBlogPosts, fetchBlogPost, LOCAL_GUIDE_SLUGS } from "@/lib/blogPosts";
+import { fetchAllBlogPosts, fetchBlogPost } from "@/lib/blogPosts";
+import { faqFromHtml, faqHtml, hasFaqHeading, type FaqItem } from "@/lib/blogFaq";
 import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
@@ -43,6 +44,10 @@ type Post = {
     updatedAt?: string;
     metaTitle?: string;
     metaDescription?: string;
+    canonical?: string;
+    ogImage?: string;
+    faqItems?: FaqItem[];
+    relatedSlugs?: string[];
     readingTime?: number;
 };
 
@@ -56,8 +61,14 @@ async function getRelated(post: Post): Promise<Post[]> {
     try {
         const posts = await fetchAllBlogPosts();
         const tags = new Set((post.tags || []).map((t) => t.toLowerCase()));
-        return (posts as Post[])
-            .filter((p) => p.slug !== post.slug)
+        const pool = (posts as Post[]).filter((p) => p.slug !== post.slug);
+        if (post.relatedSlugs?.length) {
+            const picked = post.relatedSlugs
+                .map((slug) => pool.find((p) => p.slug === slug))
+                .filter((p): p is Post => Boolean(p));
+            if (picked.length) return picked.slice(0, 3);
+        }
+        return pool
             .map((p) => ({ p, score: (p.tags || []).filter((t) => tags.has(t.toLowerCase())).length * 2 + (p.category === post.category ? 1 : 0) }))
             .sort((a, b) => b.score - a.score)
             .slice(0, 3)
@@ -67,18 +78,21 @@ async function getRelated(post: Post): Promise<Post[]> {
     }
 }
 
-// Q&A pairs from the post's FAQ section (h3 question followed by its answer) for FAQPage schema
-function faqFrom(html: string) {
-    const start = html.search(/<h2[^>]*>[^<]*(Frequently Asked|FAQ)[^<]*<\/h2>/i);
-    if (start < 0) return [];
-    const part = html.slice(start).split(/<h2/i)[1] ? "<h2" + html.slice(start).split(/<h2/i)[1] : html.slice(start);
-    const out: { q: string; a: string }[] = [];
-    part.replace(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/gi, (_m, q: string, a: string) => {
-        const text = a.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        if (text) out.push({ q: q.replace(/<[^>]+>/g, "").trim(), a: text });
-        return "";
-    });
-    return out;
+function faqsFor(post: Post) {
+    if (post.faqItems?.length) {
+        return post.faqItems
+            .filter((item) => item.question && item.answer)
+            .map((item) => ({ q: item.question, a: item.answer }));
+    }
+    return faqFromHtml(post.content).map((item) => ({ q: item.question, a: item.answer }));
+}
+
+function postCanonical(post: Post) {
+    return post.canonical?.trim() || `https://mailstora.com/blog/${post.slug}/`;
+}
+
+function postShareImage(post: Post) {
+    return post.ogImage || post.coverImage || "";
 }
 
 const TOC_SHOWN = 5; // sections listed before "Show all"
@@ -106,8 +120,9 @@ async function baseGenerateMetadata({ params }: { params: Promise<{ slug: string
     const tpl = await templateMeta("blog", { title: post.title, category: post.category, excerpt: post.excerpt, year: post.publishedAt?.slice(0, 4) });
     const title = post.metaTitle || tpl.title;
     const description = post.metaDescription || tpl.description;
-    const url = `https://mailstora.com/blog/${slug}/`;
-    const images = post.coverImage ? [{ url: post.coverImage, alt: post.title }] : [];
+    const url = postCanonical(post);
+    const share = postShareImage(post);
+    const images = share ? [{ url: share, alt: post.title }] : [];
     return {
         title,
         description,
@@ -146,23 +161,27 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
     if (!post) notFound();
 
     const related = await getRelated(post);
-    const toc0 = withToc(post.content);
+    const faqs = faqsFor(post);
+    const contentWithFaq = faqs.length && !hasFaqHeading(post.content)
+        ? `${post.content}\n${faqHtml(post.faqItems || faqs.map((f) => ({ question: f.q, answer: f.a })))}`
+        : post.content;
+    const toc0 = withToc(contentWithFaq);
     const toc = toc0.toc;
     // Link the first mention of each service topic to its hub page (semantic internal links)
     const html = autoLink(toc0.html);
     const topics = topicsIn(html, [post.title, ...(post.tags || [])]);
-    const faqs = faqFrom(post.content);
-    const words = post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    const words = contentWithFaq.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     const author = post.author?.name || siteConfig.founder.name;
     const date = post.publishedAt ? new Date(post.publishedAt) : null;
-    const url = `https://mailstora.com/blog/${post.slug}/`;
+    const url = postCanonical(post);
+    const shareImage = postShareImage(post);
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": LOCAL_GUIDE_SLUGS.includes(post.slug) ? ["Article", "BlogPosting"] : "BlogPosting",
+        "@type": ["Article", "BlogPosting"],
         headline: post.title,
         description: post.metaDescription || post.excerpt,
-        image: post.coverImage ? (post.coverImage.startsWith("/") ? `https://mailstora.com${post.coverImage}` : post.coverImage) : undefined,
+        image: shareImage ? (shareImage.startsWith("/") ? `https://mailstora.com${shareImage}` : shareImage) : undefined,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
         author: { "@type": "Person", "@id": "https://mailstora.com/#founder", name: author, url: "https://mailstora.com/about/", sameAs: Object.values(siteConfig.founder.socials) },
@@ -180,15 +199,6 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
     const faqLd = faqs.length
         ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
         : null;
-    const crumbLd = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://mailstora.com/" },
-            { "@type": "ListItem", position: 2, name: "Blog", item: "https://mailstora.com/blog/" },
-            { "@type": "ListItem", position: 3, name: post.title, item: url },
-        ],
-    };
     // Sidebar: services this article covers first, then the core services
     const covered = topics.map((t) => t.slug);
     const sidebar = [...SIDEBAR_SERVICES.filter((s) => covered.includes(s.href.slice(1, -1))), ...SIDEBAR_SERVICES.filter((s) => !covered.includes(s.href.slice(1, -1)))];
@@ -198,7 +208,6 @@ export default async function SinglePostPage({ params }: { params: Promise<{ slu
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />}
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd).replace(/</g, "\\u003c") }} />
             <Navbar />
             <main id="main-content" className="main bp">
                 {/* ── Header: title and meta on the left, featured image on the right ── */}
@@ -384,10 +393,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!post) return meta;
     const title = post.metaTitle || meta.title;
     const description = post.metaDescription || meta.description;
+    const canonical = postCanonical(post);
+    const share = postShareImage(post);
     return {
         ...meta,
         title,
         description,
-        openGraph: { ...(meta.openGraph || {}), title: title as string, description: description as string },
+        alternates: { ...(meta.alternates || {}), canonical },
+        openGraph: {
+            ...(meta.openGraph || {}),
+            title: title as string,
+            description: description as string,
+            url: canonical,
+            ...(share ? { images: [{ url: share, alt: post.title }] } : {}),
+        },
     };
 }
