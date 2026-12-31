@@ -96,6 +96,19 @@ export const blogApi = {
     return res.json();
   },
 
+  importBuiltinGuides: async (token: string) => {
+    const res = await fetch(`${API_URL}/admin/blog/import-guides`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({})
+    });
+    if (!res.ok) throw new Error('Failed to import guides');
+    return res.json();
+  },
+
   uploadImage: async (token: string, file: File) => {
     const formData = new FormData();
     formData.append('image', file);

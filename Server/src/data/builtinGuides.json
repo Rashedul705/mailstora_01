@@ -1,0 +1,669 @@
+[
+  {
+    "title": "How to Set Up Klaviyo Flows for Shopify & E-commerce (Welcome, Abandoned Cart, Browse & Post-Purchase)",
+    "slug": "klaviyo-flows-shopify-ecommerce-setup",
+    "excerpt": "Set up the four Klaviyo flows most Shopify stores need first: welcome, abandoned cart, browse abandonment and post-purchase. This guide gives the trigger, filters, timing and emails for each flow.",
+    "content": "<p><strong>Short answer:</strong> connect Shopify to Klaviyo, then build four live flows in this order: welcome series, abandoned cart, browse abandonment and post-purchase. Each flow needs a clear trigger, filters that stop the flow after a purchase, and emails that still work in Outlook and on mobile.</p>\n<p>MailStora sets these flows up in the client account. The same structure is below so a store owner or marketer can check what is already live. For done-for-you setup, see <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a> and <a href=\"/klaviyo-account-setup/\">Klaviyo account setup</a>.</p>\n\n<h2>What Klaviyo flows should a Shopify store set up first?</h2>\n<p>Start with welcome, abandoned cart, browse abandonment and post-purchase. Those four cover a new subscriber, a shopper who left checkout, a shopper who viewed a product, and a customer who already bought. Win-back and replenishment can come after these four are live and tested.</p>\n\n<h2>How do you connect Shopify to Klaviyo before building flows?</h2>\n<p>Install the Klaviyo Shopify app, confirm that Placed Order, Started Checkout, Viewed Product and Active on Site events are arriving, and turn on the signup form that feeds the welcome flow. If the account is new, finish <a href=\"/klaviyo-account-setup/\">account setup</a> first: users, sending domain, list migration and consent.</p>\n<ul>\n<li>Confirm the Shopify integration shows recent checkout and order events.</li>\n<li>Use a dedicated list or the default newsletter list for form subscribers.</li>\n<li>Record email consent on the form. SMS needs its own consent if you add texts later.</li>\n<li>Authenticate the sending domain before you send flow emails at volume. See the <a href=\"/blog/email-deliverability-spf-dkim-dmarc-klaviyo/\">SPF, DKIM and DMARC guide</a>.</li>\n</ul>\n\n<h2>How do you set up a Klaviyo welcome series?</h2>\n<p>Trigger the welcome flow when someone is added to the signup list. Send the first email immediately, then 2 to 4 follow-ups over about a week. Exit the flow if the person places an order, so a new customer does not keep getting first-order emails.</p>\n<ol>\n<li>Email 1, immediately: deliver the promised offer, say what the brand sells, and link to bestsellers.</li>\n<li>Email 2, after 1 day: brand story, proof and the products people buy first.</li>\n<li>Email 3, after 2 to 3 days: answer common objections such as shipping, sizing or ingredients.</li>\n<li>Email 4, after 2 days: a last reminder of the offer if it has not been used.</li>\n</ol>\n<p>Keep each email short, with one main button. Test the template in Gmail, Outlook and Apple Mail before the flow goes live.</p>\n\n<h2>How do you set up a Klaviyo abandoned cart flow?</h2>\n<p>Trigger abandoned cart from Started Checkout, not from a generic site visit. Wait about 30 to 60 minutes for the first email, then send one or two reminders. Filter out anyone who has placed an order since starting checkout.</p>\n<ul>\n<li>Show the products left in the cart with image, name and a return-to-checkout link.</li>\n<li>Do not send the flow to people who already purchased the same checkout.</li>\n<li>Keep the first email useful even if the discount is small or absent. The product reminder is the main job.</li>\n<li>Check that dynamic product blocks still render when a product is unpublished.</li>\n</ul>\n<p>A related guide covers timing and examples: <a href=\"/blog/klaviyo-abandoned-cart-flow/\">Klaviyo abandoned cart flow</a>.</p>\n\n<h2>How do you set up Klaviyo browse abandonment?</h2>\n<p>Trigger browse abandonment from Viewed Product. Wait a few hours, then send one reminder of the product that was viewed. Exclude people who started checkout or placed an order, so browse emails do not overlap cart emails.</p>\n<p>Browse flows work best with a short delay, a single product block and a clear link back to that product page. If the catalogue is large, limit the flow to viewed products that are still in stock.</p>\n\n<h2>How do you set up a Klaviyo post-purchase flow?</h2>\n<p>Trigger post-purchase from Placed Order. The first email can confirm what happens next, then later emails can ask for a review, share care instructions or suggest a related product. Do not treat post-purchase as another sales blast on day one.</p>\n<ol>\n<li>Day 0 or 1: thank-you and what to expect with shipping or delivery.</li>\n<li>After delivery: how to use the product and a review request.</li>\n<li>Later: a related product or replenishment reminder if the catalogue supports it.</li>\n</ol>\n<p>If you also send SMS, keep texts for moments where a short reminder is enough, and collect SMS consent separately. See <a href=\"/klaviyo-sms-campaigns/\">SMS campaigns</a>.</p>\n<p>After those four flows are stable, add a lapsed-customer path: <a href=\"/blog/klaviyo-win-back-flow/\">Klaviyo win-back flow</a>. Campaign audiences should follow <a href=\"/blog/klaviyo-segmentation-for-shopify/\">Klaviyo segmentation for Shopify</a>.</p>\n\n<h2>Which filters and checks matter before a flow goes live?</h2>\n<p>Every revenue flow should stop when the person buys, skip unsubscribed profiles, and use emails that have been tested. Preview the flow with a real Shopify event, not only a manual preview.</p>\n<ul>\n<li>Flow filters: has not placed an order since starting this flow, where that rule fits.</li>\n<li>Smart sending: decide whether a person can receive a campaign and a flow email on the same day.</li>\n<li>UTM tags: keep campaign and flow traffic readable in analytics.</li>\n<li>Forms: the welcome flow only works if the <a href=\"/klaviyo-signup-forms/\">signup form</a> adds people to the right list.</li>\n</ul>\n\n<h2>Frequently Asked Questions</h2>\n<h3>What is the best order to build Klaviyo flows?</h3>\n<p>Build welcome first, then abandoned cart, then browse abandonment, then post-purchase. That order follows the customer from signup to first order and the next order.</p>\n<h3>Should abandoned cart start from Added to Cart or Started Checkout?</h3>\n<p>Started Checkout is the usual trigger because it means the shopper entered checkout. Added to Cart can create extra emails for people who were only browsing the cart.</p>\n<h3>Can these flows run on a store that is not Shopify?</h3>\n<p>Yes, if the store sends the matching events into Klaviyo. The trigger names can differ, but the welcome, cart, browse and post-purchase jobs stay the same.</p>\n<h3>Does MailStora set these flows up in the client account?</h3>\n<p>Yes. Flow setup is a custom quote. MailStora builds the triggers, filters, timing and emails in the live Klaviyo account and checks rendering before handoff.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-hero.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "Shopify",
+      "flows",
+      "automation",
+      "abandoned cart",
+      "welcome series"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-27T12:00:00.000Z",
+    "updatedAt": "2026-12-27T12:00:00.000Z",
+    "metaTitle": "How to Set Up Klaviyo Flows for Shopify | MailStora",
+    "metaDescription": "Set up Klaviyo welcome, abandoned cart, browse abandonment and post-purchase flows for Shopify. Triggers, filters, timing and the emails each flow needs.",
+    "canonical": "https://mailstora.com/blog/klaviyo-flows-shopify-ecommerce-setup/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-hero.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "What is the best order to build Klaviyo flows?",
+        "answer": "Build welcome first, then abandoned cart, then browse abandonment, then post-purchase. That order follows the customer from signup to first order and the next order."
+      },
+      {
+        "question": "Should abandoned cart start from Added to Cart or Started Checkout?",
+        "answer": "Started Checkout is the usual trigger because it means the shopper entered checkout. Added to Cart can create extra emails for people who were only browsing the cart."
+      },
+      {
+        "question": "Can these flows run on a store that is not Shopify?",
+        "answer": "Yes, if the store sends the matching events into Klaviyo. The trigger names can differ, but the welcome, cart, browse and post-purchase jobs stay the same."
+      },
+      {
+        "question": "Does MailStora set these flows up in the client account?",
+        "answer": "Yes. Flow setup is a custom quote. MailStora builds the triggers, filters, timing and emails in the live Klaviyo account and checks rendering before handoff."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo Account Audit Checklist: 30+ Things to Fix Before Scaling Campaigns",
+    "slug": "klaviyo-account-audit-checklist",
+    "excerpt": "Use this 30+ point Klaviyo audit checklist before you send more campaigns. It covers account setup, forms, flows, segments, templates, deliverability and reporting.",
+    "content": "<p><strong>Short answer:</strong> audit the Klaviyo account before you increase campaign volume. Check that the store integration, consent, core flows, engaged segments, templates and sending domain are sound. Scaling a broken setup usually sends more email to the wrong people, or to spam.</p>\n<p>MailStora runs this as a <a href=\"/klaviyo-account-audit/\">Klaviyo account audit</a>. The checklist below is the same set of checks, written so a team can review the account themselves.</p>\n\n<h2>Why audit a Klaviyo account before scaling campaigns?</h2>\n<p>Campaign volume magnifies whatever the account already does. If the welcome flow is off, the engaged segment is too wide, or the domain is not authenticated, more sends create more unsubscribes, spam complaints and missed sales. An audit finds those issues first.</p>\n\n<h2>What should you check in Klaviyo account setup?</h2>\n<ol>\n<li>Shopify or store integration is connected and recent events are arriving.</li>\n<li>Placed Order, Started Checkout and Viewed Product events match real store activity.</li>\n<li>User roles are limited to people who need access.</li>\n<li>Brand colours, logo and default sender name are consistent.</li>\n<li>The from-address uses a domain the brand controls.</li>\n<li>Lists and segments are named clearly enough for another person to use.</li>\n<li>Historical contacts were imported with consent status intact. See <a href=\"/klaviyo-account-setup/\">Klaviyo account setup</a>.</li>\n</ol>\n\n<h2>What should you check on signup forms?</h2>\n<ol start=\"8\">\n<li>At least one live form collects email consent.</li>\n<li>The form adds people to the list that triggers the welcome flow.</li>\n<li>The mobile form is usable and does not cover the whole screen without a close button.</li>\n<li>The offer on the form matches the first welcome email.</li>\n<li>SMS signup, if used, asks for SMS consent separately. See <a href=\"/klaviyo-signup-forms/\">sign-up forms</a>.</li>\n</ol>\n\n<h2>Which flows must be live and correctly filtered?</h2>\n<ol start=\"13\">\n<li>Welcome series is live and exits after purchase.</li>\n<li>Abandoned cart triggers from checkout and excludes people who already ordered.</li>\n<li>Browse abandonment does not overlap the cart flow.</li>\n<li>Post-purchase is live and does not repeat the welcome offer.</li>\n<li>Win-back exists, or there is a written reason it does not.</li>\n<li>Each flow email has a working button and product links.</li>\n<li>Flow emails have been previewed on mobile. See <a href=\"/klaviyo-flow-setup/\">flow setup</a>.</li>\n</ol>\n\n<h2>How should campaigns and segments be reviewed?</h2>\n<ol start=\"20\">\n<li>Campaigns are not sent to the entire list by default. Segment rules are in <a href=\"/blog/klaviyo-segmentation-for-shopify/\">Klaviyo segmentation for Shopify</a>.</li>\n<li>An engaged segment exists, based on recent opens, clicks or purchases.</li>\n<li>Unengaged profiles are excluded or suppressed.</li>\n<li>Recent campaigns have a clear audience, offer and send time.</li>\n<li>Subject lines and preview text are filled in.</li>\n<li>Campaign reports are reviewed after each send. See <a href=\"/klaviyo-campaign-management/\">email campaigns</a>.</li>\n</ol>\n\n<h2>What template and deliverability checks belong in the audit?</h2>\n<ol start=\"26\">\n<li>Core templates render in Gmail, Outlook and Apple Mail.</li>\n<li>Images have alt text and the email still makes sense if images are blocked.</li>\n<li>The sending domain has SPF, DKIM and DMARC. See <a href=\"/email-deliverability/\">email deliverability</a>.</li>\n<li>Spam complaints and bounce rates are reviewed, not ignored.</li>\n<li>Unsubscribe links work in a real inbox.</li>\n<li>SMS, if enabled, has consent, quiet hours and a clear opt-out. See <a href=\"/klaviyo-sms-campaigns/\">SMS campaigns</a>.</li>\n</ol>\n\n<h2>What should the audit produce?</h2>\n<p>The useful output is a prioritised list: what is broken now, what should be fixed before the next campaign, and what can wait. Do not scale send volume until the core flows, engaged segment and authentication checks pass.</p>\n<p>If the account also needs lifecycle work outside Klaviyo, that belongs under <a href=\"/email-automations/\">email automations</a>.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>How many points should a Klaviyo audit cover?</h3>\n<p>A useful audit covers more than 30 checks across setup, forms, flows, segments, templates, deliverability and reporting. A shorter review often misses the issue that is actually limiting campaigns.</p>\n<h3>Should you audit before or after a redesign?</h3>\n<p>Audit first. A new template will not fix a missing cart flow, a weak engaged segment or an unauthenticated domain.</p>\n<h3>Can an audit be done without changing the live account?</h3>\n<p>Yes. The first pass is read-only. Fixes are a separate step after the findings are agreed.</p>\n<h3>How is a MailStora Klaviyo audit priced?</h3>\n<p>It is a custom quote, discussed per project after a review of the account and store.</p>",
+    "coverImage": "/images/media/generated/klaviyo-campaign-management-hero.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "audit",
+      "checklist",
+      "campaigns",
+      "deliverability",
+      "flows"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-27T12:00:00.000Z",
+    "updatedAt": "2026-12-27T12:00:00.000Z",
+    "metaTitle": "Klaviyo Account Audit Checklist: 30+ Checks | MailStora",
+    "metaDescription": "A 30+ point Klaviyo account audit checklist covering setup, forms, flows, segments, templates, deliverability and reporting before you scale campaigns.",
+    "canonical": "https://mailstora.com/blog/klaviyo-account-audit-checklist/",
+    "ogImage": "/images/media/generated/klaviyo-campaign-management-hero.webp",
+    "readingTime": 10,
+    "faqItems": [
+      {
+        "question": "How many points should a Klaviyo audit cover?",
+        "answer": "A useful audit covers more than 30 checks across setup, forms, flows, segments, templates, deliverability and reporting. A shorter review often misses the issue that is actually limiting campaigns."
+      },
+      {
+        "question": "Should you audit before or after a redesign?",
+        "answer": "Audit first. A new template will not fix a missing cart flow, a weak engaged segment or an unauthenticated domain."
+      },
+      {
+        "question": "Can an audit be done without changing the live account?",
+        "answer": "Yes. The first pass is read-only. Fixes are a separate step after the findings are agreed."
+      },
+      {
+        "question": "How is a MailStora Klaviyo audit priced?",
+        "answer": "It is a custom quote, discussed per project after a review of the account and store."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Email Deliverability Guide: SPF, DKIM, DMARC & Primary Inbox Placement for Klaviyo",
+    "slug": "email-deliverability-spf-dkim-dmarc-klaviyo",
+    "excerpt": "Set up SPF, DKIM and DMARC for Klaviyo, then check the sending habits that affect primary inbox placement. This guide explains what each record does and how to verify it.",
+    "content": "<p><strong>Short answer:</strong> authenticate the Klaviyo sending domain with SPF, DKIM and DMARC, send from that branded domain, and keep the list limited to people who asked for email. Authentication does not guarantee the primary inbox, but without it Gmail and Yahoo have a clear reason to filter or reject the mail.</p>\n<p>MailStora handles this as <a href=\"/email-deliverability/\">email deliverability</a> work. The steps below are the checks a store can verify in DNS and in Klaviyo.</p>\n\n<h2>What do SPF, DKIM and DMARC do?</h2>\n<p>SPF lists the servers allowed to send mail for a domain. DKIM adds a cryptographic signature so the receiver can confirm the message was not altered and was signed by the domain. DMARC tells receivers what to do when SPF or DKIM fails, and where to send reports.</p>\n<p>For Klaviyo, the branded sending domain should pass DKIM, and DMARC should align with that domain. A default shared sending domain is weaker for a brand that wants consistent inbox placement.</p>\n\n<h2>How do you set up a branded sending domain in Klaviyo?</h2>\n<ol>\n<li>In Klaviyo, add the domain or subdomain the brand will send from, such as <code>send.example.com</code> or the root domain if that is the chosen setup.</li>\n<li>Copy the DNS records Klaviyo provides. These usually include DKIM records and any required supporting records.</li>\n<li>Add the records at the DNS host. Do not create a second conflicting SPF record; merge includes into the existing SPF record if one already exists.</li>\n<li>Wait for DNS to propagate, then use Klaviyo’s verify step.</li>\n<li>Send a test to Gmail and check the message details for SPF, DKIM and DMARC results.</li>\n</ol>\n<p>A related walkthrough is <a href=\"/blog/dmarc-setup-klaviyo/\">DMARC setup for Klaviyo</a>.</p>\n\n<h2>How do you check SPF for Klaviyo?</h2>\n<p>Look up the TXT records for the sending domain and confirm there is one SPF record. That record must include the services that send mail for the domain, including Klaviyo if Klaviyo sends as that domain. Two SPF records on the same host cause SPF to fail.</p>\n<p>After a test send, Gmail’s “Show original” view should show SPF as pass for the authenticated setup. If SPF fails, check for a missing include, a duplicate record, or mail still going out from an old provider.</p>\n\n<h2>How do you check DKIM for Klaviyo?</h2>\n<p>Klaviyo provides the DKIM hostnames and values. After they are published, Klaviyo should show the domain as verified. In a received message, DKIM should pass and the signing domain should match the brand’s sending domain.</p>\n<p>If DKIM fails, the usual causes are a mistyped record, a DNS host that added the domain name twice, or a flow still sending from an unverified address.</p>\n\n<h2>How do you set DMARC without blocking your own mail?</h2>\n<p>Start with a DMARC record at <code>_dmarc</code> on the organisational domain. A common first policy is <code>p=none</code> with a reporting address, so you can see who is sending as the domain. After legitimate mail is aligned, move to <code>quarantine</code> or <code>reject</code>.</p>\n<p>DMARC passes when either SPF or DKIM passes and aligns with the visible from-domain. For Klaviyo, DKIM alignment is the usual path once the branded domain is verified.</p>\n\n<h2>What else affects primary inbox placement?</h2>\n<p>Authentication is required, but mailbox providers also watch complaints, bounces, engagement and list quality. A perfectly authenticated domain can still land in spam if the list is old or the mail is unwanted.</p>\n<ul>\n<li>Send campaigns to engaged segments, not the whole list by default.</li>\n<li>Remove or suppress hard bounces and repeated non-engagers.</li>\n<li>Warm a new domain before high volume. See <a href=\"/blog/klaviyo-sending-domain-warm-up/\">Klaviyo sending domain warm-up</a>.</li>\n<li>Keep templates clean and tested. Broken HTML is a separate problem from authentication. See <a href=\"/outlook-email-rendering-fix/\">Outlook rendering fixes</a>.</li>\n<li>Make unsubscribe easy and honour it.</li>\n</ul>\n\n<h2>How do you know if mail is reaching the primary inbox?</h2>\n<p>Send tests to Gmail, Outlook and Yahoo and note the folder, not only whether the message arrived. Check Klaviyo bounce and spam complaint reports after real campaigns. Google Postmaster Tools can show domain reputation for Gmail if the domain has enough volume.</p>\n<p>If authentication passes and placement is still poor, audit the list and the flows before changing DNS again. An <a href=\"/klaviyo-account-audit/\">account audit</a> is the usual next step.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Does Klaviyo set up SPF, DKIM and DMARC automatically?</h3>\n<p>Klaviyo provides the records for a branded sending domain, but someone still has to publish them in DNS and verify the domain. DMARC is added on the domain, not only inside Klaviyo.</p>\n<h3>Is DMARC required to send from Klaviyo?</h3>\n<p>Gmail and Yahoo expect bulk senders to authenticate with SPF or DKIM and to publish DMARC. A brand that sends regularly should treat DMARC as required, not optional.</p>\n<h3>Will SPF, DKIM and DMARC put every email in the primary inbox?</h3>\n<p>No. They prove the mail is authorised. Inbox placement still depends on consent, engagement, complaints and the content of the mail.</p>\n<h3>How is MailStora deliverability work priced?</h3>\n<p>It is a custom quote, discussed per project after a review of the domain, DNS and Klaviyo sending setup.</p>",
+    "coverImage": "/images/media/generated/blog-dmarc-setup-klaviyo.webp",
+    "category": "Tutorial",
+    "tags": [
+      "deliverability",
+      "SPF",
+      "DKIM",
+      "DMARC",
+      "Klaviyo",
+      "inbox placement"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-27T12:00:00.000Z",
+    "updatedAt": "2026-12-27T12:00:00.000Z",
+    "metaTitle": "Klaviyo SPF, DKIM & DMARC Deliverability Guide | MailStora",
+    "metaDescription": "Set up SPF, DKIM and DMARC for Klaviyo and check primary inbox placement. What each record does, how to verify it, and which sending habits still matter.",
+    "canonical": "https://mailstora.com/blog/email-deliverability-spf-dkim-dmarc-klaviyo/",
+    "ogImage": "/images/media/generated/blog-dmarc-setup-klaviyo.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "Does Klaviyo set up SPF, DKIM and DMARC automatically?",
+        "answer": "Klaviyo provides the records for a branded sending domain, but someone still has to publish them in DNS and verify the domain. DMARC is added on the domain, not only inside Klaviyo."
+      },
+      {
+        "question": "Is DMARC required to send from Klaviyo?",
+        "answer": "Gmail and Yahoo expect bulk senders to authenticate with SPF or DKIM and to publish DMARC. A brand that sends regularly should treat DMARC as required, not optional."
+      },
+      {
+        "question": "Will SPF, DKIM and DMARC put every email in the primary inbox?",
+        "answer": "No. They prove the mail is authorised. Inbox placement still depends on consent, engagement, complaints and the content of the mail."
+      },
+      {
+        "question": "How is MailStora deliverability work priced?",
+        "answer": "It is a custom quote, discussed per project after a review of the domain, DNS and Klaviyo sending setup."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "How Much Does Klaviyo Management Cost? Agency, Freelancer & Retainer Pricing (2026)",
+    "slug": "klaviyo-management-cost",
+    "excerpt": "Klaviyo management is usually priced as a monthly retainer, a project fee or a freelance hourly rate. This guide compares realistic 2026 market ranges and explains what changes the quote. MailStora pricing stays a custom quote.",
+    "content": "<p><strong>Short answer:</strong> in 2026, ongoing Klaviyo management commonly falls in three market bands: freelancers often quote about $50 to $150 an hour or $800 to $2,500 a month for light campaign work; specialist agencies often quote about $2,000 to $8,000 a month for flows, campaigns and reporting; larger retainers can run higher when SMS, design and weekly sends are included. MailStora does not publish a fixed management price. Every engagement is a <a href=\"/pricing/\">custom quote</a>.</p>\n<p>Use the ranges below as market context, not as a MailStora rate card. Scope, list size, send volume and whether templates already exist change the number more than the word “Klaviyo” does. For a scoped quote, <a href=\"/contact/\">contact MailStora</a> or start with a <a href=\"/klaviyo-account-audit/\">Klaviyo account audit</a>.</p>\n\n<h2>What does Klaviyo management usually include?</h2>\n<p>Management is the ongoing work after the account exists: campaign calendar, segmentation, flow checks, template QA, reporting and list hygiene. Setup is a separate project. A cheap retainer that only “sends the newsletter” is not the same job as a retainer that owns flows, campaigns and deliverability.</p>\n<ul>\n<li>Campaign planning, build, QA and send</li>\n<li>Flow monitoring: welcome, cart, browse, post-purchase, win-back</li>\n<li>Segment and suppression rules</li>\n<li>Template updates and rendering checks</li>\n<li>Monthly reporting on revenue, clicks and list health</li>\n</ul>\n\n<h2>How do agency, freelancer and retainer prices compare?</h2>\n<table>\n<thead><tr><th>Option</th><th>Typical 2026 market range</th><th>Best fit</th><th>Watch-outs</th></tr></thead>\n<tbody>\n<tr><td>Freelance Klaviyo specialist</td><td>$50–$150/hour, or $800–$2,500/month for light work</td><td>Small stores that already have flows live</td><td>Coverage gaps, limited design or QA time</td></tr>\n<tr><td>Specialist email or Klaviyo agency</td><td>$2,000–$8,000/month</td><td>Shopify brands that want campaigns and flows owned</td><td>Retainers that exclude template rebuilds or SMS</td></tr>\n<tr><td>Full-service growth agency</td><td>$6,000–$15,000+/month</td><td>Brands bundling email with ads or creative</td><td>Email can become a junior task inside a larger retainer</td></tr>\n<tr><td>Project fee, not a retainer</td><td>Quoted per setup, audit or template pack</td><td>One-time flow builds or account repairs</td><td>No ongoing calendar unless a retainer follows</td></tr>\n</tbody>\n</table>\n<p>These are public market ranges gathered from typical agency and freelance offers. They are not MailStora prices. Ask any provider what is excluded: custom HTML, SMS, pop-up rebuilds, migration and extra revision rounds.</p>\n\n<h2>What changes a Klaviyo management quote?</h2>\n<ol>\n<li><strong>List size and send volume.</strong> A 8,000-profile store is not the same operating load as a 200,000-profile store.</li>\n<li><strong>Flow maturity.</strong> Repairing broken triggers costs more in month one than maintaining flows that already work.</li>\n<li><strong>Creative load.</strong> A weekly custom campaign needs design and HTML time. A reused modular template does not.</li>\n<li><strong>Channels.</strong> Email-only is narrower than email plus SMS.</li>\n<li><strong>Access and reporting.</strong> Stakeholders who want weekly calls and custom dashboards add time.</li>\n</ol>\n<p>Klaviyo’s own software fee is separate. Platform pricing depends on contacts and SMS credits. Management fees pay for the people running the account, not for Klaviyo itself.</p>\n\n<h2>Should a store buy a retainer or a project?</h2>\n<p>Buy a project when the account needs a defined repair: setup, audit, flow build or template rebuild. Buy a retainer when someone must own the calendar every week. Many brands start with an audit, then a flow project, then a retainer once the foundations are live.</p>\n<p>Estimate the revenue side with the free <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo email revenue and flow ROI calculator</a>. It uses store inputs and benchmark splits. It does not quote MailStora fees.</p>\n<p>A one-time build is a different quote from a retainer. See <a href=\"/blog/klaviyo-flow-setup-cost/\">Klaviyo flow setup cost</a> for the factors that change a project quote.</p>\n\n<h2>How does MailStora price Klaviyo management?</h2>\n<p>MailStora prices Klaviyo management as a custom quote after reviewing the store, list, current flows and campaign cadence. There is no public package price on this site. Related work includes <a href=\"/klaviyo-campaign-management/\">campaign management</a>, <a href=\"/klaviyo-flow-setup/\">flow setup</a> and <a href=\"/klaviyo-account-setup/\">account setup</a>.</p>\n\n<h2>Checklist before you accept a management quote</h2>\n<ul>\n<li>The proposal lists flows, campaigns per month and whether SMS is included.</li>\n<li>Template design and HTML fixes are either included or priced separately.</li>\n<li>You keep admin ownership of the Klaviyo account.</li>\n<li>Reporting names the metrics: attributed revenue, click rate, unsubscribe rate, spam complaints.</li>\n<li>The provider will not send to the full list by default.</li>\n</ul>\n\n<h2>Frequently Asked Questions</h2>\n<h3>How much does a Klaviyo agency cost per month?</h3>\n<p>Specialist agencies commonly quote about $2,000 to $8,000 a month in 2026, depending on campaign volume, flows and creative. MailStora quotes each account after a review.</p>\n<h3>Is a freelancer cheaper than an agency for Klaviyo?</h3>\n<p>Often yes on paper. The tradeoff is coverage, design support and who notices a broken flow while the freelancer is on another project.</p>\n<h3>Does Klaviyo management include the Klaviyo subscription?</h3>\n<p>No. The software bill is paid to Klaviyo. Management is the service fee for running the account.</p>\n<h3>What does MailStora charge for Klaviyo management?</h3>\n<p>A custom quote, discussed per project. Request a quote or book a consultation with the store URL and current Klaviyo setup.</p>",
+    "coverImage": "/images/media/generated/klaviyo-campaign-management-hero.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "pricing",
+      "retainer",
+      "agency",
+      "klaviyo management"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "updatedAt": "2026-12-28T12:00:00.000Z",
+    "metaTitle": "Klaviyo Management Cost & Retainer Pricing | MailStora",
+    "metaDescription": "Klaviyo management cost in 2026: agency, freelancer and retainer ranges, what changes a quote, and why MailStora prices each project as a custom quote.",
+    "canonical": "https://mailstora.com/blog/klaviyo-management-cost/",
+    "ogImage": "/images/media/generated/klaviyo-campaign-management-hero.webp",
+    "readingTime": 11,
+    "faqItems": [
+      {
+        "question": "How much does a Klaviyo agency cost per month?",
+        "answer": "Specialist agencies commonly quote about $2,000 to $8,000 a month in 2026, depending on campaign volume, flows and creative. MailStora quotes each account after a review."
+      },
+      {
+        "question": "Is a freelancer cheaper than an agency for Klaviyo?",
+        "answer": "Often yes on paper. The tradeoff is coverage, design support and who notices a broken flow while the freelancer is on another project."
+      },
+      {
+        "question": "Does Klaviyo management include the Klaviyo subscription?",
+        "answer": "No. The software bill is paid to Klaviyo. Management is the service fee for running the account."
+      },
+      {
+        "question": "What does MailStora charge for Klaviyo management?",
+        "answer": "A custom quote, discussed per project. Request a quote or book a consultation with the store URL and current Klaviyo setup."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Best Klaviyo Agencies for Shopify Brands in 2026 (Compared by Fit & Scope)",
+    "slug": "best-klaviyo-agencies-for-shopify",
+    "excerpt": "The best Klaviyo agency for a Shopify brand is the one whose scope matches the account: flows, campaigns, templates, deliverability or a full retainer. This comparison ranks fit, not a paid leaderboard.",
+    "content": "<p><strong>Short answer:</strong> pick a Klaviyo agency by the job you need done, not by a generic “top 10” badge. Shopify brands usually need one of four fits: account and flow setup, ongoing campaign management, custom template development, or a full retention retainer. MailStora is a founder-led Klaviyo and email agency. Pricing is a custom quote. This page compares agency types and the questions that separate a good fit from a mismatch.</p>\n<p><strong>Disclosure:</strong> MailStora is one of the providers a Shopify brand can hire. The comparison below is by scope. It is not a paid ranking and it does not invent client results for other firms.</p>\n\n<h2>What should a Shopify brand look for in a Klaviyo agency?</h2>\n<ul>\n<li>Shopify events actually used: Viewed Product, Started Checkout, Placed Order</li>\n<li>Flows filtered so buyers exit welcome and cart sequences</li>\n<li>Campaigns sent to engaged segments, not the whole list by default</li>\n<li>Templates that still work in Outlook and on mobile</li>\n<li>Clear ownership: you keep the Klaviyo account</li>\n</ul>\n<p>If the agency cannot explain the trigger and filter for abandoned cart, keep looking. Start with <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a> if the foundations are missing.</p>\n\n<h2>Which Klaviyo agency types fit Shopify brands?</h2>\n<table>\n<thead><tr><th>Agency type</th><th>Best for</th><th>Typical scope</th><th>Less ideal when</th></tr></thead>\n<tbody>\n<tr><td>Founder-led Klaviyo specialist (MailStora)</td><td>Brands that want direct senior execution</td><td>Flows, campaigns, audits, templates, deliverability</td><td>You need a 20-person creative department on site</td></tr>\n<tr><td>Retention / lifecycle agency</td><td>Stores with budget for a monthly retainer</td><td>Calendar, SMS, testing, reporting</td><td>You only need a one-time flow build</td></tr>\n<tr><td>Shopify Plus implementation partner</td><td>Complex store builds plus email</td><td>Theme, apps, Klaviyo connection</td><td>The store is already built and email is the gap</td></tr>\n<tr><td>Template or production studio</td><td>Brands with strategy in-house</td><td>HTML templates and campaign builds</td><td>Nobody owns segmentation or flow logic</td></tr>\n<tr><td>Freelance Klaviyo operator</td><td>Small catalogues and lighter send volume</td><td>Hands-on account work</td><td>You need design, QA and backup coverage</td></tr>\n</tbody>\n</table>\n\n<h2>How should a Shopify brand shortlist agencies?</h2>\n<ol>\n<li>Write the job in one sentence: “build four flows”, “run weekly campaigns”, or “rebuild Outlook-broken templates”.</li>\n<li>Ask for a sample flow map, not only campaign screenshots.</li>\n<li>Ask who writes the HTML and who tests Outlook.</li>\n<li>Ask whether the quoted fee includes revisions, SMS and pop-ups.</li>\n<li>Confirm you remain the account owner.</li>\n</ol>\n<p>For cost context, read <a href=\"/blog/klaviyo-management-cost/\">how much Klaviyo management costs</a>. For platform choice, read <a href=\"/blog/klaviyo-vs-omnisend-for-shopify/\">Klaviyo vs Omnisend for Shopify</a>. For a hiring checklist, read <a href=\"/blog/how-to-hire-a-klaviyo-expert/\">how to hire a Klaviyo expert</a>.</p>\n\n<h2>Where MailStora fits</h2>\n<p>MailStora builds Klaviyo flows, campaigns, forms, audits and custom templates for ecommerce brands, with Shopify as the most common store connection. Work is founder-led. Every project is a custom quote. See <a href=\"/klaviyo-campaign-management/\">campaign management</a>, <a href=\"/klaviyo-account-audit/\">account audit</a> and <a href=\"/portfolio/\">the portfolio</a>.</p>\n\n<h2>Red flags in a Klaviyo agency pitch</h2>\n<ul>\n<li>Guaranteed revenue numbers with no access to the account</li>\n<li>A retainer that never mentions flow filters or engaged segments</li>\n<li>Templates shown only as images, with no Outlook or mobile check</li>\n<li>A request to send from a shared agency account instead of yours</li>\n</ul>\n\n<h2>Frequently Asked Questions</h2>\n<h3>What is the best Klaviyo agency for a Shopify store?</h3>\n<p>The best fit is the agency whose scope matches the gap: setup, flows, campaigns, templates or a full retainer. Ask for the trigger, filter and QA process before you compare logos.</p>\n<h3>Should a Shopify brand hire a Klaviyo agency or a freelancer?</h3>\n<p>A freelancer can work for a small, already-healthy account. An agency or specialist studio is safer when flows, templates and weekly campaigns all need an owner.</p>\n<h3>Does MailStora only work with Shopify?</h3>\n<p>Shopify is the most common store platform. MailStora also works with other stores that send the matching events into Klaviyo.</p>\n<h3>How do I get a MailStora quote?</h3>\n<p>Send the store URL and what you need through <a href=\"/contact/\">contact</a> or <a href=\"/quote/\">the quote form</a>. Pricing is discussed per project.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-hero.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "Shopify",
+      "agency",
+      "klaviyo agencies"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "updatedAt": "2026-12-28T12:00:00.000Z",
+    "metaTitle": "Best Klaviyo Agencies for Shopify Brands (2026) | MailStora",
+    "metaDescription": "Compare Klaviyo agencies for Shopify brands in 2026 by fit and scope: flows, campaigns, templates and retainers. MailStora pricing is a custom quote.",
+    "canonical": "https://mailstora.com/blog/best-klaviyo-agencies-for-shopify/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-hero.webp",
+    "readingTime": 12,
+    "faqItems": [
+      {
+        "question": "What is the best Klaviyo agency for a Shopify store?",
+        "answer": "The best fit is the agency whose scope matches the gap: setup, flows, campaigns, templates or a full retainer. Ask for the trigger, filter and QA process before you compare logos."
+      },
+      {
+        "question": "Should a Shopify brand hire a Klaviyo agency or a freelancer?",
+        "answer": "A freelancer can work for a small, already-healthy account. An agency or specialist studio is safer when flows, templates and weekly campaigns all need an owner."
+      },
+      {
+        "question": "Does MailStora only work with Shopify?",
+        "answer": "Shopify is the most common store platform. MailStora also works with other stores that send the matching events into Klaviyo."
+      },
+      {
+        "question": "How do I get a MailStora quote?",
+        "answer": "Send the store URL and what you need through contact or the quote form . Pricing is discussed per project."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo vs Omnisend for Shopify: Pricing, Flows & Which to Choose",
+    "slug": "klaviyo-vs-omnisend-for-shopify",
+    "excerpt": "Klaviyo and Omnisend both connect to Shopify. Klaviyo is usually stronger on data, segmentation and flow logic. Omnisend is often simpler and cheaper at smaller list sizes. Choose by catalogue, team and automation needs.",
+    "content": "<p><strong>Short answer:</strong> choose Klaviyo when the Shopify store needs deeper customer data, tighter segments and more flexible flows. Choose Omnisend when the team wants a simpler email and SMS tool and the automation needs are standard. Both can send welcome, cart and campaign email. The difference shows up as the catalogue, list and reporting needs grow. MailStora works in both platforms. Project pricing is a custom quote.</p>\n<p>This comparison is about fit for a Shopify brand. It is not a claim that one tool wins every store. For a related platform comparison, see <a href=\"/blog/klaviyo-vs-mailchimp-for-shopify/\">Klaviyo vs Mailchimp for Shopify</a> and <a href=\"/blog/klaviyo-vs-shopify-email/\">Klaviyo vs Shopify Email</a>.</p>\n\n<h2>How do Klaviyo and Omnisend compare for Shopify?</h2>\n<table>\n<thead><tr><th>Need</th><th>Klaviyo</th><th>Omnisend</th></tr></thead>\n<tbody>\n<tr><td>Shopify data</td><td>Deep event and profile data for segments and flows</td><td>Solid Shopify sync for standard ecommerce automations</td></tr>\n<tr><td>Flows</td><td>Highly flexible triggers, splits and filters</td><td>Faster to launch common ecommerce workflows</td></tr>\n<tr><td>Segmentation</td><td>Strong behavioural and predictive options</td><td>Enough for many small and mid-size stores</td></tr>\n<tr><td>Email + SMS</td><td>Both available; SMS is a separate plan</td><td>Email and SMS packaged together more often</td></tr>\n<tr><td>Learning curve</td><td>Steeper; rewards a specialist</td><td>Gentler for a small in-house team</td></tr>\n<tr><td>Software pricing</td><td>Scales with contacts and SMS; check current Klaviyo plans</td><td>Often lower at smaller lists; check current Omnisend plans</td></tr>\n</tbody>\n</table>\n<p>Software prices change. Confirm the current plan pages before you switch. Agency or freelancer fees are separate from the software bill.</p>\n\n<h2>When is Klaviyo the better Shopify choice?</h2>\n<p>Klaviyo is usually the better fit when the store has repeat purchase behaviour, a growing catalogue and someone who will use segments. Browse abandonment, VIP tiers, replenishment and win-back all benefit from cleaner event data and filters.</p>\n<ul>\n<li>You want flows that split on order value, product or predicted lifetime value</li>\n<li>You send campaigns to engaged buyers instead of the full list</li>\n<li>You plan to keep email as a core revenue channel</li>\n</ul>\n<p>MailStora’s Klaviyo work covers <a href=\"/klaviyo-account-setup/\">account setup</a>, <a href=\"/klaviyo-flow-setup/\">flows</a> and <a href=\"/klaviyo-campaign-management/\">campaigns</a>.</p>\n\n<h2>When is Omnisend the better Shopify choice?</h2>\n<p>Omnisend is often enough when the store needs the core automations, a combined email and SMS workflow, and a team that will not live in the platform every day. If the catalogue is small and the flows are standard, the simpler tool can be the honest choice.</p>\n\n<h2>What does a switch actually involve?</h2>\n<p>Moving platforms means more than exporting a CSV. Forms, consent, flow logic, templates and historical engagement all need a plan. Do not cancel the old tool until the new welcome and cart flows are live and tested.</p>\n<ol>\n<li>Export contacts with consent status</li>\n<li>Reconnect Shopify and confirm events</li>\n<li>Rebuild forms and the welcome flow first</li>\n<li>Rebuild cart, browse and post-purchase</li>\n<li>Warm sending if the domain or tool is new</li>\n</ol>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Is Klaviyo better than Omnisend for Shopify?</h3>\n<p>Klaviyo is usually stronger for data, segments and complex flows. Omnisend is often simpler and can cost less at smaller list sizes. The better tool is the one the team will actually run well.</p>\n<h3>Can I use Omnisend and later move to Klaviyo?</h3>\n<p>Yes. Plan the migration: consent, forms, flows and templates. Do not switch in the week of a major sale.</p>\n<h3>Does MailStora build Omnisend emails?</h3>\n<p>Yes. MailStora builds custom HTML for Omnisend and other platforms that accept custom templates. Klaviyo remains the core retention platform.</p>\n<h3>How is this work priced?</h3>\n<p>MailStora pricing is a custom quote. <a href=\"/contact/\">Contact us</a> with the store URL and current platform.</p>",
+    "coverImage": "/images/media/generated/blog-klaviyo-vs-mailchimp-for-shopify.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "Omnisend",
+      "Shopify",
+      "comparison"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "updatedAt": "2026-12-28T12:00:00.000Z",
+    "metaTitle": "Klaviyo vs Omnisend for Shopify: Which to Choose | MailStora",
+    "metaDescription": "Klaviyo vs Omnisend for Shopify: pricing approach, flows, segmentation and which platform fits your store. MailStora quotes each project.",
+    "canonical": "https://mailstora.com/blog/klaviyo-vs-omnisend-for-shopify/",
+    "ogImage": "/images/media/generated/blog-klaviyo-vs-mailchimp-for-shopify.webp",
+    "readingTime": 11,
+    "faqItems": [
+      {
+        "question": "Is Klaviyo better than Omnisend for Shopify?",
+        "answer": "Klaviyo is usually stronger for data, segments and complex flows. Omnisend is often simpler and can cost less at smaller list sizes. The better tool is the one the team will actually run well."
+      },
+      {
+        "question": "Can I use Omnisend and later move to Klaviyo?",
+        "answer": "Yes. Plan the migration: consent, forms, flows and templates. Do not switch in the week of a major sale."
+      },
+      {
+        "question": "Does MailStora build Omnisend emails?",
+        "answer": "Yes. MailStora builds custom HTML for Omnisend and other platforms that accept custom templates. Klaviyo remains the core retention platform."
+      },
+      {
+        "question": "How is this work priced?",
+        "answer": "MailStora pricing is a custom quote. Contact us with the store URL and current platform."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "How to Migrate from Mailchimp to Klaviyo on Shopify Without Losing Data",
+    "slug": "migrate-mailchimp-to-klaviyo-shopify",
+    "excerpt": "Migrate Mailchimp to Klaviyo on Shopify by moving consented contacts, reconnecting the store, rebuilding forms and flows, and keeping the old account until the new welcome and cart emails are live.",
+    "content": "<p><strong>Short answer:</strong> export Mailchimp contacts with consent status, connect Shopify to Klaviyo, import only people who agreed to email, rebuild signup forms and the welcome flow first, then rebuild cart and post-purchase. Keep Mailchimp until the new flows have sent successfully. Do not import unsubscribed or cleaned addresses as active subscribers.</p>\n<p>MailStora handles this as <a href=\"/klaviyo-account-setup/\">Klaviyo account setup</a>. The checklist below is the same sequence a store can follow. Pricing is a custom quote.</p>\n\n<h2>What data must survive a Mailchimp to Klaviyo migration?</h2>\n<ul>\n<li>Email address and consent status</li>\n<li>Signup source and date, where Mailchimp still has them</li>\n<li>Tags or groups you still use for segments</li>\n<li>Suppression: unsubscribes, bounces and spam complaints</li>\n<li>Shopify order and checkout events, which come from the store, not from Mailchimp</li>\n</ul>\n<p>Open and click history does not always transfer cleanly. Plan segments from Shopify behaviour after the switch, not only from old Mailchimp engagement.</p>\n\n<h2>How do you migrate Mailchimp to Klaviyo on Shopify?</h2>\n<ol>\n<li><strong>Audit Mailchimp.</strong> Count subscribed, unsubscribed, cleaned and tagged contacts. Export each group separately.</li>\n<li><strong>Create the Klaviyo account and connect Shopify.</strong> Confirm Placed Order, Started Checkout and Viewed Product events arrive.</li>\n<li><strong>Authenticate the sending domain.</strong> Set SPF, DKIM and DMARC before volume sends. See the <a href=\"/blog/email-deliverability-spf-dkim-dmarc-klaviyo/\">deliverability guide</a>.</li>\n<li><strong>Import consented contacts</strong> to a list. Import unsubscribes as suppressed, not as subscribers.</li>\n<li><strong>Rebuild forms</strong> and point them at the list that triggers welcome. See <a href=\"/klaviyo-signup-forms/\">sign-up forms</a>.</li>\n<li><strong>Rebuild flows</strong> in this order: welcome, abandoned cart, browse abandonment, post-purchase. Use <a href=\"/blog/klaviyo-flows-shopify-ecommerce-setup/\">the Shopify flow guide</a>.</li>\n<li><strong>Rebuild templates</strong> as Klaviyo HTML or hybrid templates. See <a href=\"/klaviyo-email-templates/\">Klaviyo email templates</a>.</li>\n<li><strong>Send a test campaign</strong> to an internal segment, then a small engaged segment.</li>\n<li><strong>Turn off Mailchimp automations</strong> only after Klaviyo flows are live, so customers do not get two welcome series or none.</li>\n</ol>\n\n<h2>Migration checklist</h2>\n<table>\n<thead><tr><th>Step</th><th>Done when</th></tr></thead>\n<tbody>\n<tr><td>Consent export</td><td>Subscribed and unsubscribed files are separate</td></tr>\n<tr><td>Shopify integration</td><td>Recent checkout and order events show in Klaviyo</td></tr>\n<tr><td>Domain authentication</td><td>A test message passes DKIM on the branded domain</td></tr>\n<tr><td>Forms</td><td>A new signup lands on the welcome list</td></tr>\n<tr><td>Welcome flow</td><td>A test profile receives email 1 and exits after a purchase</td></tr>\n<tr><td>Cart flow</td><td>Started Checkout triggers the first reminder</td></tr>\n<tr><td>Mailchimp pause</td><td>Old automations are off only after the new ones send</td></tr>\n</tbody>\n</table>\n\n<h2>What usually goes wrong?</h2>\n<ul>\n<li>Importing cleaned or unsubscribed contacts as active</li>\n<li>Leaving Mailchimp and Klaviyo forms live at the same time with no plan</li>\n<li>Turning off Mailchimp before Klaviyo welcome is tested</li>\n<li>Skipping domain authentication and sending the first campaign at full volume</li>\n</ul>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Will I lose subscribers if I move from Mailchimp to Klaviyo?</h3>\n<p>You should not lose consented subscribers if you export and import carefully. You should leave unsubscribed and cleaned addresses suppressed.</p>\n<h3>Does Shopify order history move with Mailchimp?</h3>\n<p>Order history comes from the Shopify integration in Klaviyo, not from the Mailchimp export. Connect Shopify and confirm events.</p>\n<h3>How long does a Mailchimp to Klaviyo migration take?</h3>\n<p>A small store can move in a few days if forms, flows and templates are simple. Larger lists and custom templates take longer. MailStora quotes the work after reviewing both accounts.</p>\n<h3>Can MailStora run the migration?</h3>\n<p>Yes. Account setup and migration are a custom quote. <a href=\"/contact/\">Contact MailStora</a> with both account URLs.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-intro.webp",
+    "category": "Tutorial",
+    "tags": [
+      "Klaviyo",
+      "Mailchimp",
+      "Shopify",
+      "migration"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "updatedAt": "2026-12-28T12:00:00.000Z",
+    "metaTitle": "Migrate Mailchimp to Klaviyo on Shopify | MailStora",
+    "metaDescription": "How to migrate Mailchimp to Klaviyo on Shopify without losing contacts, consent or flows. A practical checklist for lists, forms, automations and sending.",
+    "canonical": "https://mailstora.com/blog/migrate-mailchimp-to-klaviyo-shopify/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-intro.webp",
+    "readingTime": 12,
+    "faqItems": [
+      {
+        "question": "Will I lose subscribers if I move from Mailchimp to Klaviyo?",
+        "answer": "You should not lose consented subscribers if you export and import carefully. You should leave unsubscribed and cleaned addresses suppressed."
+      },
+      {
+        "question": "Does Shopify order history move with Mailchimp?",
+        "answer": "Order history comes from the Shopify integration in Klaviyo, not from the Mailchimp export. Connect Shopify and confirm events."
+      },
+      {
+        "question": "How long does a Mailchimp to Klaviyo migration take?",
+        "answer": "A small store can move in a few days if forms, flows and templates are simple. Larger lists and custom templates take longer. MailStora quotes the work after reviewing both accounts."
+      },
+      {
+        "question": "Can MailStora run the migration?",
+        "answer": "Yes. Account setup and migration are a custom quote. Contact MailStora with both account URLs."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo Flow Not Sending? 9 Causes, Checks & Fixes",
+    "slug": "klaviyo-flow-not-sending",
+    "excerpt": "A Klaviyo flow usually stops sending because it is in draft, the trigger is wrong, a filter excludes the profile, smart sending blocks the email, or the message itself is still in draft. Check those nine causes in order.",
+    "content": "<p><strong>Short answer:</strong> if a Klaviyo flow is not sending, check whether the flow and each email are live, whether the trigger event is actually arriving, and whether a flow filter or profile filter removes the person. Then check smart sending, consent, quiet hours and the sending domain. Most “broken” flows fail one of those checks.</p>\n<p>MailStora repairs live accounts as part of <a href=\"/klaviyo-flow-setup/\">flow setup</a> and <a href=\"/klaviyo-account-audit/\">account audits</a>. Work through the nine causes below before you rebuild the flow from scratch.</p>\n\n<h2>Why is my Klaviyo flow not sending?</h2>\n<p>A flow only sends when a profile qualifies, the flow is live, the message is live, and Klaviyo is allowed to deliver that message. A green “live” label on the flow is not enough if the email inside it is still a draft.</p>\n\n<h2>9 causes, checks and fixes</h2>\n<table>\n<thead><tr><th>#</th><th>Cause</th><th>Check</th><th>Fix</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>Flow is still draft or manual</td><td>Flow status</td><td>Set the flow to live after a test</td></tr>\n<tr><td>2</td><td>Email inside the flow is draft</td><td>Each message status</td><td>Set every message to live</td></tr>\n<tr><td>3</td><td>Wrong trigger</td><td>Trigger metric and recent events</td><td>Use the event the store actually sends, such as Started Checkout</td></tr>\n<tr><td>4</td><td>Shopify or store events stopped</td><td>Analytics metrics for the last day</td><td>Reconnect the integration and place a test checkout</td></tr>\n<tr><td>5</td><td>Flow filter excludes everyone</td><td>Flow filters and a sample profile</td><td>Loosen or correct the filter; preview with a real event</td></tr>\n<tr><td>6</td><td>Profile already in the flow</td><td>Profile flow history</td><td>Check re-entry rules; some flows allow one entry only</td></tr>\n<tr><td>7</td><td>Smart sending skipped the email</td><td>Smart sending window</td><td>Adjust the window or accept the skip for recent recipients</td></tr>\n<tr><td>8</td><td>No email consent</td><td>Profile consent</td><td>Send only to consented profiles; fix the form</td></tr>\n<tr><td>9</td><td>Quiet hours, SMS rules or domain issues</td><td>SMS settings and domain status</td><td>Respect quiet hours; verify the sending domain</td></tr>\n</tbody>\n</table>\n\n<h2>How do you test a Klaviyo flow properly?</h2>\n<ol>\n<li>Use a real store event, not only the preview button. Place a test checkout or join the list.</li>\n<li>Open the profile and confirm the trigger event arrived.</li>\n<li>Confirm the profile entered the flow and which filter passed or failed.</li>\n<li>Wait for the time delay. A one-hour delay will not send immediately.</li>\n<li>Check the inbox, spam folder and Klaviyo message analytics.</li>\n</ol>\n<p>Abandoned cart tests fail often because the tester never started checkout, or because a placed-order filter removed them after a real purchase. See <a href=\"/blog/klaviyo-abandoned-cart-flow/\">abandoned cart setup</a> and <a href=\"/blog/klaviyo-browse-abandonment-flow/\">browse abandonment setup</a>.</p>\n\n<h2>When should you rebuild the flow?</h2>\n<p>Rebuild when the trigger is wrong, the emails are outdated, or filters fight each other. Do not rebuild a flow that is simply still in draft. If several flows fail at once, audit the account: <a href=\"/blog/klaviyo-account-audit-checklist/\">Klaviyo account audit checklist</a>.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Why is my Klaviyo abandoned cart flow not sending?</h3>\n<p>Usually the trigger is not Started Checkout, the first email is still draft, or a placed-order filter removed the profile. Confirm the checkout event arrived on the profile.</p>\n<h3>Can smart sending stop a flow email?</h3>\n<p>Yes. If the profile recently received another message, smart sending can skip the flow email. Check the skip reason on the profile.</p>\n<h3>Does a live flow send if the email is in draft?</h3>\n<p>No. Each message in the flow must be live.</p>\n<h3>Can MailStora fix a flow that is not sending?</h3>\n<p>Yes. Flow repair is a custom quote. <a href=\"/contact/\">Contact MailStora</a> with the flow name and a test profile if you have one.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-offer.webp",
+    "category": "Tutorial",
+    "tags": [
+      "Klaviyo",
+      "flows",
+      "troubleshooting",
+      "klaviyo flow not sending"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "updatedAt": "2026-12-28T12:00:00.000Z",
+    "metaTitle": "Klaviyo Flow Not Sending? 9 Causes and Fixes | MailStora",
+    "metaDescription": "Klaviyo flow not sending? Check draft status, triggers, filters, smart sending, consent, quiet hours and message status. Nine causes with practical fixes.",
+    "canonical": "https://mailstora.com/blog/klaviyo-flow-not-sending/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-offer.webp",
+    "readingTime": 10,
+    "faqItems": [
+      {
+        "question": "Why is my Klaviyo abandoned cart flow not sending?",
+        "answer": "Usually the trigger is not Started Checkout, the first email is still draft, or a placed-order filter removed the profile. Confirm the checkout event arrived on the profile."
+      },
+      {
+        "question": "Can smart sending stop a flow email?",
+        "answer": "Yes. If the profile recently received another message, smart sending can skip the flow email. Check the skip reason on the profile."
+      },
+      {
+        "question": "Does a live flow send if the email is in draft?",
+        "answer": "No. Each message in the flow must be live."
+      },
+      {
+        "question": "Can MailStora fix a flow that is not sending?",
+        "answer": "Yes. Flow repair is a custom quote. Contact MailStora with the flow name and a test profile if you have one."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo Browse Abandonment Flow: Setup, Filters & Email Examples",
+    "slug": "klaviyo-browse-abandonment-flow",
+    "excerpt": "A Klaviyo browse abandonment flow emails shoppers who viewed a product and did not start checkout. Trigger it from Viewed Product, wait a few hours, exclude cart and purchase activity, and show the product they viewed.",
+    "content": "<p><strong>Short answer:</strong> trigger browse abandonment from Viewed Product, wait about 2 to 4 hours, and send one reminder of the product that was viewed. Exclude people who started checkout or placed an order, so browse emails do not overlap the cart flow. Keep the email short: product image, name, price and a link back to that product.</p>\n<p>MailStora builds this flow in the client account as part of <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a>. Pricing is a custom quote. The setup below is the structure a store can check.</p>\n\n<h2>What is a Klaviyo browse abandonment flow?</h2>\n<p>Browse abandonment follows up with a known profile who looked at a product and left without adding it to cart or checking out. It is earlier and usually lower intent than abandoned cart. That is why the email should remind, not shout a last-chance discount by default.</p>\n\n<h2>How do you set up Klaviyo browse abandonment?</h2>\n<ol>\n<li>Confirm Viewed Product events arrive from Shopify or the store integration.</li>\n<li>Create a metric-triggered flow on Viewed Product.</li>\n<li>Add flow filters: has not Started Checkout and has not Placed Order since starting this flow. Also skip anyone already in the cart flow if that overlap is noisy.</li>\n<li>Wait 2 to 4 hours. A delay that is too short feels like tracking. A delay that is too long misses the session.</li>\n<li>Send one email with the viewed product. A second reminder is optional and should stay quieter than cart email 2.</li>\n<li>Use a dynamic product block with a fallback if the product is unpublished.</li>\n<li>Test with a real product view from a consented profile.</li>\n</ol>\n\n<h2>Which filters matter?</h2>\n<table>\n<thead><tr><th>Filter</th><th>Why it matters</th></tr></thead>\n<tbody>\n<tr><td>Has not started checkout since flow start</td><td>Cart emails should own checkout abandoners</td></tr>\n<tr><td>Has not placed an order since flow start</td><td>Buyers should exit</td></tr>\n<tr><td>Product still available, where possible</td><td>Do not promote a sold-out item without a substitute</td></tr>\n<tr><td>Email consent</td><td>Browse events do not replace consent</td></tr>\n</tbody>\n</table>\n\n<h2>What should the browse abandonment email include?</h2>\n<ul>\n<li>The product they viewed, not a random bestseller grid as the only content</li>\n<li>Price, image and a button back to that product page</li>\n<li>One line of reassurance: shipping, returns or sizing, if that is a common objection</li>\n<li>A layout that still works when images are blocked</li>\n</ul>\n<p>For cart emails, which are a different job, see <a href=\"/blog/klaviyo-abandoned-cart-flow/\">Klaviyo abandoned cart flow</a>. For the full set of Shopify flows, see <a href=\"/blog/klaviyo-flows-shopify-ecommerce-setup/\">Klaviyo flows for Shopify</a>. After post-purchase, lapsed buyers belong in a <a href=\"/blog/klaviyo-win-back-flow/\">win-back flow</a>. A public cart example is the <a href=\"/portfolio/klaviyo-abandoned-cart-recovery-flow/\">abandoned cart recovery flow</a>.</p>\n\n<h2>Browse abandonment checklist</h2>\n<ul>\n<li>Viewed Product events are arriving</li>\n<li>The flow is live and the email is live</li>\n<li>Checkout and purchase filters are in place</li>\n<li>The delay is a few hours, not a few minutes</li>\n<li>The product block has a fallback</li>\n<li>The email was tested in Gmail, Outlook and mobile</li>\n</ul>\n\n<h2>Frequently Asked Questions</h2>\n<h3>What trigger should a Klaviyo browse abandonment flow use?</h3>\n<p>Viewed Product. Active on Site is broader and usually creates noisier emails.</p>\n<h3>How long should you wait before a browse abandonment email?</h3>\n<p>About 2 to 4 hours is a common starting point. Adjust after you see overlap with cart emails and same-session purchases.</p>\n<h3>Should browse abandonment include a discount?</h3>\n<p>Not by default. Save stronger offers for cart or win-back if the brand uses discounts at all. The first job is to return the shopper to the product.</p>\n<h3>Can MailStora set up browse abandonment?</h3>\n<p>Yes. Flow setup is a custom quote. <a href=\"/contact/\">Contact MailStora</a> or start from <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a>.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-phone.webp",
+    "category": "Tutorial",
+    "tags": [
+      "Klaviyo",
+      "browse abandonment",
+      "flows",
+      "Shopify"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-28T12:00:00.000Z",
+    "updatedAt": "2026-12-28T12:00:00.000Z",
+    "metaTitle": "Klaviyo Browse Abandonment Flow: Setup & Filters | MailStora",
+    "metaDescription": "Set up a Klaviyo browse abandonment flow: Viewed Product trigger, wait time, cart and purchase filters, and a simple product reminder email.",
+    "canonical": "https://mailstora.com/blog/klaviyo-browse-abandonment-flow/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-phone.webp",
+    "readingTime": 10,
+    "faqItems": [
+      {
+        "question": "What trigger should a Klaviyo browse abandonment flow use?",
+        "answer": "Viewed Product. Active on Site is broader and usually creates noisier emails."
+      },
+      {
+        "question": "How long should you wait before a browse abandonment email?",
+        "answer": "About 2 to 4 hours is a common starting point. Adjust after you see overlap with cart emails and same-session purchases."
+      },
+      {
+        "question": "Should browse abandonment include a discount?",
+        "answer": "Not by default. Save stronger offers for cart or win-back if the brand uses discounts at all. The first job is to return the shopper to the product."
+      },
+      {
+        "question": "Can MailStora set up browse abandonment?",
+        "answer": "Yes. Flow setup is a custom quote. Contact MailStora or start from Klaviyo flow setup ."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo Flow Setup Cost: What Drives the Quote (No Fixed Packages)",
+    "slug": "klaviyo-flow-setup-cost",
+    "excerpt": "Klaviyo flow setup cost depends on how many flows you need, whether Shopify events already work, and whether the emails must be designed and coded. MailStora does not publish a fixed flow price. Every project is a custom quote.",
+    "content": "<p><strong>Short answer:</strong> Klaviyo flow setup cost is driven by scope, not by a public package. The quote changes with the number of flows, whether Shopify events already arrive, how messy the current account is, whether emails need custom HTML, and how much testing and handoff you want. MailStora does not list a fixed flow-setup price. Every project is a <a href=\"/pricing/\">custom quote</a>.</p>\n<p>This page explains the factors that change a flow-setup quote so a Shopify brand can brief the work clearly. It is not a rate card. Ongoing retainers are a different job; see <a href=\"/blog/klaviyo-management-cost/\">Klaviyo management cost</a>. To estimate the revenue side of flows, use the free <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo email revenue and flow ROI calculator</a>. The calculator does not quote MailStora fees.</p>\n\n<h2>What is included in Klaviyo flow setup?</h2>\n<p>Flow setup is the project that makes automated emails actually run. It is more than dropping a template into Klaviyo. A complete setup usually covers the trigger, filters, delays, the emails themselves, and a live test with a real store event.</p>\n<ul>\n<li>Confirm the store integration and the events the flows will use, such as Added to List, Started Checkout, Viewed Product and Placed Order.</li>\n<li>Map each flow: who enters, who is excluded, when each email sends, and when the person exits.</li>\n<li>Build or adapt the emails so the offer, product block and checkout link still work in Outlook, Gmail and on a phone.</li>\n<li>Set the flow and each message live only after a test profile has moved through it.</li>\n</ul>\n<p>MailStora does this work in the client’s Klaviyo account. See <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a>. If the account itself is unfinished, <a href=\"/klaviyo-account-setup/\">Klaviyo account setup</a> comes first: users, sending domain, lists and consent.</p>\n\n<h2>Which factors change a Klaviyo flow setup quote?</h2>\n<p>Two stores can both say “we need Klaviyo flows” and still need very different projects. These are the factors that usually move the quote.</p>\n<ol>\n<li><strong>How many flows, and how many emails in each.</strong> A welcome series with four emails is a different job from welcome plus cart, browse, post-purchase and win-back. Extra reminder emails add copy, design, HTML and QA time.</li>\n<li><strong>Whether Shopify events already work.</strong> If Placed Order, Started Checkout and Viewed Product are missing or delayed, the first task is diagnosis, not email design. A flow cannot send on an event that never arrives.</li>\n<li><strong>Account condition.</strong> A clean new account is faster than an account with duplicate lists, overlapping flows, broken forms and a sending domain that is not authenticated. An <a href=\"/klaviyo-account-audit/\">account audit</a> is often the honest first step.</li>\n<li><strong>Template work.</strong> Reusing a tested modular template is narrower than designing and hand-coding a new HTML system for every flow. Custom HTML also needs Outlook and dark-mode checks. See <a href=\"/klaviyo-email-templates/\">Klaviyo email templates</a>.</li>\n<li><strong>Filters, splits and catalogue rules.</strong> A simple “has not placed an order” filter is quicker than splits by product type, order value, subscription status or replenishment window.</li>\n<li><strong>SMS alongside email.</strong> SMS needs its own consent, quiet hours and copy. It is extra scope, not a free add-on. See <a href=\"/klaviyo-sms-campaigns/\">Klaviyo SMS campaigns</a>.</li>\n<li><strong>Copy, offers and stakeholder review.</strong> If the brand supplies approved copy and product rules, build time drops. If MailStora must write, design and wait through several review rounds, the quote reflects that.</li>\n<li><strong>Migration from another tool.</strong> Moving live Mailchimp or Omnisend automations into Klaviyo includes consent, forms and a cutover plan. See <a href=\"/blog/migrate-mailchimp-to-klaviyo-shopify/\">Mailchimp to Klaviyo migration</a>.</li>\n</ol>\n\n<h2>How is flow setup different from Klaviyo management cost?</h2>\n<p>Flow setup is a project with a defined finish line: the agreed flows are live, filtered and tested. Management is ongoing work after that: campaign calendar, flow monitoring, template updates and reporting. Mixing the two in one vague brief is how quotes become hard to compare.</p>\n<p>A store that only needs welcome and abandoned cart built should ask for a project quote. A store that wants someone to own weekly campaigns should ask for a management quote. Many brands do the project first, then decide whether a retainer is needed.</p>\n<p>Klaviyo’s software fee is separate from either quote. Platform billing depends on contacts and SMS credits. Setup and management fees pay for the people doing the work, not for the Klaviyo subscription.</p>\n\n<h2>What should a flow-setup brief include?</h2>\n<p>A clear brief produces a clearer quote. Include the store URL, the Klaviyo account status, which flows you want, whether templates already exist, and any offer rules such as “no discount on the first cart email.”</p>\n<ul>\n<li>Which flows are missing, draft, or live but untrusted</li>\n<li>Whether a signup form already feeds the welcome list</li>\n<li>Whether you have Figma files, a brand guide, or only a live site</li>\n<li>Who must approve copy and design</li>\n<li>Whether SMS is in scope</li>\n<li>Any sale date the flows must be ready before</li>\n</ul>\n<p>If you are not sure which flows to request, start with the four most stores need first: welcome, abandoned cart, browse abandonment and post-purchase. The setup order is in <a href=\"/blog/klaviyo-flows-shopify-ecommerce-setup/\">Klaviyo flows for Shopify</a>. Dedicated guides cover <a href=\"/blog/klaviyo-abandoned-cart-flow/\">abandoned cart</a>, <a href=\"/blog/klaviyo-browse-abandonment-flow/\">browse abandonment</a> and <a href=\"/blog/klaviyo-win-back-flow/\">win-back</a>.</p>\n\n<h2>What makes a flow-setup quote look cheaper than it is?</h2>\n<p>A low quote can hide missing work. Ask what is excluded before you compare two numbers.</p>\n<ul>\n<li>The quote covers “flow setup” but the emails stay as untested default templates.</li>\n<li>Outlook and mobile QA are not mentioned.</li>\n<li>The provider will build in a shared demo account instead of yours.</li>\n<li>Form rebuilds, domain authentication and list cleanup are assumed to be done, even when they are not.</li>\n<li>Revision rounds are unlimited in the pitch and undefined in the scope.</li>\n</ul>\n<p>MailStora keeps ownership simple: the work is built in the client account, emails are tested in 50+ clients, and extra work is agreed before it starts. Pricing stays a custom quote. There is no public package price on this site.</p>\n\n<h2>How can a store sanity-check the value of flows before hiring?</h2>\n<p>Use store numbers you already have: monthly revenue, order count, list size and current email share. The <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo ROI calculator</a> turns those inputs into a planning estimate. Treat it as a conversation starter, not a forecast and not a MailStora fee.</p>\n<p>If HTML size is part of the template work, check a draft with the free <a href=\"/tools/email-size-checker/\">Gmail clipping and HTML email size checker</a> before the flow goes live. Clipped emails hide the footer and can hide the unsubscribe line.</p>\n\n<h2>A practical way to scope the first project</h2>\n<p>Most Shopify stores do not need every possible automation on day one. A sensible first project is often:</p>\n<ol>\n<li>Confirm events, consent and the sending domain.</li>\n<li>Put a signup form on the list that triggers welcome.</li>\n<li>Build welcome and abandoned cart with purchase exits.</li>\n<li>Add browse abandonment and post-purchase once those two are trusted.</li>\n<li>Add win-back after post-purchase is stable.</li>\n</ol>\n<p>That sequence keeps the first quote tied to flows that can be tested with real store events. It also makes later quotes easier, because the account foundations are no longer unknown.</p>\n<p>Public examples of the structure, without revenue claims, include the <a href=\"/portfolio/klaviyo-welcome-series-automation/\">welcome series automation</a> and the <a href=\"/portfolio/klaviyo-abandoned-cart-recovery-flow/\">abandoned cart recovery flow</a>.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>How much does Klaviyo flow setup cost?</h3>\n<p>There is no single public price. Cost depends on the number of flows, account condition, template work, filters, SMS and review rounds. MailStora quotes each project after a review. Request a quote with the store URL and the flows you need.</p>\n<h3>Does MailStora publish Klaviyo flow packages?</h3>\n<p>No. Every MailStora project is a custom quote. Pricing is discussed per project. See <a href=\"/pricing/\">pricing</a> or <a href=\"/quote/\">request a quote</a>.</p>\n<h3>Is Klaviyo’s software fee included in flow setup?</h3>\n<p>No. The Klaviyo subscription is billed by Klaviyo. Flow setup is the service fee for building and testing the automations.</p>\n<h3>Should I pay for an audit before flow setup?</h3>\n<p>If the account already has flows, forms or a sending history, an audit usually prevents rebuilding the wrong thing. A brand-new account may go straight to setup after events and consent are confirmed.</p>\n<h3>Can MailStora quote only two flows?</h3>\n<p>Yes. Scope can be welcome and abandoned cart only, or a wider set. The quote follows the agreed list of flows and emails.</p>\n<h3>How do I get a MailStora flow-setup quote?</h3>\n<p>Send the store URL, current Klaviyo status and the flows you want through <a href=\"/contact/\">contact</a> or <a href=\"/quote/\">the quote form</a>. Quotes are usually sent within 24 hours.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-hero.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "flow setup",
+      "pricing",
+      "Shopify",
+      "custom quote"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-29T12:00:00.000Z",
+    "updatedAt": "2026-12-29T12:00:00.000Z",
+    "metaTitle": "Klaviyo Flow Setup Cost: Pricing Factors | MailStora",
+    "metaDescription": "What drives Klaviyo flow setup cost: number of flows, Shopify events, filters, custom HTML and testing. MailStora quotes every project. No fixed packages.",
+    "canonical": "https://mailstora.com/blog/klaviyo-flow-setup-cost/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-hero.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "How much does Klaviyo flow setup cost?",
+        "answer": "There is no single public price. Cost depends on the number of flows, account condition, template work, filters, SMS and review rounds. MailStora quotes each project after a review. Request a quote with the store URL and the flows you need."
+      },
+      {
+        "question": "Does MailStora publish Klaviyo flow packages?",
+        "answer": "No. Every MailStora project is a custom quote. Pricing is discussed per project. See pricing or request a quote ."
+      },
+      {
+        "question": "Is Klaviyo’s software fee included in flow setup?",
+        "answer": "No. The Klaviyo subscription is billed by Klaviyo. Flow setup is the service fee for building and testing the automations."
+      },
+      {
+        "question": "Should I pay for an audit before flow setup?",
+        "answer": "If the account already has flows, forms or a sending history, an audit usually prevents rebuilding the wrong thing. A brand-new account may go straight to setup after events and consent are confirmed."
+      },
+      {
+        "question": "Can MailStora quote only two flows?",
+        "answer": "Yes. Scope can be welcome and abandoned cart only, or a wider set. The quote follows the agreed list of flows and emails."
+      },
+      {
+        "question": "How do I get a MailStora flow-setup quote?",
+        "answer": "Send the store URL, current Klaviyo status and the flows you want through contact or the quote form . Quotes are usually sent within 24 hours."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "How to Hire a Klaviyo Expert: What to Look For Before You Sign",
+    "slug": "how-to-hire-a-klaviyo-expert",
+    "excerpt": "Hire a Klaviyo expert by matching the job to the skill: flows, campaigns, templates or a full account. Ask for triggers, filters, Outlook QA and account ownership. Ignore guaranteed revenue claims.",
+    "content": "<p><strong>Short answer:</strong> hire a Klaviyo expert for the job you actually need: account setup, flow build, campaign management, custom templates, or a mix. Ask them to explain a trigger, a purchase filter and how they test Outlook. Keep admin ownership of the Klaviyo account. Walk away from guaranteed revenue numbers and from anyone who wants to send from their own account instead of yours.</p>\n<p>This guide is a hiring checklist for Shopify and ecommerce brands. It is not a ranked list of firms. For agency types, see <a href=\"/blog/best-klaviyo-agencies-for-shopify/\">best Klaviyo agencies for Shopify</a>. For developer versus agency tradeoffs, see <a href=\"/blog/hire-email-developer-vs-agency/\">hire an email developer or an agency</a>. MailStora is a founder-led Klaviyo and email agency run by Rashedul Islam. Every project is a custom quote.</p>\n\n<h2>What does a Klaviyo expert actually do?</h2>\n<p>“Klaviyo expert” is used for several different jobs. Hiring goes wrong when the brief says “manage Klaviyo” and the person hired is only a template designer, or the reverse.</p>\n<ul>\n<li><strong>Account setup:</strong> users, Shopify connection, lists, consent, sending domain. See <a href=\"/klaviyo-account-setup/\">Klaviyo account setup</a>.</li>\n<li><strong>Flow setup:</strong> welcome, cart, browse, post-purchase, win-back, with filters and tested emails. See <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a>.</li>\n<li><strong>Campaign management:</strong> calendar, segments, builds, QA and reporting. See <a href=\"/klaviyo-campaign-management/\">campaign management</a>.</li>\n<li><strong>Template development:</strong> custom HTML that stays editable in Klaviyo and still renders in Outlook. See <a href=\"/klaviyo-email-templates/\">Klaviyo email templates</a>.</li>\n<li><strong>Audit and repair:</strong> find why flows are not sending, why the list is messy, or why mail is landing in spam. See <a href=\"/klaviyo-account-audit/\">Klaviyo account audit</a>.</li>\n</ul>\n<p>Write the job in one sentence before you post it. “Build welcome and abandoned cart in our account” is hireable. “Grow email” is not.</p>\n\n<h2>Should you hire a freelancer, a specialist studio, or an agency?</h2>\n<p>Fit depends on coverage, not on the label. A freelancer can be the right hire when the account is already healthy and the task is narrow. A specialist studio or founder-led agency is safer when flows, templates and weekly sends all need an owner. A large retainer agency can fit a brand that wants email bundled with ads or creative, as long as email is not treated as a junior leftover task.</p>\n<p>Ask who will do the work after the sales call. If the person on the call will not touch the account, ask who will, and whether that person can explain flow filters.</p>\n\n<h2>What should you look for in a Klaviyo expert?</h2>\n<ol>\n<li><strong>They use Shopify events correctly.</strong> Abandoned cart should follow checkout intent, not a vague site visit. Browse should follow Viewed Product and should not overlap cart.</li>\n<li><strong>They talk about exits, not only emails.</strong> Welcome and cart flows should stop when the person buys. If they never mention filters, keep looking.</li>\n<li><strong>They can show a flow map.</strong> Screenshots of pretty emails are not a flow. You want trigger, delay, filter and exit.</li>\n<li><strong>They test real inboxes.</strong> Klaviyo preview is not Outlook. Ask which clients they test, including classic Outlook if your buyers use it.</li>\n<li><strong>They keep you as account owner.</strong> You should remain the admin. Access can be granted; ownership should not move.</li>\n<li><strong>They separate software cost from service cost.</strong> Klaviyo billing is not their fee.</li>\n<li><strong>They will not send to the full list by default.</strong> Engaged segments and suppression are part of competent campaign work. See <a href=\"/blog/klaviyo-segmentation-for-shopify/\">Klaviyo segmentation for Shopify</a>.</li>\n<li><strong>They treat consent as a requirement.</strong> Forms, imported lists and SMS opt-in should be discussed without being asked.</li>\n</ol>\n\n<h2>Which questions should you ask on the first call?</h2>\n<ul>\n<li>Which flows would you build first for this store, and why?</li>\n<li>What trigger and filters would you use for abandoned cart?</li>\n<li>How do you stop browse emails from colliding with cart emails?</li>\n<li>Who writes the HTML, and who tests Outlook and mobile?</li>\n<li>What happens if Shopify events are missing?</li>\n<li>What is excluded from the quote: SMS, pop-ups, custom HTML, extra revisions?</li>\n<li>How do you hand the account back if we stop working together?</li>\n</ul>\n<p>A useful expert answers in specifics. A weak answer stays at “we optimise your flows” and “we increase revenue.”</p>\n\n<h2>What are the red flags?</h2>\n<ul>\n<li>Guaranteed revenue or open-rate numbers before anyone has seen the account</li>\n<li>A request to send from the expert’s Klaviyo account</li>\n<li>No mention of consent, unsubscribes or suppression</li>\n<li>Templates shown only as images, with no live inbox check</li>\n<li>A retainer that never names campaign count, flow ownership or reporting</li>\n<li>Pressure to switch platforms in the week of a major sale</li>\n</ul>\n<p>Public MailStora work you can inspect includes the <a href=\"/case-studies/canadian-choice-windows-doors/\">Canadian Choice case study</a>, where a seasonal campaign template was rebuilt after it broke in Outlook, and portfolio pieces such as the <a href=\"/portfolio/equipple-transactional-notification-email/\">Equipple transactional notification email</a> and the <a href=\"/portfolio/investment-programs-passport-legacy/\">Passport Legacy sales email</a>.</p>\n\n<h2>How should you compare quotes without chasing a fake low price?</h2>\n<p>Compare scope, not slogans. Two quotes are only comparable if they name the same flows, the same number of emails, whether custom HTML is included, and who owns QA. MailStora does not publish fixed hiring packages. Pricing is a custom quote after the store and account are reviewed.</p>\n<p>If you want a planning view of email revenue before you hire, use the <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo ROI calculator</a>. It does not score experts and it does not quote fees. If template HTML is part of the hire, the <a href=\"/tools/email-size-checker/\">email size checker</a> is a simple QA check you can run yourself.</p>\n<p>For cost factors on a one-time build, read <a href=\"/blog/klaviyo-flow-setup-cost/\">Klaviyo flow setup cost</a>. For ongoing work, read <a href=\"/blog/klaviyo-management-cost/\">Klaviyo management cost</a>.</p>\n\n<h2>What should the first 30 days include?</h2>\n<p>A competent hire should leave the account clearer, not more mysterious. In the first stretch of work you should be able to see:</p>\n<ul>\n<li>Which events are arriving from Shopify</li>\n<li>Which flows are live, and which are still draft</li>\n<li>Who is excluded from campaigns</li>\n<li>Whether the sending domain is authenticated</li>\n<li>A short list of remaining fixes, in priority order</li>\n</ul>\n<p>If those answers are missing after access was granted, the hire is not yet doing the job. An <a href=\"/blog/klaviyo-account-audit-checklist/\">account audit checklist</a> is a useful shared scorecard.</p>\n\n<h2>When MailStora is a fit</h2>\n<p>MailStora is a fit when a Shopify or ecommerce brand wants founder-led Klaviyo work: flows, campaigns, audits, forms and custom templates, with emails tested in 50+ clients. It is a weaker fit if you need a large on-site creative department. Rashedul Islam leads the work from Rajshahi, Bangladesh, with clients in the US, UK, Canada and Australia. Contact remains <a href=\"/contact/\">the contact page</a> or <a href=\"mailto:rashedulmr@gmail.com\">rashedulmr@gmail.com</a>.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>How do I hire a Klaviyo expert?</h3>\n<p>Define the job, ask for trigger and filter examples, confirm you keep account ownership, and compare quotes by scope. Hire the person or team who can explain the work in the live account, not only in a pitch deck.</p>\n<h3>What should a Klaviyo expert know besides the Klaviyo interface?</h3>\n<p>Shopify events, consent, segmentation, deliverability basics, and HTML email rendering in Outlook, Gmail and mobile. Klaviyo clicks alone are not enough if the email breaks in the inbox.</p>\n<h3>Should I hire a Klaviyo freelancer or an agency?</h3>\n<p>A freelancer can fit a narrow task on a healthy account. An agency or specialist studio is safer when flows, templates and campaigns all need an owner and backup.</p>\n<h3>Should a Klaviyo expert have admin access?</h3>\n<p>They need enough access to build and test. You should remain the account owner and be able to remove access later.</p>\n<h3>How is MailStora priced if I hire them?</h3>\n<p>Every project is a custom quote. Send the store URL and the job through <a href=\"/quote/\">the quote form</a> or <a href=\"/contact/\">contact</a>.</p>\n<h3>Can MailStora work as a Klaviyo expert for a Shopify store?</h3>\n<p>Yes. MailStora sets up and manages Klaviyo for ecommerce brands, with Shopify as the most common store connection. Start with <a href=\"/klaviyo-flow-setup/\">flow setup</a> or an <a href=\"/klaviyo-account-audit/\">account audit</a>.</p>",
+    "coverImage": "/images/media/generated/blog-hire-email-developer-vs-agency.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "hire",
+      "Klaviyo expert",
+      "Shopify",
+      "agency"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-29T12:00:00.000Z",
+    "updatedAt": "2026-12-29T12:00:00.000Z",
+    "metaTitle": "How to Hire a Klaviyo Expert: What to Look For | MailStora",
+    "metaDescription": "How to hire a Klaviyo expert: match the job, ask for flow triggers and filters, check Outlook QA, keep account ownership, and ignore guaranteed revenue claims.",
+    "canonical": "https://mailstora.com/blog/how-to-hire-a-klaviyo-expert/",
+    "ogImage": "/images/media/generated/blog-hire-email-developer-vs-agency.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "How do I hire a Klaviyo expert?",
+        "answer": "Define the job, ask for trigger and filter examples, confirm you keep account ownership, and compare quotes by scope. Hire the person or team who can explain the work in the live account, not only in a pitch deck."
+      },
+      {
+        "question": "What should a Klaviyo expert know besides the Klaviyo interface?",
+        "answer": "Shopify events, consent, segmentation, deliverability basics, and HTML email rendering in Outlook, Gmail and mobile. Klaviyo clicks alone are not enough if the email breaks in the inbox."
+      },
+      {
+        "question": "Should I hire a Klaviyo freelancer or an agency?",
+        "answer": "A freelancer can fit a narrow task on a healthy account. An agency or specialist studio is safer when flows, templates and campaigns all need an owner and backup."
+      },
+      {
+        "question": "Should a Klaviyo expert have admin access?",
+        "answer": "They need enough access to build and test. You should remain the account owner and be able to remove access later."
+      },
+      {
+        "question": "How is MailStora priced if I hire them?",
+        "answer": "Every project is a custom quote. Send the store URL and the job through the quote form or contact ."
+      },
+      {
+        "question": "Can MailStora work as a Klaviyo expert for a Shopify store?",
+        "answer": "Yes. MailStora sets up and manages Klaviyo for ecommerce brands, with Shopify as the most common store connection. Start with flow setup or an account audit ."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo Win-Back Flow for Shopify: Timing, Filters & Emails",
+    "slug": "klaviyo-win-back-flow",
+    "excerpt": "A Klaviyo win-back flow emails past customers who have not ordered again after a set wait. Trigger it from Placed Order, wait until the repurchase window has passed, exclude recent buyers, and send a short reminder rather than a daily blast.",
+    "content": "<p><strong>Short answer:</strong> trigger a Klaviyo win-back flow from Placed Order, wait until the customer is past the normal repurchase window, and email only people who have not ordered again. Keep the sequence short: a reminder of what they bought, a reason to return, and a last note if the brand uses one. Exit the flow as soon as a new order arrives.</p>\n<p>Win-back is a later flow, not the first one. Welcome, abandoned cart, browse abandonment and post-purchase should already be live. MailStora builds win-back as part of <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a>. Pricing is a custom quote. A public structure example is the <a href=\"/portfolio/klaviyo-post-purchase-win-back-flow/\">post-purchase and win-back flow</a>.</p>\n\n<h2>What is a Klaviyo win-back flow?</h2>\n<p>Win-back talks to people who already bought and then went quiet. It is not a welcome offer for new subscribers, and it is not a cart reminder. The job is to reopen a relationship with a known customer after enough time has passed that silence is meaningful.</p>\n<p>If the catalogue is replenishable, such as coffee, skincare or pet food, the wait should follow how long the product usually lasts. If the catalogue is considered purchase, such as furniture or windows, the wait is longer and the email should be useful even without a discount. Canadian Choice, a windows and doors brand in the MailStora portfolio, is an example of a considered-purchase catalogue: a win-back note there would need to respect a long buying cycle rather than copy a 30-day consumable reminder.</p>\n\n<h2>When should a Shopify store add win-back?</h2>\n<p>Add win-back after the earlier lifecycle emails work. If post-purchase is missing, lapsed customers may never have received care notes or a review request, and win-back will be asked to do too many jobs.</p>\n<ul>\n<li>Welcome is live and exits after the first order. See <a href=\"/blog/klaviyo-welcome-series/\">Klaviyo welcome series</a>.</li>\n<li>Abandoned cart and browse abandonment are filtered so they do not collide. See <a href=\"/blog/klaviyo-abandoned-cart-flow/\">abandoned cart</a> and <a href=\"/blog/klaviyo-browse-abandonment-flow/\">browse abandonment</a>.</li>\n<li>Post-purchase covers thank-you, delivery follow-up and review. The overview is in <a href=\"/blog/klaviyo-flows-shopify-ecommerce-setup/\">Klaviyo flows for Shopify</a>.</li>\n</ul>\n\n<h2>How do you set up a Klaviyo win-back flow?</h2>\n<ol>\n<li>Confirm Placed Order events arrive from Shopify with product and value data.</li>\n<li>Create a metric-triggered flow on Placed Order.</li>\n<li>Add a time delay that matches the repurchase window. A consumable might wait 45 to 90 days. A considered purchase may wait much longer. Use your own order history, not a borrowed number from another brand.</li>\n<li>Add flow filters: has not Placed Order since starting this flow, and is not currently in post-purchase if that overlap would double-email the customer.</li>\n<li>Send the first win-back email after the wait. A second email can follow if the first is ignored. A third is optional and should stay quieter than a sale campaign.</li>\n<li>Exit immediately when a new order is placed.</li>\n<li>Test with a real order profile, then use a shortened delay in a clone if you need to QA timing without waiting the full window.</li>\n</ol>\n<p>If the flow does not send, work through <a href=\"/blog/klaviyo-flow-not-sending/\">Klaviyo flow not sending</a> before you rebuild it.</p>\n\n<h2>Which filters keep win-back from annoying recent buyers?</h2>\n<table>\n<thead><tr><th>Filter</th><th>Why it matters</th></tr></thead>\n<tbody>\n<tr><td>Has not placed an order since flow start</td><td>A returning customer should leave the flow</td></tr>\n<tr><td>Email consent still valid</td><td>A past order is not permission to ignore an unsubscribe</td></tr>\n<tr><td>Not suppressed or bounced</td><td>Win-back should not retry dead addresses</td></tr>\n<tr><td>Optional: ordered a replenishable product</td><td>A one-time accessory buyer may need a different message from a refill buyer</td></tr>\n<tr><td>Optional: exclude wholesale or staff orders</td><td>Internal orders should not start a consumer win-back path</td></tr>\n</tbody>\n</table>\n<p>Smart sending still matters. A customer who just received a campaign should not get a win-back email the same afternoon unless you have a reason to allow it.</p>\n\n<h2>What should the win-back emails say?</h2>\n<p>The first email should recognise the last purchase and make returning easy. It does not need to shout. A discount is optional and should follow the brand’s margin rules, not a default “we miss you, here is 20%” template.</p>\n<ul>\n<li><strong>Email 1:</strong> the product they bought, a replenishment or related-product path, and a clear shop button.</li>\n<li><strong>Email 2:</strong> a useful reason to return, such as a restock, a care tip, or a bestseller they have not tried.</li>\n<li><strong>Email 3, if used:</strong> a last reminder. If the brand uses an offer, this is the usual place for it, not email 1 by default.</li>\n</ul>\n<p>Show products with a fallback if an item is unpublished. Keep the layout readable if images are blocked. Transactional-style clarity helps here: the <a href=\"/portfolio/equipple-transactional-notification-email/\">Equipple notification email</a> is a public example of a scannable HTML layout, even though win-back itself is a marketing flow.</p>\n<p>Check HTML size before launch with the <a href=\"/tools/email-size-checker/\">email size checker</a>, especially if the email includes a product grid. For custom flow templates, see <a href=\"/klaviyo-email-templates/\">Klaviyo email templates</a>.</p>\n\n<h2>How is win-back different from a sunset or unengaged campaign?</h2>\n<p>Win-back targets past customers who have not ordered. A sunset path targets subscribers who have not opened or clicked, whether or not they bought. Mixing the two creates messy segments: a loyal buyer who does not open every campaign is not the same as a customer who has not purchased in a year.</p>\n<p>Build the customer win-back flow on order silence. Handle unengaged subscribers with a separate segment and a slower re-permission or suppression plan. Segmentation rules are covered in <a href=\"/blog/klaviyo-segmentation-for-shopify/\">Klaviyo segmentation for Shopify</a>.</p>\n\n<h2>Win-back checklist before the flow goes live</h2>\n<ul>\n<li>Placed Order events include the products you want to reference</li>\n<li>The wait matches the catalogue, not a generic 30 days</li>\n<li>A new order exits the flow</li>\n<li>Post-purchase and win-back do not send on the same day</li>\n<li>Each email is live, not draft</li>\n<li>The emails were checked in Gmail, Outlook and mobile</li>\n<li>Unsubscribe works in a real inbox</li>\n</ul>\n<p>To estimate whether lifecycle email is worth the project, use the <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo ROI calculator</a> with your own store inputs. It is a planning tool, not a MailStora quote.</p>\n\n<h2>How should win-back timing follow the catalogue?</h2>\n<p>The wait is the most important setting in the flow. If it is too short, recent buyers feel chased. If it is too long, the reminder arrives after the customer has already replaced the product somewhere else. Start from the store’s own repeat-order pattern: look at the typical gap between a customer’s first and second order, then set the delay a little after that gap, not before it.</p>\n<p>A refill catalogue can often support a shorter wait and a product-specific reminder. A considered-purchase catalogue needs a longer wait and a quieter email. Do not copy a delay from another brand’s public teardown. Their repurchase cycle is not yours.</p>\n<p>If the store sells both refill products and one-time accessories, split the flow. A customer who bought a starter kit may need a replenishment reminder. A customer who bought a spare part may need a different related-product note, or no win-back email at all until a later window.</p>\n\n<h2>What should you measure after win-back goes live?</h2>\n<p>Watch whether the emails bring people back to the store, and whether they create unsubscribes or complaints. Useful checks are click-through to the product or collection, placed orders after the email, and whether recent buyers are accidentally entering the flow. Open rate alone is a weak signal. If the first email gets clicks but no orders, the offer or landing page may be the problem, not the delay. If almost nobody enters the flow, the wait or the Placed Order event is the first place to look.</p>\n<p>Review the flow after a full wait cycle, not after two days. A 75-day wait cannot be judged in the first week. Until that cycle finishes, keep the emails live only if test profiles already passed.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>What trigger should a Klaviyo win-back flow use?</h3>\n<p>Placed Order is the usual trigger, followed by a wait. A segment-triggered win-back can also work if the segment is built on last order date and consent.</p>\n<h3>How long should you wait before a win-back email?</h3>\n<p>Wait until the customer is past the normal repurchase window for that catalogue. Use the store’s own order history. A coffee refill and a window replacement should not share the same delay.</p>\n<h3>Should win-back include a discount?</h3>\n<p>Only if the brand can afford it and the first reminder is not enough. Many stores start with a useful product reminder and save any offer for a later email.</p>\n<h3>Can win-back run at the same time as post-purchase?</h3>\n<p>They should be sequenced, not stacked. Post-purchase owns the days after the order. Win-back starts only after the customer has gone quiet.</p>\n<h3>Can MailStora set up a win-back flow?</h3>\n<p>Yes. Flow setup is a custom quote. <a href=\"/contact/\">Contact MailStora</a> or start from <a href=\"/klaviyo-flow-setup/\">Klaviyo flow setup</a>.</p>\n<h3>Should win-back use the last product purchased?</h3>\n<p>Yes, when the product data is reliable. Show the last product or a close refill, and add a fallback collection if that product is no longer available.</p>",
+    "coverImage": "/images/media/generated/klaviyo-flow-setup-phone.webp",
+    "category": "Tutorial",
+    "tags": [
+      "Klaviyo",
+      "win-back",
+      "flows",
+      "Shopify",
+      "post-purchase"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-29T12:00:00.000Z",
+    "updatedAt": "2026-12-29T12:00:00.000Z",
+    "metaTitle": "Klaviyo Win-Back Flow for Shopify: Setup Guide | MailStora",
+    "metaDescription": "Set up a Klaviyo win-back flow for Shopify: Placed Order trigger, repurchase wait, buyer filters, and a short lapsed-customer email sequence.",
+    "canonical": "https://mailstora.com/blog/klaviyo-win-back-flow/",
+    "ogImage": "/images/media/generated/klaviyo-flow-setup-phone.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "What trigger should a Klaviyo win-back flow use?",
+        "answer": "Placed Order is the usual trigger, followed by a wait. A segment-triggered win-back can also work if the segment is built on last order date and consent."
+      },
+      {
+        "question": "How long should you wait before a win-back email?",
+        "answer": "Wait until the customer is past the normal repurchase window for that catalogue. Use the store’s own order history. A coffee refill and a window replacement should not share the same delay."
+      },
+      {
+        "question": "Should win-back include a discount?",
+        "answer": "Only if the brand can afford it and the first reminder is not enough. Many stores start with a useful product reminder and save any offer for a later email."
+      },
+      {
+        "question": "Can win-back run at the same time as post-purchase?",
+        "answer": "They should be sequenced, not stacked. Post-purchase owns the days after the order. Win-back starts only after the customer has gone quiet."
+      },
+      {
+        "question": "Can MailStora set up a win-back flow?",
+        "answer": "Yes. Flow setup is a custom quote. Contact MailStora or start from Klaviyo flow setup ."
+      },
+      {
+        "question": "Should win-back use the last product purchased?",
+        "answer": "Yes, when the product data is reliable. Show the last product or a close refill, and add a fallback collection if that product is no longer available."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo Segmentation for Shopify: Engaged, VIP, Lapsed & Suppression",
+    "slug": "klaviyo-segmentation-for-shopify",
+    "excerpt": "Klaviyo segmentation for Shopify starts with consent, then engaged buyers, recent customers, lapsed customers and suppressed profiles. Send campaigns to people who still want them. Do not default to the whole list.",
+    "content": "<p><strong>Short answer:</strong> segment a Shopify Klaviyo account by consent first, then by engagement and purchase behaviour. Most campaigns should go to an engaged segment, not the entire list. Keep VIP, recent buyers, lapsed customers and suppressed profiles as separate groups so flows and campaigns do not fight each other.</p>\n<p>Segmentation is how a store sends fewer, more relevant emails. MailStora builds these rules as part of <a href=\"/klaviyo-campaign-management/\">Klaviyo campaign management</a> and <a href=\"/klaviyo-account-setup/\">account setup</a>. Pricing is a custom quote. A public campaign example is the <a href=\"/portfolio/klaviyo-seasonal-campaign-segmentation/\">seasonal campaign and segmentation</a> build, which sends to recent openers and clickers and excludes unengaged profiles.</p>\n\n<h2>Why does Klaviyo segmentation matter for a Shopify store?</h2>\n<p>Shopify gives Klaviyo order, checkout and browse events. Those events are only useful if campaigns and flows actually use them. A full-list send ignores that data. It also trains mailbox providers on a mixed audience of buyers, browsers and people who have not opened in months.</p>\n<p>Good segments answer practical questions: who can legally receive marketing email, who still engages, who just bought, who used to buy, and who should not be mailed at all.</p>\n\n<h2>Which Klaviyo segments should a Shopify store build first?</h2>\n<ol>\n<li><strong>Emailable consented profiles.</strong> Marketing campaigns go only to people with email consent. Transactional mail is a different path.</li>\n<li><strong>Engaged 30, 60 or 90 days.</strong> Opened, clicked or purchased recently. Pick a window the list can support. A small list may need 90 days. A large, active list may use 30 or 60.</li>\n<li><strong>Recent customers.</strong> Placed Order in the last X days. Useful for excluding people from a first-order offer, or for a post-purchase campaign.</li>\n<li><strong>Lapsed customers.</strong> Bought before, no order in the win-back window. This is the audience for <a href=\"/blog/klaviyo-win-back-flow/\">win-back</a>, not for every weekly sale.</li>\n<li><strong>Never purchased subscribers.</strong> Consented, engaged enough to mail, but no Placed Order. Welcome and first-order campaigns belong here.</li>\n<li><strong>VIP or high-value customers.</strong> Repeat buyers or higher order value, if the catalogue supports it. Keep the rule simple enough to explain.</li>\n<li><strong>Suppressed, bounced and unsubscribed.</strong> These people stay out of marketing sends. Do not “clean” them back onto a campaign to inflate list size.</li>\n</ol>\n<p>Name segments so another person can use them. “Engaged 90d — email consented” is usable. “Segment 4 final NEW” is not.</p>\n\n<h2>How should engaged segments be defined?</h2>\n<p>An engaged segment is a sending audience, not a vanity report. Include recent clicks and purchases, not only opens. Apple Mail Privacy Protection can inflate opens, so a segment built only on opens can look healthier than it is. See <a href=\"/blog/email-open-rates-apple-mail-privacy/\">email open rates and Apple Mail Privacy</a>.</p>\n<ul>\n<li>Prefer click or purchase as stronger engagement signals.</li>\n<li>Keep a wider engaged window for important announcements, and a tighter window for frequent promotions.</li>\n<li>Do not add unengaged profiles back into the main campaign “just this once” without a plan.</li>\n</ul>\n<p>If fake signups are inflating the list, fix the form before you trust engagement rates. See <a href=\"/blog/klaviyo-fake-signups-bots/\">fake and bot signups in Klaviyo</a> and <a href=\"/klaviyo-signup-forms/\">signup forms</a>.</p>\n\n<h2>How do segments and flows share the same people?</h2>\n<p>Flows already filter who receives automated email. Campaign segments should not undo that work. A person in the abandoned cart flow can still receive a campaign unless you exclude them. Whether you exclude them depends on smart sending and how promotional the campaign is.</p>\n<table>\n<thead><tr><th>Audience</th><th>Typical campaign rule</th><th>Typical flow rule</th></tr></thead>\n<tbody>\n<tr><td>New subscriber, no order</td><td>Can receive brand campaigns after welcome starts</td><td>Welcome series, exit on purchase</td></tr>\n<tr><td>Started checkout, no order</td><td>Often exclude from a same-day sale blast</td><td>Abandoned cart</td></tr>\n<tr><td>Recent buyer</td><td>Skip first-order offers</td><td>Post-purchase</td></tr>\n<tr><td>Lapsed buyer</td><td>Win-back campaign or flow, not a generic welcome offer</td><td>Win-back</td></tr>\n<tr><td>Unengaged subscriber</td><td>Exclude from regular campaigns</td><td>Sunset or suppression path</td></tr>\n</tbody>\n</table>\n<p>The flow overview is in <a href=\"/blog/klaviyo-flows-shopify-ecommerce-setup/\">Klaviyo flows for Shopify</a>. If a flow is live but silent, see <a href=\"/blog/klaviyo-flow-not-sending/\">flow not sending</a>.</p>\n\n<h2>What segmentation mistakes show up in audits?</h2>\n<ul>\n<li>Campaigns default to the newsletter list, including unengaged profiles</li>\n<li>VIP is defined as “opened once,” which is not VIP</li>\n<li>Lapsed customers still receive the new-subscriber discount</li>\n<li>Imported contacts have no consent field, so segments cannot tell who is emailable</li>\n<li>Staff, wholesale or marketplace orders sit in the consumer VIP segment</li>\n<li>The same people sit in three overlapping “engaged” segments with different names</li>\n</ul>\n<p>These checks belong in a wider review. Use the <a href=\"/blog/klaviyo-account-audit-checklist/\">Klaviyo account audit checklist</a> or request a <a href=\"/klaviyo-account-audit/\">Klaviyo account audit</a>.</p>\n\n<h2>How should campaign templates work with segments?</h2>\n<p>A segment cannot rescue a broken email. The campaign still needs a readable layout in Outlook, a working unsubscribe line, and HTML that Gmail will not clip. Check size with the <a href=\"/tools/email-size-checker/\">email size checker</a>. For custom campaign HTML, see <a href=\"/klaviyo-email-templates/\">Klaviyo email templates</a> and <a href=\"/html-email-template-development/\">HTML email template development</a>.</p>\n<p>Passport Legacy’s <a href=\"/portfolio/investment-programs-passport-legacy/\">sales email</a> is a public example of a branded HTML campaign layout matched to a website. The lesson for segmentation is simple: once the audience is right, the email still has to render.</p>\n<p>To model how list size and email share affect revenue opportunity, use the <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo ROI calculator</a>. It uses your inputs. It does not create segments and it does not quote MailStora.</p>\n\n<h2>A simple weekly segmentation routine</h2>\n<ol>\n<li>Before each campaign, confirm the engaged segment count and the exclusion list.</li>\n<li>Exclude recent buyers from first-order offers.</li>\n<li>After the send, note clicks and unsubscribes, not only opens.</li>\n<li>Once a month, review unengaged profiles and decide who stays, who gets a last re-permission email, and who is suppressed.</li>\n<li>Keep flow filters aligned with the same purchase and consent rules.</li>\n</ol>\n<p>That routine is enough for many Shopify stores. Predictive scores and complex RFM models can wait until the basic segments are trusted.</p>\n\n<h2>How should a store handle location, product and VIP rules?</h2>\n<p>Add extra segments only when a campaign will actually use them. A US store that also ships to Canada and the UK may need country or currency splits so the offer and shipping line stay accurate. A catalogue with distinct product lines can justify a “bought skincare, never bought tools” style rule. A VIP segment should be based on repeat purchase or order value, not on a single open.</p>\n<p>Keep each extra rule documented in the segment name. If a campaign uses three stacked conditions, write them in the campaign brief so the next send does not quietly drop one of them. Complex segments that nobody can explain usually become unused, or worse, they exclude buyers by accident.</p>\n<p>SMS segments need their own consent condition. An email-engaged buyer is not automatically SMS-mailable. See <a href=\"/klaviyo-sms-campaigns/\">Klaviyo SMS campaigns</a> if texts are in scope.</p>\n\n<h2>What should you do with unengaged subscribers?</h2>\n<p>Do not keep mailing unengaged profiles at the same cadence as buyers. Move them out of the regular campaign segment. A short re-permission email can ask whether they still want mail. Profiles that still do nothing should be suppressed from marketing sends. That protects inbox placement for the people who still click. Deliverability work sits beside segmentation: see <a href=\"/email-deliverability/\">email deliverability</a> and <a href=\"/blog/why-emails-go-to-spam/\">why emails go to spam</a>.</p>\n<p>Suppression is not the same as deleting history. Keep the profile record so a later purchase or a new consent event can be handled correctly. What changes is whether marketing campaigns still include that person.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>What is the most important Klaviyo segment for Shopify campaigns?</h3>\n<p>An engaged, consented segment. Most promotional campaigns should start there, not with the full list.</p>\n<h3>Should I send to everyone who subscribed?</h3>\n<p>No. Consent is required, and engagement still matters. Mailing people who have ignored months of email raises complaints and hides the buyers who still click.</p>\n<h3>How do I segment lapsed customers in Klaviyo?</h3>\n<p>Use Placed Order at least once over all time, and Placed Order zero times in the lapse window you choose. Keep consent as a separate condition.</p>\n<h3>Do opens still work for engaged segments?</h3>\n<p>Opens can be one signal, but they are weaker after Apple Mail Privacy Protection. Clicks and purchases are more reliable.</p>\n<h3>Can MailStora set up Klaviyo segments?</h3>\n<p>Yes. Segmentation is part of campaign management and account setup. Every project is a custom quote. <a href=\"/contact/\">Contact MailStora</a> with the store URL.</p>\n<h3>Should recent buyers receive every campaign?</h3>\n<p>Not always. Recent buyers can receive care or replenishment mail, but they should usually be excluded from first-order discounts and from a win-back offer meant for lapsed customers.</p>",
+    "coverImage": "/images/media/generated/klaviyo-campaign-management-hero.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "segmentation",
+      "Shopify",
+      "campaigns",
+      "engaged segment"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-29T12:00:00.000Z",
+    "updatedAt": "2026-12-29T12:00:00.000Z",
+    "metaTitle": "Klaviyo Segmentation for Shopify Stores | MailStora",
+    "metaDescription": "Klaviyo segmentation for Shopify: engaged buyers, VIP, lapsed customers, suppressions and campaign rules. Send to people who still want the email.",
+    "canonical": "https://mailstora.com/blog/klaviyo-segmentation-for-shopify/",
+    "ogImage": "/images/media/generated/klaviyo-campaign-management-hero.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "What is the most important Klaviyo segment for Shopify campaigns?",
+        "answer": "An engaged, consented segment. Most promotional campaigns should start there, not with the full list."
+      },
+      {
+        "question": "Should I send to everyone who subscribed?",
+        "answer": "No. Consent is required, and engagement still matters. Mailing people who have ignored months of email raises complaints and hides the buyers who still click."
+      },
+      {
+        "question": "How do I segment lapsed customers in Klaviyo?",
+        "answer": "Use Placed Order at least once over all time, and Placed Order zero times in the lapse window you choose. Keep consent as a separate condition."
+      },
+      {
+        "question": "Do opens still work for engaged segments?",
+        "answer": "Opens can be one signal, but they are weaker after Apple Mail Privacy Protection. Clicks and purchases are more reliable."
+      },
+      {
+        "question": "Can MailStora set up Klaviyo segments?",
+        "answer": "Yes. Segmentation is part of campaign management and account setup. Every project is a custom quote. Contact MailStora with the store URL."
+      },
+      {
+        "question": "Should recent buyers receive every campaign?",
+        "answer": "Not always. Recent buyers can receive care or replenishment mail, but they should usually be excluded from first-order discounts and from a win-back offer meant for lapsed customers."
+      }
+    ],
+    "relatedSlugs": []
+  },
+  {
+    "title": "Klaviyo vs Shopify Email: Which Should a Shopify Store Use?",
+    "slug": "klaviyo-vs-shopify-email",
+    "excerpt": "Shopify Email is built into the store and is enough for simple campaigns. Klaviyo is the stronger choice when the brand needs flows, segments and event-based automation. Many stores start on Shopify Email and move when retention work becomes a real channel.",
+    "content": "<p><strong>Short answer:</strong> use Shopify Email if the store only needs simple campaigns and the team wants to stay inside Shopify. Use Klaviyo when email is meant to recover carts, welcome subscribers, segment buyers and run post-purchase or win-back flows. Shopify Email is convenient. Klaviyo is the stronger retention platform once those jobs matter. MailStora builds Klaviyo accounts, flows and templates. Every project is a custom quote.</p>\n<p>This comparison is about fit, not a claim that every store must switch today. Related platform comparisons: <a href=\"/blog/klaviyo-vs-mailchimp-for-shopify/\">Klaviyo vs Mailchimp for Shopify</a> and <a href=\"/blog/klaviyo-vs-omnisend-for-shopify/\">Klaviyo vs Omnisend for Shopify</a>.</p>\n\n<h2>What is Shopify Email?</h2>\n<p>Shopify Email is Shopify’s built-in email tool. It lets a store send campaigns and some automations without adding a separate ESP on day one. For a new store with a small list and no dedicated email owner, that convenience is real. Product and brand data already live in Shopify, so a basic campaign can go out quickly.</p>\n<p>The limit shows up when the store needs deeper segmentation, more flexible flow logic, and a retention programme that is more than a monthly newsletter. At that point the question is no longer “can we send email?” It is “can we run lifecycle email properly?”</p>\n\n<h2>How do Klaviyo and Shopify Email compare?</h2>\n<table>\n<thead><tr><th>Need</th><th>Klaviyo</th><th>Shopify Email</th></tr></thead>\n<tbody>\n<tr><td>Where it lives</td><td>Separate ESP connected to Shopify</td><td>Inside the Shopify admin</td></tr>\n<tr><td>Campaigns</td><td>Full campaign tools, segments and reporting</td><td>Simple campaigns for stores that want fewer tools</td></tr>\n<tr><td>Flows</td><td>Flexible triggers, filters, splits and delays</td><td>Basic automations; less room as the programme grows</td></tr>\n<tr><td>Segmentation</td><td>Behaviour, purchase, engagement and custom properties</td><td>Enough for simple audiences; tighter limits as needs grow</td></tr>\n<tr><td>Templates</td><td>Drag-and-drop plus custom HTML</td><td>Shopify’s editor and theme-aligned options</td></tr>\n<tr><td>Best fit</td><td>Stores treating email as a retention channel</td><td>Early stores sending occasional campaigns</td></tr>\n</tbody>\n</table>\n<p>Software pricing changes. Check the current Shopify Email and Klaviyo plan pages before you decide. Agency or freelancer fees are separate from either software bill. MailStora does not publish fixed setup packages.</p>\n\n<h2>When is Shopify Email enough?</h2>\n<p>Shopify Email can be enough when the catalogue is small, campaigns are occasional, and nobody is ready to own flows. If the store is still proving product-market fit, adding a second platform can be premature. Send a clean campaign, collect consent properly, and do not buy complexity the team will not use.</p>\n<ul>\n<li>You send a few campaigns a month and do not yet need cart or browse flows</li>\n<li>The list is small and the team lives entirely in Shopify</li>\n<li>You are not ready to maintain segments, suppressions and a sending domain plan</li>\n</ul>\n\n<h2>When is Klaviyo the better Shopify choice?</h2>\n<p>Klaviyo is usually the better choice when the store wants automated revenue emails and audience control. Welcome, abandoned cart, browse abandonment, post-purchase and win-back all depend on events, filters and timing. Segmentation matters as soon as the list mixes new subscribers, recent buyers and quiet profiles.</p>\n<ul>\n<li>You want abandoned cart from checkout events, not only a manual campaign</li>\n<li>You need to exclude recent buyers from a first-order offer</li>\n<li>You plan to send to engaged profiles instead of the whole list</li>\n<li>You want custom HTML templates that still work in Outlook</li>\n</ul>\n<p>MailStora’s Klaviyo work covers <a href=\"/klaviyo-account-setup/\">account setup</a>, <a href=\"/klaviyo-flow-setup/\">flow setup</a>, <a href=\"/klaviyo-campaign-management/\">campaigns</a> and <a href=\"/klaviyo-email-templates/\">Klaviyo email templates</a>. The first flows to build are listed in <a href=\"/blog/klaviyo-flows-shopify-ecommerce-setup/\">Klaviyo flows for Shopify</a>.</p>\n\n<h2>What does moving from Shopify Email to Klaviyo involve?</h2>\n<p>A switch is a project, not a toggle. Contacts, consent, forms, templates and any live automations need a plan. Do not turn Shopify Email off until Klaviyo welcome and cart emails are tested.</p>\n<ol>\n<li>Export contacts with consent status. Do not import unsubscribed addresses as emailable.</li>\n<li>Connect Shopify to Klaviyo and confirm Placed Order, Started Checkout and Viewed Product.</li>\n<li>Authenticate the sending domain. See <a href=\"/blog/email-deliverability-spf-dkim-dmarc-klaviyo/\">SPF, DKIM and DMARC for Klaviyo</a>.</li>\n<li>Rebuild the signup form so new subscribers enter the Klaviyo welcome list. See <a href=\"/klaviyo-signup-forms/\">signup forms</a>.</li>\n<li>Build welcome and abandoned cart first, then browse and post-purchase.</li>\n<li>Warm sending if the domain or volume pattern is new. See <a href=\"/blog/klaviyo-sending-domain-warm-up/\">sending domain warm-up</a>.</li>\n<li>Pause overlapping Shopify Email automations so customers do not get two versions of the same message.</li>\n</ol>\n<p>If the current tool is Mailchimp rather than Shopify Email, follow <a href=\"/blog/migrate-mailchimp-to-klaviyo-shopify/\">Mailchimp to Klaviyo migration</a> instead.</p>\n\n<h2>Do templates and rendering still matter after the switch?</h2>\n<p>Yes. Changing ESP does not fix HTML. A campaign that breaks in Outlook will still break after it is rebuilt in Klaviyo unless the template is coded and tested. Canadian Choice is a public MailStora example: a seasonal campaign template was rebuilt after the old email broke in Outlook. See the <a href=\"/case-studies/canadian-choice-windows-doors/\">Canadian Choice case study</a> and <a href=\"/outlook-email-rendering-fix/\">Outlook email rendering fix</a>.</p>\n<p>Before a Klaviyo campaign goes out, check HTML size with the <a href=\"/tools/email-size-checker/\">email size checker</a>. To estimate whether a fuller Klaviyo programme is worth the project, use the <a href=\"/tools/klaviyo-roi-calculator/\">Klaviyo ROI calculator</a> with your own store numbers. Neither tool quotes MailStora fees.</p>\n\n<h2>How should a store decide this month?</h2>\n<p>Decide by the job, not by the logo. If the next 90 days only need a few newsletters, Shopify Email can stay. If the next 90 days need cart recovery, a welcome offer and buyer segments, plan the Klaviyo setup. Write the flows you need, the owner of the account, and whether custom templates are in scope. Then request a quote against that list.</p>\n<p>Hiring help is a separate decision from choosing the tool. See <a href=\"/blog/how-to-hire-a-klaviyo-expert/\">how to hire a Klaviyo expert</a> and <a href=\"/blog/klaviyo-flow-setup-cost/\">what drives flow setup cost</a>.</p>\n\n<h2>What stays the same after a store moves to Klaviyo?</h2>\n<p>The store, the products and the customer still live in Shopify. Klaviyo does not replace the checkout. What changes is where campaigns, segments and lifecycle emails are built. Order confirmation and shipping updates may still come from Shopify, depending on how the store is configured. Marketing mail and lifecycle flows move to Klaviyo once those automations are live.</p>\n<p>Keep the from-name and sending domain consistent so customers recognise the brand. A sudden change of sender, combined with a sudden jump in volume, is a common cause of inbox trouble after a platform switch. Authenticate first, then increase volume.</p>\n<p>If the team still wants to draft simple announcements inside Shopify, that is a process choice. The risk is sending the same offer from two tools. Pick one system as the marketing sender and keep the other from overlapping.</p>\n\n<h2>Which reporting questions change after the switch?</h2>\n<p>Shopify Email reporting is enough to see whether a campaign was sent. Klaviyo reporting is more useful once flows exist, because you can separate campaign revenue from welcome, cart and post-purchase revenue. That split matters when you decide whether the next project is another campaign template or a missing flow.</p>\n<p>Do not treat attributed revenue as a guaranteed result of switching platforms. Attribution depends on the tracking window, the offer and whether the emails actually reached the inbox. Use reports to compare your own sends over time, not to claim a universal lift from changing tools.</p>\n<p>If campaign HTML is part of the move, keep a modular template so weekly sends do not start from a blank canvas. See <a href=\"/html-email-design/\">HTML email design</a> and <a href=\"/blog/klaviyo-custom-html-template/\">custom HTML templates in Klaviyo</a>.</p>\n\n<h2>Frequently Asked Questions</h2>\n<h3>Is Klaviyo better than Shopify Email?</h3>\n<p>Klaviyo is usually stronger for flows, segmentation and retention. Shopify Email is simpler for occasional campaigns inside Shopify. The better tool is the one that matches the work the store will actually run.</p>\n<h3>Can I use Shopify Email and later move to Klaviyo?</h3>\n<p>Yes. Export consented contacts, connect Shopify, rebuild forms and flows, and keep Shopify Email automations from overlapping during the cutover.</p>\n<h3>Does Shopify Email replace Klaviyo flows?</h3>\n<p>Shopify Email can cover basic automations. Stores that need filtered welcome, cart, browse, post-purchase and win-back programmes usually outgrow it.</p>\n<h3>Does MailStora set up Shopify Email?</h3>\n<p>MailStora’s core retention work is Klaviyo. Custom HTML templates can still be built for platforms that accept them. Klaviyo setup and flows are a custom quote.</p>\n<h3>How do I get a Klaviyo setup quote?</h3>\n<p>Send the store URL and current email tool through <a href=\"/contact/\">contact</a> or <a href=\"/quote/\">the quote form</a>. Pricing is discussed per project.</p>\n<h3>Can a store keep Shopify Email for some messages?</h3>\n<p>Order and shipping notifications may stay with Shopify. Marketing campaigns and lifecycle flows should have one owner so customers do not receive duplicate offers.</p>",
+    "coverImage": "/images/media/generated/blog-klaviyo-vs-mailchimp-for-shopify.webp",
+    "category": "Email Marketing",
+    "tags": [
+      "Klaviyo",
+      "Shopify Email",
+      "Shopify",
+      "comparison"
+    ],
+    "author": {
+      "name": "Rashedul Islam"
+    },
+    "status": "published",
+    "publishedAt": "2026-12-29T12:00:00.000Z",
+    "updatedAt": "2026-12-29T12:00:00.000Z",
+    "metaTitle": "Klaviyo vs Shopify Email: Which to Choose | MailStora",
+    "metaDescription": "Klaviyo vs Shopify Email for Shopify stores: campaigns, flows, segmentation and when to switch. MailStora quotes Klaviyo setup as a custom project.",
+    "canonical": "https://mailstora.com/blog/klaviyo-vs-shopify-email/",
+    "ogImage": "/images/media/generated/blog-klaviyo-vs-mailchimp-for-shopify.webp",
+    "readingTime": 9,
+    "faqItems": [
+      {
+        "question": "Is Klaviyo better than Shopify Email?",
+        "answer": "Klaviyo is usually stronger for flows, segmentation and retention. Shopify Email is simpler for occasional campaigns inside Shopify. The better tool is the one that matches the work the store will actually run."
+      },
+      {
+        "question": "Can I use Shopify Email and later move to Klaviyo?",
+        "answer": "Yes. Export consented contacts, connect Shopify, rebuild forms and flows, and keep Shopify Email automations from overlapping during the cutover."
+      },
+      {
+        "question": "Does Shopify Email replace Klaviyo flows?",
+        "answer": "Shopify Email can cover basic automations. Stores that need filtered welcome, cart, browse, post-purchase and win-back programmes usually outgrow it."
+      },
+      {
+        "question": "Does MailStora set up Shopify Email?",
+        "answer": "MailStora’s core retention work is Klaviyo. Custom HTML templates can still be built for platforms that accept them. Klaviyo setup and flows are a custom quote."
+      },
+      {
+        "question": "How do I get a Klaviyo setup quote?",
+        "answer": "Send the store URL and current email tool through contact or the quote form . Pricing is discussed per project."
+      },
+      {
+        "question": "Can a store keep Shopify Email for some messages?",
+        "answer": "Order and shipping notifications may stay with Shopify. Marketing campaigns and lifecycle flows should have one owner so customers do not receive duplicate offers."
+      }
+    ],
+    "relatedSlugs": []
+  }
+]

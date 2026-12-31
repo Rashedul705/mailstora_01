@@ -2,6 +2,7 @@ import { AEO_GUIDES, aeoGuideBySlug, type AeoGuide } from "./aeoGuides";
 import { BOFU_GUIDES } from "./bofuGuides";
 import { BUYER_GUIDES, buyerGuideBySlug } from "./buyerGuides";
 import { isPublicBlogSlug, prepareBlogPost } from "./blogSeo";
+import { faqFromHtml, type FaqItem } from "./blogFaq";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
@@ -19,20 +20,35 @@ export type BlogPost = {
     updatedAt?: string;
     metaTitle?: string;
     metaDescription?: string;
+    canonical?: string;
+    ogImage?: string;
+    faqItems?: FaqItem[];
+    relatedSlugs?: string[];
     readingTime?: number;
     views?: number;
 };
 
+/**
+ * Built-in guides kept as a fallback for slugs that are not in the database yet.
+ * After Import built-in guides has copied every slug into MongoDB, these files
+ * (aeoGuides.ts, bofuGuides.ts, buyerGuides.ts) can be deleted.
+ */
 const LOCAL_GUIDES: AeoGuide[] = [...AEO_GUIDES, ...BOFU_GUIDES, ...BUYER_GUIDES];
 
 function asPost(guide: AeoGuide): BlogPost {
-    return { ...guide };
+    return {
+        ...guide,
+        canonical: `https://mailstora.com/blog/${guide.slug}/`,
+        ogImage: guide.coverImage,
+        faqItems: faqFromHtml(guide.content),
+    };
 }
 
 function mergeGuides(posts: BlogPost[]): BlogPost[] {
     const seen = new Set(posts.map((p) => p.slug));
     const extra = LOCAL_GUIDES.filter((g) => !seen.has(g.slug)).map(asPost);
-    return [...extra, ...posts]
+    // Database posts win. Hardcoded guides fill in only for slugs not yet imported.
+    return [...posts, ...extra]
         .filter((p) => isPublicBlogSlug(p.slug))
         .map((p) => prepareBlogPost(p))
         .sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
@@ -40,7 +56,7 @@ function mergeGuides(posts: BlogPost[]): BlogPost[] {
 
 async function getJSON(path: string) {
     try {
-        const res = await fetch(`${API_BASE}${path}`, { next: { revalidate: 3600 } });
+        const res = await fetch(`${API_BASE}${path}`, { next: { revalidate: 3600, tags: ["blog"] } });
         return res.ok ? await res.json() : null;
     } catch {
         return null;
@@ -76,3 +92,4 @@ export function escapeXml(value: string) {
 }
 
 export const LOCAL_GUIDE_SLUGS = LOCAL_GUIDES.map((g) => g.slug);
+export const LOCAL_GUIDES_FOR_IMPORT = LOCAL_GUIDES;
